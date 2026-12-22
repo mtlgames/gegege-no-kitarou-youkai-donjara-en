@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import batches  # noqa: E402
 import build  # noqa: E402
 import english  # noqa: E402
 import fit  # noqa: E402
@@ -18,28 +19,23 @@ import gfx  # noqa: E402
 import lzss  # noqa: E402
 import marker  # noqa: E402
 import romdiff  # noqa: E402
-from extract import snes_to_off  # noqa: E402
+from extract import off_to_snes, snes_to_off  # noqa: E402
 from tbl import Table  # noqa: E402
 
+if not build.ROM.is_file():
+    pytest.skip("needs rom/kitarou-donjara.st", allow_module_level=True)
 ROM = build.ROM.read_bytes()
 ASM = english.ASM.read_text(encoding="utf-8")
 
 
 @pytest.fixture(scope="module", params=["marker", "english"])
-def built(request):
+def made(request):
     return english.apply(ROM, marker.texts() if request.param == "marker" else build.script_texts())
 
 
 @pytest.fixture(scope="module")
-def asm_bytes():
-    """Offsets the asm writes: whatever differs from the fill after assembling over a blank cart, for two fills."""
-    hit = set()
-    for fill in (0x00, 0xFF):
-        img = english.Image(ROM)
-        img.b[:] = bytes([fill]) * english.SIZE
-        english.add_code(img)
-        hit |= {i for i, b in enumerate(img.b) if b != fill}
-    return hit
+def built(made):
+    return made[0]
 
 
 def remapped(built) -> dict[int, int]:
@@ -62,43 +58,51 @@ def test_operand_patches_keep_their_opcode(built):
         assert ROM[snes_to_off(a)] == 0x8F and built[snes_to_off(a)] == 0xCF, f"{a:06X}"
 
 
-def test_changes_stay_in_known_places(built, asm_bytes):
-    """Every changed byte of the original 512 KiB lies in a patch the asm or english.py names."""
-    ok = {0x36} | asm_bytes | set(range(len(ROM), english.SIZE))  # Image.put() keeps the new half collision-free
-    for _, firsts, banks in english.BLOCKS.values():
-        ok |= {snes_to_off(a) + i for a, _ in firsts for i in (0, 1)} | {snes_to_off(a) for a in banks}
-    for block in english.BLOCKS:
-        ok |= {snes_to_off(int(e["ptr_slot"], 16)) + i for e in english.entries(block) if "ptr_slot" in e for i in (0, 1)}
-    for call in (0xA18C01, 0xA2CA01, 0xA18FE4, 0xA19CE9, 0xA29BED, 0xA2A112, 0xA2B80F, 0xA2CF6F, 0xA2D38C, 0xA2DF8C, 0xA2E959):
-        ok |= {snes_to_off(call) - 8, snes_to_off(call) - 7, snes_to_off(call) - 3}
-    ok |= set(range(snes_to_off(0xA1D87C), snes_to_off(0xA1D89C)))  # hand-name table
-    ok |= {snes_to_off(a) for a in (0xA1D515, 0xA1D516, 0xA1D553, 0xA1D554, 0xA1D559, 0xA1D55A)}
-    ok |= set(range(*map(snes_to_off, english.PACKS)))
-    ok |= {snes_to_off(a) + i for a, size in gfx.RAW.items() for i in range(size)}  # uncompressed pictures
-    errors, _ = romdiff.check(ROM, built, ok, [])
+def test_every_changed_byte_is_a_logged_write(made):
+    """Each write found the original bytes it expected, none overlaps or was overwritten, and nothing else changed."""
+    errors, _ = romdiff.check(ROM, made[0], [], made[1])
     assert not errors
 
 
+def test_a_write_against_other_bytes_is_refused():
+    img = english.Image(ROM)
+    with pytest.raises(ValueError, match="A0A449"):
+        img.write(0xA0A449, b"\0\0\0", b"\x20\x5F\xA4", "wrong address or revision")
+    img.write(0xA0A449, b"\0\0\0", b"\x20\x5E\xA4", "right")
+    with pytest.raises(ValueError, match="A0A44A"):
+        img.write(0xA0A44A, b"\1", b"\x5E", "overlap")
+
+
+def test_free_space_overflow_is_refused():
+    img = english.Image(ROM)
+    assert img.put(0xB5FFFC, b"1234", "ends on the bank end") == 0xB68000
+    for addr in (0xB5FFFD, 0xBFFFFD, 0xC08000, 0xB60000, 0xAFFF00):
+        with pytest.raises(ValueError, match="leaves its bank or the cart"):
+            img.put(addr, b"1234", "test")
+    assert len(img.b) == english.SIZE
+
+
 def test_nothing_jumps_into_a_hook():
-    """No branch or call of the original lands inside the code a multi-instruction hook replaced."""
-    spans = {0xA0AFB6: 4, 0xA096DB: 4, 0xA2E0D9: 6, 0xA2E12D: 6}
+    """No branch, jump or call of the original lands inside the code a multi-byte hook replaced."""
+    spans = {0xA0A449: 3, 0xA0AFB6: 4, 0xA096DB: 4, 0xA1D515: 0x3D, 0xA1DB17: 4, 0xA2E0D9: 6, 0xA2E12D: 6}
     known = {0xA2E0E9, 0xA2E13D,  # tails of the two loops SignPos replaces: dead now
-             0xA2E093, 0xA2E11B}  # operand bytes of ldx #$4890 and lda $1450,x, not opcodes
+             0xA2E093, 0xA2E11B, 0xA1D578}  # operands of ldx #$4890, lda $1450,x and sep #$30, not opcodes
     found = set()
-    for hook, size in spans.items():
-        bank = hook & 0xFF0000
-        base = snes_to_off(bank | 0x8000)
-        for pc in range(0x8000, 0xFFFD):
-            op, a, b = ROM[base + pc - 0x8000:base + pc - 0x7FFD]
-            if op in (0x10, 0x30, 0x50, 0x70, 0x80, 0x90, 0xB0, 0xD0, 0xF0):
-                to = pc + 2 + (a ^ 0x80) - 0x80
-            elif op in (0x20, 0x4C):
-                to = a | b << 8
-            else:
-                continue
-            if hook & 0xFFFF < to < (hook & 0xFFFF) + size:
-                found.add(bank | pc)
-    assert found == known
+    for off in range(len(ROM) - 3):
+        pc, (op, a, b, c) = off_to_snes(off), ROM[off:off + 4]
+        if op in (0x10, 0x30, 0x50, 0x70, 0x80, 0x90, 0xB0, 0xD0, 0xF0):
+            to = pc + 2 + (a ^ 0x80) - 0x80
+        elif op == 0x82:  # brl
+            to = pc & 0xFF0000 | pc + 3 + (a | b << 8) & 0xFFFF
+        elif op in (0x20, 0x4C):
+            to = pc & 0xFF0000 | a | b << 8
+        elif op in (0x22, 0x5C):  # jsl, jml; the cart answers at $20-$2F too
+            to = a | b << 8 | (c | 0x80) << 16
+        else:
+            continue
+        found |= {pc for hook, size in spans.items() if hook < to < hook + size}
+    skipped = {pc for pc in found if 0xA1D515 <= pc < 0xA1D552}  # inside the hand-name loop, which never runs now
+    assert found - skipped == known
 
 
 def test_no_code_still_points_at_the_moved_text(built):
@@ -145,19 +149,34 @@ def test_no_japanese_behind_the_text_pointers(built):
     tbl = Table.load(ROOT / "tbl/jp.tbl")
     japanese = re.compile(r"[\u3041-\u30FF\u4E00-\u9FFF\uFF01-\uFF9F]")
     for block, (_, firsts, banks) in english.BLOCKS.items():
-        bank = built[snes_to_off(banks[0])] << 16
+        [bank] = {built[snes_to_off(a)] << 16 for a in banks}  # every bank byte names the same bank
         slots = [a for a, _ in firsts] + [int(e["ptr_slot"], 16) for e in english.entries(block) if "ptr_slot" in e]
         for slot in slots:
             at = snes_to_off(bank | int.from_bytes(built[snes_to_off(slot):][:2], "little"))
             text = tbl.decode(built, at, maxlen=0x8000)[0]  # the credits run through all their entries
             assert not japanese.search(text), f"{block} {slot:06X}: {text!r}"
     sets = json.loads((ROOT / "script/bg3_charsets.json").read_text(encoding="utf-8"))["charsets"]
-    for name, s in sets.items():
-        off = snes_to_off(int(s["callers"][0], 16))
+    for name, call in ((n, c) for n, s in sets.items() for c in s["callers"]):
+        off = snes_to_off(int(call, 16))
         at = snes_to_off(built[off - 3] << 16 | int.from_bytes(built[off - 8:off - 6], "little"))
         codes = iter(struct.unpack_from("<200H", built, at))
         cells = [c for c in iter(lambda: next(codes), 0xFFFF) if c < 0xFFFD]
-        assert len(cells) == english.MAX_CELLS and all(c <= 0x20 or c >= 0x200 for c in cells), name
+        assert len(cells) == english.MAX_CELLS and all(c <= 0x20 or c >= 0x200 for c in cells), f"{name} {call}"
+
+
+def test_hand_names_come_from_our_cells(built):
+    """The kanji loop is skipped, the upload reads our cells, and each of the 8 table rows stays inside them."""
+    assert built[snes_to_off(0xA1D515):][:2] == b"\x80\x3B"  # bra $D552
+    reads = [off_to_snes(m.start()) for m in re.finditer(re.escape(b"\x9C\xD8"), ROM)]
+    assert reads and all(0xA1D515 < a < 0xA1D552 for a in reads), "the kanji list is used outside the skipped loop"
+    lo, bank = (int.from_bytes(built[snes_to_off(a):][:2], "little") for a in (0xA1D553, 0xA1D559))
+    cells = built[snes_to_off(bank << 16 | lo):][:english.YAKU_CELLS * 64]
+    rows = struct.unpack_from("<16H", built, snes_to_off(0xA1D87C))
+    at = 0
+    for first, n in zip(rows[::2], rows[1::2]):
+        assert first == at and n and set(cells[first * 64:(first + n) * 64]) != {0xFF}
+        at += n
+    assert at <= english.YAKU_CELLS and set(cells[at * 64:]) <= {0xFF}
 
 
 def test_free_space_was_free():
@@ -196,6 +215,18 @@ def test_charset_lists_set_their_own_inversion(built):
             for rom in (ROM, built):
                 ptr = rom[off - 3] << 16 | int.from_bytes(rom[off - 8:off - 6], "little")
                 assert rom[snes_to_off(ptr):][:2] == b"\xFD\xFF", name
+
+
+def test_a_wide_blank_closes_the_open_column():
+    """TextChar.original moves on to the next whole column after a letter, even when the letter ends on one."""
+    assert font.width("i") < 8 and font.width("rr") == 8
+    assert fit.width("\u3000\u3000") == 33 and fit.width("i\u3000") == 25 and fit.width("rr\u3000") == 33
+
+
+def test_unusable_characters_are_refused():
+    assert not any(map(batches.encodable, "\\~{}")) and all(map(batches.encodable, "Az09!?'\u3000"))
+    yaku = next(e for e in english.entries("yaku"))
+    assert any("blank" in p for p in fit.entry_problems(yaku, "A\u3000B"))
 
 
 def test_byte_escape_in_text_is_refused():

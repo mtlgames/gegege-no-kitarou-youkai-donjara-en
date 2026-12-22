@@ -12,7 +12,10 @@ import gfx  # noqa: E402
 import lzss  # noqa: E402
 from extract import snes_to_off  # noqa: E402
 
-ROM = (ROOT / "rom/kitarou-donjara.st").read_bytes()
+ROM = ROOT / "rom/kitarou-donjara.st"
+if not ROM.is_file():
+    pytest.skip("needs rom/kitarou-donjara.st", allow_module_level=True)
+ROM = ROM.read_bytes()
 
 
 def original(addr):

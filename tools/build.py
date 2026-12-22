@@ -102,7 +102,12 @@ def main() -> None:
     out.unlink(missing_ok=True)  # a failed build must not leave a stale ROM
     if texts:
         import english
-        built = english.apply(built, texts)
+        import romdiff
+        built, writes = english.apply(built, texts)
+        out.with_suffix(".writes.txt").write_text(  # for tools/romdiff.py ORIG NEW --writes
+            "".join(f"{off:06X} {old.hex()} {new.hex()} {by}\n" for off, old, new, by in writes), encoding="utf-8")
+        if errors := romdiff.check(orig, built, [], writes)[0]:
+            raise SystemExit("\n".join(e[:300] for e in errors[:20]))
     out.write_bytes(built)
     sha = hashlib.sha1(built).hexdigest()
     ident = "identical" if built == orig else f"differs ({sum(a != b for a, b in zip(orig, built))} B)"

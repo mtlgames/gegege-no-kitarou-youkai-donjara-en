@@ -22,6 +22,11 @@ The header size byte (`$36`) says 8 x 128 KiB; the added half is slot A banks `$
 | `$B5:8000` | hand names, recompressed maps, charset lists |
 | `$A0:F300`, `$A2:FE00` | small routines in free tails of the original banks |
 
+## Writes
+Every write goes through `Image.write(addr, new, old, by)`, which refuses when the image doesn't hold `old`. Pointers take
+`old` from the address the script was extracted from; the asm's places are in `ASM_SITES` (whole instructions), and
+asm output outside them stops the build. `build.py` saves the log as `build/<rom>.writes.txt` and checks it with `romdiff`.
+
 ## Dynamic text (`select`, `slotb`, `tourn`, `credits`)
 - `TextChar` replaces the call at `$A0:A449`. Codes `$20-$7E` in font mode 1 go to `VwfChar`; the rest keep the game's path.
 - The pen lives in the high byte of the column word `$11F2`: bit 7 = column still open, bits 0-2 = pixel. The game resets

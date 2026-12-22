@@ -50,7 +50,6 @@ PRINTF = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[cdiouxXeEfgGs]")  # sprintf'd text:
 HONORIFICS = {}  # per the glossary ruling, e.g. {"先生": "-sensei", "さん": "-san"}; empty if honorifics are dropped
 NEWLINE = "\n"  # how the script writes a line break inside en, e.g. "[nl]"
 PADS = set()  # codes that draw a blank cell (e.g. "[F4]"): placed freely, and count as blanks in the leading-blank check
-WIDTH_UNIT = "chars"  # "bytes" when a limit is a byte budget (one-byte English in an SJIS/UTF-8 slot)
 LISTS = set()  # box groups whose line breaks separate records (place lists, "NAME LVn" rows): EN keeps JP's line count
 # script/*.csv and *.tsv: this game's header name for each field; a file without the id and jp columns
 # (a name map, a lookup table) is not script and is skipped.
@@ -139,8 +138,9 @@ def lines(en):
 
 
 def width(line, entry):
-    """One line's width: replace with pixel widths from the measured font for VWF text (per entry["box"])."""
-    return len(line.encode()) if WIDTH_UNIT == "bytes" else len(line)
+    """One line's width in pixels, as the width gate measures it."""
+    import fit
+    return fit.width(line)
 
 
 def width_problems(entry, en):
@@ -174,7 +174,7 @@ def encodable(char):
     if _glyphs is None:
         _glyphs = {line.split("=", 1)[1] for t in TABLES for line in (ROOT / t).read_text(encoding="utf-8").splitlines()
                    if "=" in line and not line.startswith("#")}
-    return " " <= char <= "~" or char in _glyphs
+    return char not in "\\~{}" and (" " <= char <= "~" or char in _glyphs)  # those four: docs/re/english-engine.md, Traps
 # ---- end of ADAPTER ----
 
 

@@ -51,7 +51,7 @@ def title(name: str, row: int) -> tuple:
 
 def card(n: int, name: str) -> tuple:
     im = picture(name)
-    return 2, 7 * n, 11, 7, None, None, [(name, 21, 56 * n + 54 - im.height)]
+    return 2, 7 * n, 11, 7, None, None, [(name, 21, 56 * n + 55 - im.height)]
 
 
 def picture(name: str) -> Image.Image:

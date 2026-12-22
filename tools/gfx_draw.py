@@ -166,8 +166,8 @@ CARDS = {  # card -> (lines, caption bar colour, its light top line, letters). B
 def cards() -> None:
     for name, (lines, bar, top, letters) in CARDS.items():
         h = 7 + 13 * len(lines)
-        a = Art(78, h)
-        a.rect(0, 0, 78, h, bar).rect(0, 0, 78, 1, top)
+        a = Art(78, h + 1)  # the row below the bar is border: Pata-Pata's Japanese reached into it
+        a.rect(0, 0, 78, h, bar).rect(0, 0, 78, 1, top).rect(0, h, 78, 1, 14)
         a.put([(x, y) for x, y in ((0, h - 2), (0, h - 1), (1, h - 1), (77, h - 2), (77, h - 1), (76, h - 1))], KEEP)
         for n, t in enumerate(lines):
             a.text(ink(t, "helvB12"), letters, 14, None, 4 + 13 * n, True)

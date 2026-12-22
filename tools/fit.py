@@ -36,7 +36,13 @@ def pages(text: str) -> list[str]:
 
 
 def width(row: str) -> int:
-    return sum(16 if c == JP_BLANK else font.width(c) for c in row) + 1
+    px, column_open = 0, False
+    for c in row:
+        if c == JP_BLANK:  # starts at the next whole column after a letter, see TextChar.original in asm/text.asm
+            px, column_open = (px // 8 * 8 + 8 if column_open else px) + 16, False
+        else:
+            px, column_open = px + font.width(c), True
+    return px + 1
 
 
 def entry_problems(e: dict, en: str) -> list[str]:
@@ -46,6 +52,8 @@ def entry_problems(e: dict, en: str) -> list[str]:
     spans = {s["id"]: s["cols"] * 8 for s in english.layout()}
     px = spans.get(e["id"], px)
     bad = []
+    if JP_BLANK in en and e["id"].startswith(("yaku", "bg3")):
+        bad.append("the 16 px blank works in dynamic text only")
     for n, page in enumerate(pages(en) if en else []):
         got = page.split("\n")
         if len(got) > lines:
