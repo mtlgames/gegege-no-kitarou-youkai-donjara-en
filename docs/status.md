@@ -50,13 +50,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
   width gate (91 strings, 0 problems). 29/29 scenes also boot on the marker build.
   Phase 6 (translate): all 107 entries done (7 of them covered by a neighbour or dead code, `script/keep_jp.txt`); hand names,
   Pair Match strips and code-stamped digits fitted (`asm/text.asm`). All 12 tile-drawn elements redrawn: `tools/gfx_draw.py`
-  -> `gfx/*.png` -> `tools/gfx.py` (places and traps in `docs/re/graphics.md`), each seen on screen. Reviews by
-  `antigravity:gemini-helium-high`: accuracy, story pass (one chapter, `docs/synopsis.md`) and pictures, no open
-  Critical/Important; Minors in `docs/polish.md`.
+  -> `gfx/*.png` -> `tools/gfx.py` (places and traps in `docs/re/graphics.md`), seen on screen except those under "Not verified". Reviews: story pass (one
+  chapter, `docs/synopsis.md`) and pictures by `antigravity:gemini-helium-high`, accuracy re-run on the current script by
+  `antigravity:gemini-4-neon-high`; no open Critical/Important; all Minors in `docs/polish.md`.
 - **Next:** Phase 7. The pictures already go through the build, and `tests/test_english.py` already limits writes to known
   places: set the phase's one-command check (`batches.py lint`, `fit.py`, tests), run it, look at `romdiff.py` once.
 - **Open bugs:** none.
-- **Not verified:** the Semifinals, C Block and D Block labels in a played Tournament Special (seen as tiles only). The portrait square on the tournament-win screen shows noise after a warp, on the original too (the
+- **Not verified:** pictures seen as tiles only: `semifinals`, `block_c`, `block_d`, `finals_wide` (Tournament Special
+  bracket) and `card_triathlon` (the `select_tri` warp shows its text, but the film strip stands on Free Play). Shoot them
+  in phase 8, with `title_start` and `mode_donjara` (both seen in English, but in no review sheet). The portrait square on the tournament-win screen shows noise after a warp, on the original too (the
   warp sets no winner); see it after a played tournament in phase 8. Keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
 - **Waiting on the user:** nothing.

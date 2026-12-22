@@ -49,6 +49,19 @@ here for consistency across graphics/future checks.
 | ベーシック | Basic | | tournament difficulty (`select_06`) | |
 | スペシャル | Special | | tournament/yaku tier (`select_06`, `yaku`) | |
 | ターン | turn | | Options & Pata-Pata | |
+| コイン | coin | | plural coins (`slotb`, `gfx/`) | |
+| リーチ | REACH | | badge in Donjara play (picture) | Riichi |
+| 決勝 | Finals | | bracket label (picture) | |
+| 準決勝 | Semifinals | | bracket label (picture) | |
+| 決勝進出 | Finalist! | | tournament results (picture) | |
+| 予選落ち | Eliminated | | tournament results (picture) | |
+| おしまい | Finished! | | end of Pair Match and Pata-Pata (picture) | |
 
 ## Decisions from earlier batches
-- None yet.
+Phase 6 (2026-12-22); the kana here also occur inside other words, so they are rules, not term rows:
+- パイ: "tile", plural "tiles" (`Tiles left`), never "pai".
+- てん: "points" for an amount won or lost; てんすう and ごうけいてん: "score", "total score".
+- よせん: "preliminaries". A-Dブロック: "A Block" to "D Block".
+- Bスロット / Bの: "Slot B" (`Slot B Game`, `the coins from Slot B`).
+- 1-4位: "No. 1" to "No. 4", not "1st": the game stamps the digit and ties share it.
+- Pのばんです: "P's turn"; the game draws the player's number in front of the P.

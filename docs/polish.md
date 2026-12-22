@@ -4,3 +4,16 @@
 - [ ] Tournament results picture - `Finalist!` reads paler than `Eliminated` (palette and outline are the original's, it flashes) - deepen the lower gradient
 - [ ] Tournament bracket pictures - `Finals`, `A Block` touch the frames below (sprite places are the original's) - trim letter height by a pixel
 - [ ] `yaku_02`, `yaku_06` - 妖怪大集合 - 大 is dropped - `Grand Yokai Gathering` if the 63 cells allow
+- [ ] `select_01@A2D6F6` - ぜんいんさんかのかちぬきせん - "that everyone joins" is a little awkward - `A knockout\ntournament for\nall players!`
+- [ ] `select_02@A2D796` - おなじえをあわせる - "same" is dropped - `Flip tiles and\nmatch the same\npictures!`
+- [ ] `select_03@A2D80E` - マスをはさんで is flanking as in Othello; "Trap" suggests surrounding - `Flank squares\nto expand your\nterritory!`
+- [ ] `select_04@A2D88A` - みっつのゲームのごうけいてん - "in three games" is less natural than "across three games" - `Compete for the\nbest total score\nacross three games!` if it fits
+- [ ] `bg3_tourn_intro_02@A7AE71`, `bg3_tourn_intro_03@A7AE71` - よせんのくみあわせをきめるよ - "draw the matches for the preliminaries" is a little wordy - `Let's set the` / `preliminary bracket!`
+- [ ] `yaku_04@A1D8D8` - 天敵セット - "Natural Enemy Set" is accurate but clinical - `Archrival Set`, or keep
+- [x] `slotb_02@A2C799` - "Every point you gain adds a coin" states a 1:1 rate the JP leaves open - waived: the rate is 1:1 (`$A1:9995` and `$A1:999B` move one coin per point)
+- [x] `bg3_charsel_00@A0CBE4` - the English has no `1` before `P` - waived: `$A1:9000` stamps the player digit; the screen shows "1P, choose your character!"
+- [ ] `slotb_02@A2C799` - you add a coin "to" a slot, not "in" it - `Every point you gain\nadds a coin to Slot B.`
+- [ ] `yaku_00@A1D89C`, `yaku_05@A1D8E2` - 同種3セット, 同色3セット - "Three Same-Kind Sets" can be misread as sets each made of identical tiles - `3 Sets of One Kind`, `3 Sets of One Color`
+- [ ] `select_00@A2D67C` - "play it with your friends" has a redundant "it" - `You can\nplay with\nyour friends!`
+- [ ] `gfx/banner.png` - `Donjara Tournament` is a darker, muted magenta on the bracket screen and overhangs the ribbon outline a little (also on the results) - brighten the letter tones, trim the overhang
+- [ ] `gfx/logo_gegege.png` - `no` is solid black without a light rim, less contrast than the other logo words - thin light outline, or keep if it matches the original ink

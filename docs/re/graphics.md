@@ -17,11 +17,11 @@ Per **D3**, credits are English.
 | 1 | Intro logo (flying in) | ゲゲゲの鬼太郎 | `$A9:8000` (`48000..48938`) | 4bpp, LZSS (`$A0:96DB`) -> `0x2000` B | BG/Mode7 | verified (`re_lz_all_big.png`) |
 | 2 | Title logo (main) | ゲゲゲの鬼太郎 / 妖怪ドンジャラ | `$AC:8000` (`60000..65FFF`) | 4bpp, **uncompressed** | BG | verified (`sweep/00025.png`, `re_select/log.txt`) |
 | 3 | Title copyright line | BANDAI 1996 (C) 水木プロ・東映動画 | `$AC:8000` (`60000..65FFF`) | 4bpp, **uncompressed** | BG | verified (`sweep/00025.png`) |
-| 4 | Title Start prompt | スタート | `$A9:CFD8..D3D8` (`4CFD8..4D3D8`) | 4bpp, **uncompressed** | OBJ | verified (`re_a9_c9d8.png`) |
+| 4 | Title Start prompt | スタート | `$A9:D1D8..D5D7` (`4D1D8..4D5D7`) | 4bpp, **uncompressed** | OBJ | verified (`re_a9_c9d8.png`) |
 | 5 | Game-select film strip cards (5) | フリープレイ / トーナメント / ペアマッチゲーム / パタパタじんとり / トライアスロンモード | `$A6:8000` (`30000..31D48`) | 4bpp, LZSS -> `0x3000` B | BG | verified (`re_lz_select_tiles.png`) |
 | 6 | Menu repeating backgrounds (3) | にんずうセレクト / ゲームセレクト / キャラクターセレクト | `$A6:AF55` (`32F55..33D52`) | 4bpp, LZSS -> `0x2000` B | BG | verified (`re_lz_select_tiles.png`) |
 | 7 | Donjara in-play badge | リーチ | `$A0:C370` (`04370..04753`) | 4bpp, LZSS -> `0x1000` B | OBJ/BG | verified (`re_lz_all_big.png`) |
-| 8 | Tournament top banner & bracket labels | ドンジャラトーナメント大会 / 優勝 / 準決勝 / 決勝 / A-Dブロック | `$A7:9CC9` (`39CC9..3ACF2`) | 4bpp, LZSS -> `0x2000` B | BG | verified (`re_lz_all_big.png`, `re_tour_tourn/sheet_2.png`) |
+| 8 | Tournament top banner & bracket labels | ドンジャラトーナメント大会 / 準決勝 / 決勝 (48 and 64 px wide) / A-Dブロック | `$A7:9CC9` (`39CC9..3ACF2`) | 4bpp, LZSS -> `0x2000` B | BG | verified (`re_lz_all_big.png`, `re_tour_tourn/sheet_2.png`) |
 | 9 | Tournament outcome banners | 決勝進出 / 予選落ち | `$A6:D582` (`35582..35CC5`) | 4bpp, LZSS -> `0x1000` B | BG/OBJ | verified (`re_lz_new_big.png`) |
 | 10 | Results / Score / Triathlon ranking labels | スコア / 1-4位 / ドンジャラ / フリープレイ / トーナメント / ペアマッチゲーム / パタパタじんとり / 同点 / トライアスロンモード | `$A6:BD52` (`33D52..3519F`) | 4bpp, LZSS -> `0x3000` B | BG | verified (`re_lz_new_big.png`) |
 | 11 | Slot-B coin link UI | ドンジャラ / まい / Bスロットのゲーム | `$A8:9B9E..$A8:B900` (`41B9E..43900`; note `41909..41B9E` are LZSS tilemaps for Options/Triathlon!) | 4bpp, **uncompressed** | BG/OBJ | verified (`re_a8_banners.png`, `work/states/slotb_coin.png`) |

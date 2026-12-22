@@ -41,7 +41,7 @@
     {
       "phase": 6,
       "name": "Translate",
-      "check": "python -X utf8 tools/batches.py check && python -X utf8 tools/batches.py lint && python -X utf8 -m pytest -q -p no:cacheprovider tests/test_gfx.py",
+      "check": "python -X utf8 tools/batches.py check && python -X utf8 tools/batches.py lint && python -X utf8 -m pytest -q -p no:cacheprovider tests/test_gfx.py && python -X utf8 tools/st.py qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts",
       "passes": true
     },
     {
