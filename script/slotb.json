@@ -13,7 +13,7 @@
    "box": "slotb",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}ドンジャラで\nコインをふやしちゃおう!{pal:0100}{wait}{pal:0000}",
-   "en": "{clr}{font:0100}{inv1}Win yourself more coins\nby playing Donjara!{pal:0100}{wait}{pal:0000}",
+   "en": "{clr}{font:0100}{inv1}Win more coins\nby playing Donjara!{pal:0100}{wait}{pal:0000}",
    "notes": "Slot-B intro page 1 (falls through to slotb_01)",
    "ptr_slot": "A2C71F"
   },
@@ -35,7 +35,7 @@
    "box": "slotb",
    "max": 0,
    "jp": "{clr}ふえたてんすうのぶんだけBのコインがふえるよ{pal:0100}{wait}{pal:0000}",
-   "en": "{clr}Every point you gain\nadds a coin in Slot B.{pal:0100}{wait}{pal:0000}",
+   "en": "{clr}Every point you gain\nadds a coin to Slot B.{pal:0100}{wait}{pal:0000}",
    "notes": "Slot-B intro page 3 (falls through to slotb_03)",
    "ptr_slot": "A2C723"
   },

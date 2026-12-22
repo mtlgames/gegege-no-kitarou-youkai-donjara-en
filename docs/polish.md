@@ -1,19 +1,25 @@
-- [ ] `select_00@A2D67C` - JP says you can play just one game (`1ゲームだけあそぶことができるよ`) - Slightly clipped imperative reads a touch stricter than the parallel, friendly sentence right after it (`You can play it with your friends!`) - `You can play\njust one game!`
-- [ ] `slotb_00@A2C72D` - JP invites the player to multiply their coins by playing Donjara (`ドンジャラでコインをふやしちゃおう!`) - `Win yourself` feels slightly jaunty/colloquial compared to the plain, earnest guide voice in `select_00`–`select_04`, `tourn_win_basic`, `tourn_win_special`, and `slotb_01`–`slotb_03` - `Win more coins\nby playing Donjara!`
-- [ ] `tourn_win_basic@A2CC64` - JP tells the player something good happens for winning Tournament Special, then encourages them to try Tournament Special next - Back-to-back repetition of `Tournament Special` reads slightly stiff in English (mirrors JP) - `Congratulations! You won!\nWin Tournament Special,\nand something good\nwill happen.{pal:0100}{wait}{pal:0000}Next, give it a try!{delay:0A00}{jmp:5FCC}{end}` (optional; keeping the full name is also clear for fast readers)
-- [ ] Tournament results picture - `Finalist!` reads paler than `Eliminated` (palette and outline are the original's, it flashes) - deepen the lower gradient
-- [ ] Tournament bracket pictures - `Finals`, `A Block` touch the frames below (sprite places are the original's) - trim letter height by a pixel
-- [ ] `yaku_02`, `yaku_06` - 妖怪大集合 - 大 is dropped - `Grand Yokai Gathering` if the 63 cells allow
-- [ ] `select_01@A2D6F6` - ぜんいんさんかのかちぬきせん - "that everyone joins" is a little awkward - `A knockout\ntournament for\nall players!`
-- [ ] `select_02@A2D796` - おなじえをあわせる - "same" is dropped - `Flip tiles and\nmatch the same\npictures!`
-- [ ] `select_03@A2D80E` - マスをはさんで is flanking as in Othello; "Trap" suggests surrounding - `Flank squares\nto expand your\nterritory!`
-- [ ] `select_04@A2D88A` - みっつのゲームのごうけいてん - "in three games" is less natural than "across three games" - `Compete for the\nbest total score\nacross three games!` if it fits
-- [ ] `bg3_tourn_intro_02@A7AE71`, `bg3_tourn_intro_03@A7AE71` - よせんのくみあわせをきめるよ - "draw the matches for the preliminaries" is a little wordy - `Let's set the` / `preliminary bracket!`
-- [ ] `yaku_04@A1D8D8` - 天敵セット - "Natural Enemy Set" is accurate but clinical - `Archrival Set`, or keep
+- [x] `select_00@A2D67C` - clipped imperative next to a friendly sentence - fixed: `You can play\na single game!`
+- [x] `slotb_00@A2C72D` - `Win yourself` too jaunty - fixed: `Win more coins\nby playing Donjara!`
+- [x] `tourn_win_basic@A2CC64` - `Tournament Special` twice in a row - waived: the JP repeats it too, and the full name says which mode to pick
+- [x] Tournament results picture - `Finalist!` reads paler than `Eliminated` - waived: it flashes pale to dark gold with the original's palette, and the dark phase is clear
+- [x] Tournament bracket pictures - `Finals`, `A Block` touch the frames below - waived: same sprite places as the JP labels, no letter is cut
+- [x] `yaku_02`, `yaku_06` - 妖怪大集合 - 大 was dropped - fixed: `Great Yokai Gathering`, `Great Yokai Gathering Special` ("Grand" is 1 px too wide)
+- [x] `select_01@A2D6F6` - "that everyone joins" awkward - fixed: `A knockout\ntournament for\nall players!`
+- [x] `select_02@A2D796` - "same" was dropped - fixed: `Flip tiles to\nfind matching\npictures!`
+- [x] `select_03@A2D80E` - "Trap" suggests surrounding - fixed: `Flank squares\nto expand your\nterritory!`
+- [x] `select_04@A2D88A` - "in three games" - fixed: `Compete for the\nbest total over\nthree games!`
+- [x] `bg3_tourn_intro_02@A7AE71`, `bg3_tourn_intro_03@A7AE71` - wordy - fixed: `Let's draw the` / `preliminary bracket!`
+- [x] `yaku_04@A1D8D8` - 天敵セット - "Natural Enemy Set" clinical - waived: it is the literal meaning
 - [x] `slotb_02@A2C799` - "Every point you gain adds a coin" states a 1:1 rate the JP leaves open - waived: the rate is 1:1 (`$A1:9995` and `$A1:999B` move one coin per point)
 - [x] `bg3_charsel_00@A0CBE4` - the English has no `1` before `P` - waived: `$A1:9000` stamps the player digit; the screen shows "1P, choose your character!"
-- [ ] `slotb_02@A2C799` - you add a coin "to" a slot, not "in" it - `Every point you gain\nadds a coin to Slot B.`
-- [ ] `yaku_00@A1D89C`, `yaku_05@A1D8E2` - 同種3セット, 同色3セット - "Three Same-Kind Sets" can be misread as sets each made of identical tiles - `3 Sets of One Kind`, `3 Sets of One Color`
-- [ ] `select_00@A2D67C` - "play it with your friends" has a redundant "it" - `You can\nplay with\nyour friends!`
-- [ ] `gfx/banner.png` - `Donjara Tournament` is a darker, muted magenta on the bracket screen and overhangs the ribbon outline a little (also on the results) - brighten the letter tones, trim the overhang
-- [ ] `gfx/logo_gegege.png` - `no` is solid black without a light rim, less contrast than the other logo words - thin light outline, or keep if it matches the original ink
+- [x] `slotb_02@A2C799` - "in" a slot - fixed: `adds a coin to Slot B.`
+- [x] `yaku_00@A1D89C`, `yaku_05@A1D8E2` - "Three Same-Kind Sets" can be misread - fixed: `3 Sets of One Kind`, `3 Sets of One Color`
+- [x] `select_00@A2D67C` - redundant "it" - fixed: `And you can\nplay with\nyour friends!`
+- [x] `gfx/banner.png` - `Donjara Tournament` darker, overhangs the ribbon a little - waived: the letters use the original's cycling colours and cover the same area as the JP lettering
+- [x] `gfx/logo_gegege.png` - `no` is solid black - waived: the original の is black with the same light rim
+- [x] `select_01@A2D6F6` - "for all players" can read as "any skill" - waived: the bubble shows on the Tournament card, where all eight characters are in the bracket
+- [x] `select_04@A2D88A` - "best total" leaves "score" implicit - waived: the next bubble line says "The highest score wins!!"
+- [x] Donjara pay box - uneven gaps round the points - fixed: number and `points` one column to the left
+- [x] Triathlon intro - `Event  1` gap too wide - fixed: 4 px less
+- [x] Pair Match, Pata-Pata - `Tiles left   4` gap - waived: the count is right-aligned in two digits, as in the original
+- [x] Donjara, Basic rules - no Reach offered one tile short (playtester) - waived: only Special rules have Reach, as in the original (`$A1:80FA` skips it when `$1295` is 0)

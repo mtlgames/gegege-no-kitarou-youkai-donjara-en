@@ -65,6 +65,10 @@ local SCENES = {
   results_pata      = { sc = 0x05, ram = { [0x7E1294] = 3, [0x7E1297] = 0 } },
   results_tri       = { sc = 0x05, ram = { [0x7E1294] = 4, [0x7E1297] = 0 } },
   podium            = { sc = 0x07, ram = { [0x7E1294] = 0 } },
+  -- the ball with the streamer opens only when first place's character ($12A1[$1299]) is the player's own ($15D1)
+  podium_won        = { sc = 0x07, ram = { [0x7E1294] = 1, [0x7E1297] = 0, [0x7E15D1] = 0 } },
+  donjara_draw      = { sc = 0x16, ram = { [0x7E1294] = 0 } },
+  donjara_won       = { sc = 0x14, ram = { [0x7E1294] = 0 } },
   pair_match        = { sc = 0x08, ram = { [0x7E1294] = 2 } },
   pata_pata         = { sc = 0x0C, ram = { [0x7E1294] = 3 } },
   tri_intro_1       = { sc = 0x17, ram = { [0x7E1294] = 2, [0x7E1297] = 1 } },

@@ -115,6 +115,26 @@ SCENES: dict[str, tuple] = {
         ["yaku_hand5_sc15.png", "yaku_hand6_sc15.png", "yaku_hand7_sc15.png", "yaku_hand8_sc15.png"],
         None, 2,
     ),
+    # The winner's bubble and flying letters, and the drawn hand (#13-#15)
+    "donjara_won": (
+        4000, [WARP, BOXES, HOOKS, COVER], ["SCENE='donjara_order'", "WIN=0x14", "WIN_SHOTS='80,152,185,210'"],
+        ["--mash", "30"], ["win_080.png", "win_152.png", "win_185.png", "win_210.png"], None, 2,
+    ),
+    "donjara_reach": (
+        # CHIPS_VAL turns Special rules on: only Special has Reach
+        9000, [WARP, BOXES, HOOKS, COVER], ["SCENE='donjara_order'", "REACH_BUBBLE=1", "CHIPS_VAL=50"],
+        ["--mash", "30"], ["reach_bubble.png"], None, 1,
+    ),
+    "donjara_drawn": (
+        4000, [WARP, BOXES, HOOKS, COVER], ["SCENE='donjara_order'", "WIN=0x16", "WIN_SHOTS='40,65,80'"],
+        ["--mash", "30"], ["win_040.png", "win_065.png", "win_080.png"], None, 2,
+    ),
+    # The player wins: the ball opens after A on the podium (#16, #17)
+    "podium_won": (
+        1700, [WARP, COVER], ["SCENE='podium_won'"],
+        ["--route-str", "900 -;6 a;700 -", "--shots", "960,1040,1070,1280,1400,1600"],
+        ["f000960.png", "f001040.png", "f001070.png", "f001280.png", "f001400.png", "f001600.png"], None, 2,
+    ),
     # 11. Tournament Intro & Bracket (#8 Donjara Tournament, A/B Block, Finals + both BG3 boxes)
     "tourn_bracket": (
         1600, [WARP, COVER], ["SCENE='tourn_intro'"],

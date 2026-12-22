@@ -1,0 +1,130 @@
+# Kana-looking runs left in the build, for tools/release.py (jp_left.py --orig --known). Each was read on 2026-12-22.
+# "old copy": tests/test_english.py proves that no code still points at the moved text and that every patched pointer
+# leads to English. A new run fails the release: read it before adding it here.
+# file offset, run, reason
+001479  ぃょうくす  rising and falling number table (bank $20), not text
+001485  ァォーオケスチナノヘムヤリロ゛ちとぬはふほむもやよりるろわん  rising and falling number table (bank $20), not text
+0014D7  んわろるりよやもむほふはぬとち゛ロリヤムヘノナチスケオーォァ  rising and falling number table (bank $20), not text
+001515  すくうょぃ  rising and falling number table (bank $20), not text
+001679  ぃょうくす  rising and falling number table (bank $20), not text
+001685  ァォーオケスチナノヘムヤリロ゛ちとぬはふほむもやよりるろわん  rising and falling number table (bank $20), not text
+008C73  ンをおしてサイコロふっね  old copy of charset donjara_a1, translated and moved; no code points here
+008CB9  からみな  old copy of charset donjara_a1, translated and moved; no code points here
+008CC5  きめまち  old copy of charset donjara_a1, translated and moved; no code points here
+0090F3  キャラクターをえら  old copy of charset charsel, translated and moved; no code points here
+00A69C  ーナメンたいか  old copy of charset tourn_intro, translated and moved; no code points here
+00A6B2  るよせんのくみあわをきめ  old copy of charset tourn_intro, translated and moved; no code points here
+00C82A  をニトツタ  code or pointer bytes, reads as nonsense
+00CC10  しエフと  code or pointer bytes, reads as nonsense
+00D504  ヌリヌぉ  code or pointer bytes, reads as nonsense
+013C10  ンをおしてサイコロふっね  old copy of charset donjara_a2, translated and moved; no code points here
+013C56  からみな  old copy of charset donjara_a2, translated and moved; no code points here
+013C62  きめまち  old copy of charset donjara_a2, translated and moved; no code points here
+014744  インをふやしちゃおう  old copy of slotb_00, translated and moved; no code points here
+014768  のコインをつかって  old copy of slotb_01, translated and moved; no code points here
+014784  ラしよう  old copy of slotb_01, translated and moved; no code points here
+01479C  えたてんすうの  old copy of slotb_02, translated and moved; no code points here
+0147B4  のコイン  old copy of slotb_02, translated and moved; no code points here
+0147C0  えるよむ  old copy of slotb_02, translated and moved; no code points here
+0147D8  てんすう  old copy of slotb_03, translated and moved; no code points here
+0147EC  インもへっちゃうん  old copy of slotb_03, translated and moved; no code points here
+01483C  いいえゆ  old copy of slotb_gap, translated and moved; no code points here
+01484C  かうコインのまいすうをきめてく  old copy of slotb_05, translated and moved; no code points here
+014880  イトルにも  old copy of slotb_06, translated and moved; no code points here
+014C6D  しょうおめ  old copy of tourn_win_basic, translated and moved; no code points here
+014C81  ーナメントス  old copy of tourn_win_basic, translated and moved; no code points here
+014C99  うしょうすると  old copy of tourn_win_basic, translated and moved; no code points here
+014CCF  トーナメント  old copy of tourn_win_basic, translated and moved; no code points here
+014CE3  ャルにちょうせんしてね  old copy of tourn_win_basic, translated and moved; no code points here
+014D0D  ーナメント  old copy of tourn_win_special, translated and moved; no code points here
+014D29  たきみにいいことをおしえてあ  old copy of tourn_win_special, translated and moved; no code points here
+014D57  タイトル  old copy of tourn_win_special, translated and moved; no code points here
+014D75  をおしてから  old copy of tourn_win_special, translated and moved; no code points here
+014D85  タートすると  old copy of tourn_win_special, translated and moved; no code points here
+014D97  トライアスロンモー  old copy of tourn_win_special, translated and moved; no code points here
+01503D  しゅもく  old copy of charset tri_header, translated and moved; no code points here
+015514  こうかも  old copy of charset options, translated and moved; no code points here
+015538  テレオモノラルむ  old copy of charset options, translated and moved; no code points here
+01554C  しさいふつやターす  old copy of charset options, translated and moved; no code points here
+01570B  トーナメントり  old copy of select_01, translated and moved; no code points here
+015721  いんさんかのかちぬきせん  old copy of select_01, translated and moved; no code points here
+01576F  しょうするといいことあるかも・・・  old copy of select_01, translated and moved; no code points here
+0157BF  をひらいておな  old copy of select_02, translated and moved; no code points here
+0157D1  をあわせる  old copy of select_02, translated and moved; no code points here
+0157FD  ともあそ  old copy of select_02, translated and moved; no code points here
+015833  スをはさん  old copy of select_03, translated and moved; no code points here
+015863  んすうの  old copy of select_03, translated and moved; no code points here
+01586F  かいひと  old copy of select_03, translated and moved; no code points here
+015893  ライアスロン  old copy of select_04, translated and moved; no code points here
+0158C7  けいてんをきそう  old copy of select_04, translated and moved; no code points here
+017099  クたクつ  code or pointer bytes, reads as nonsense
+017A10  てすういは  old copy of charset pairmatch, translated and moved; no code points here
+017D58  ンをおしてねあとかいー  old copy of charset patapata, translated and moved; no code points here
+01801C  がぎがあ  motion/position table, not text
+01AA4F  ざザぎぎ  motion/position table, not text
+01AAB2  ゥちらル  motion/position table, not text
+01B0B0  クタりタ  motion/position table, not text
+01B34F  ずげげぎ  motion/position table, not text
+01B54D  ばずずげげ  motion/position table, not text
+01B58B  みりみみ  motion/position table, not text
+01B74F  ばずげげ  motion/position table, not text
+01D289  ままホホ  motion/position table, not text
+01D4AD  ゜゜ンヘ  motion/position table, not text
+01E34A  ずげげぎぎぎ  motion/position table, not text
+01F07C  ややふへの  motion/position table, not text
+01F091  らよよた  motion/position table, not text
+01F0AB  ゜゛゛マママ  motion/position table, not text
+01F27A  ややふへの  motion/position table, not text
+01F28F  らよよた  motion/position table, not text
+01F980  ろらま゜  motion/position table, not text
+01FB0E  もわキキ  motion/position table, not text
+04317D  たみみりりり  picture data, reads as nonsense
+0431FD  タたたみみ  picture data, reads as nonsense
+04357E  たみみりり  picture data, reads as nonsense
+048EBD  たリトや  picture data, reads as nonsense
+0494BB  みーミミ  picture data, reads as nonsense
+04985B  みテした  picture data, reads as nonsense
+049E0A  るるんわ  picture data, reads as nonsense
+04A828  ぬまリタ  picture data, reads as nonsense
+04DFCD  たみみり  picture data, reads as nonsense
+04E0CB  わわりた  picture data, reads as nonsense
+051009  ヲァィゥェォャュョョッーアイウエヒフ  counting-up tile numbers, not text
+05B512  おおした  old copy of credits_01, translated and moved; no code points here
+05B534  えいさくる  old copy of credits_01, translated and moved; no code points here
+05B55A  レクター  old copy of credits_03, translated and moved; no code points here
+05B576  ひとしる  old copy of credits_03, translated and moved; no code points here
+05B594  レクター  old copy of credits_05, translated and moved; no code points here
+05B5AE  がまさる  old copy of credits_05, translated and moved; no code points here
+05B5F8  がひろき  old copy of credits_07, translated and moved; no code points here
+05B60A  はたけやま  old copy of credits_07, translated and moved; no code points here
+05B616  けいきる  old copy of credits_07, translated and moved; no code points here
+05B634  フィック  old copy of credits_09, translated and moved; no code points here
+05B650  おおはし  old copy of credits_09, translated and moved; no code points here
+05B65A  まさふみ  old copy of credits_09, translated and moved; no code points here
+05B6AA  さいとう  old copy of credits_11, translated and moved; no code points here
+05B6CA  がのりよしる  old copy of credits_11, translated and moved; no code points here
+05B700  おおくま  old copy of credits_13, translated and moved; no code points here
+05B70A  けんいちる  old copy of credits_13, translated and moved; no code points here
+05B744  かさはら  old copy of credits_15, translated and moved; no code points here
+05B74E  さなえる  old copy of credits_15, translated and moved; no code points here
+05B76E  ャルサンクス  old copy of credits_17, translated and moved; no code points here
+05B78E  がたかし  old copy of credits_17, translated and moved; no code points here
+05B7A6  がなるおる  old copy of credits_17, translated and moved; no code points here
+05B7D0  がひろし  old copy of credits_19, translated and moved; no code points here
+05B806  よしおる  old copy of credits_19, translated and moved; no code points here
+05B844  がむねあき  old copy of credits_21, translated and moved; no code points here
+05B858  はたおか  old copy of credits_21, translated and moved; no code points here
+05B862  ひろゆき  old copy of credits_21, translated and moved; no code points here
+05B87E  みつあきる  old copy of credits_21, translated and moved; no code points here
+05B8BE  がかつのりる  old copy of credits_23, translated and moved; no code points here
+05B8E8  おわりる  old copy of credits_25, translated and moved; no code points here
+063353  りわわりみみ  picture data, reads as nonsense
+0633A1  はすぁテテぬま  picture data, reads as nonsense
+063B05  ぐぐぐご  picture data, reads as nonsense
+063B15  ぎぎぎげ  picture data, reads as nonsense
+0642B3  ネとやわ  picture data, reads as nonsense
+064A91  りれレルンンんア  picture data, reads as nonsense
+064AD9  タタタふ  picture data, reads as nonsense
+065701  もヒすク  picture data, reads as nonsense
+068BB1  ェオソニラとむ  picture data, reads as nonsense
+076DDB  ヲマへほら  picture data, reads as nonsense

@@ -7,9 +7,9 @@ bg3_donjara_dice_01	A0CC62	donjara_a1	4	7	18	l	-	-
 bg3_donjara_turn_00	A0CD1C	donjara_a1	1	9	15	l	-	right after the player number: "P's turn"
 bg3_donjara_turn_01	A0CD1C	donjara_a1	5	8	12	l	-	number at columns 20-21
 bg3_donjara_payall_00	A0CDC9	donjara_a1	12	5	12	l	-	number at columns 17-19
-bg3_donjara_payall_01	A0CDC9	donjara_a1	12	21	6	l	-	after the number
+bg3_donjara_payall_01	A0CDC9	donjara_a1	12	20	6	l	-	after the number
 bg3_donjara_payone_00	A0CE7D	donjara_a1	12	8	9	l	-	right after the player number; points at columns 17-19
-bg3_donjara_payone_01	A0CE7D	donjara_a1	12	21	6	l	-	after the number
+bg3_donjara_payone_01	A0CE7D	donjara_a1	12	20	6	l	-	after the number
 bg3_donjara_order_00	A0CF2D	donjara_a1	1	7	18	l	-	-
 bg3_donjara_order_01	A0CF2D	donjara_a1	4	7	18	l	-	-
 bg3_charsel_00	A0CBE4	charsel	3	7	22	l	-	right after the player number (col 6): "P..."
@@ -24,7 +24,7 @@ bg3_continue_02	A6DD85	continue	14	15	6	l	-	-
 bg3_continue_03	A6DD85	continue	16	12	2	l	-	-
 bg3_continue_04	A6DD85	continue	16	15	6	l	-	-
 bg3_playercnt_00	A6A982	playercnt	3	7	18	c	-	-
-bg3_tri_header_00	A89B2B	tri_header	4	7	10	r	-	before the event number (column 18)
+bg3_tri_header_00	A89B2B	tri_header	4	8	10	r	-	ends in a space, right before the event number (column 18)
 bg3_tri_header_01	A89B2B	tri_header	4	19	0	l	-	in tri_header_00
 bg3_options_00	A89909	options	3	10	12	c	-	-
 bg3_options_01	A89909	options	8	6	11	l	-	-

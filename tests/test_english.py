@@ -219,8 +219,8 @@ def test_charset_lists_set_their_own_inversion(built):
 
 def test_a_wide_blank_closes_the_open_column():
     """TextChar.original moves on to the next whole column after a letter, even when the letter ends on one."""
-    assert font.width("i") < 8 and font.width("rr") == 8
-    assert fit.width("\u3000\u3000") == 33 and fit.width("i\u3000") == 25 and fit.width("rr\u3000") == 33
+    assert font.width("i") < 8 and font.width("B") == 8
+    assert fit.width("\u3000\u3000") == 33 and fit.width("i\u3000") == 25 and fit.width("B\u3000") == 33
 
 
 def test_unusable_characters_are_refused():

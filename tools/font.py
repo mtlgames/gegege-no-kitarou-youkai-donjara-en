@@ -39,7 +39,7 @@ def glyphs() -> dict[str, tuple[int, list[tuple[int, int]]]]:
                 px = [(1 + max(xo, 0) + x, top + y) for y, row in enumerate(bitmap) for x in range(w)
                       if int(row, 16) >> (len(row) * 4 - 1 - x) & 1]
                 assert all(1 <= x <= 14 and 1 <= y <= 14 for x, y in px), f"U+{code:04X} leaves the cell"
-                out[chr(code)] = (adv, px)
+                out[chr(code)] = (adv + (chr(code) == "r"), px)  # as designed, "rn" touches and reads as "m"
             bitmap = None
         elif bitmap is not None:
             bitmap.append(line)

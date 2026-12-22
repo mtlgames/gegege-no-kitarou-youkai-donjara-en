@@ -14,7 +14,7 @@
    "box": "yaku",
    "max": 0,
    "jp": "同種3セット",
-   "en": "Three Same-Kind Sets",
+   "en": "3 Sets of One Kind",
    "notes": "Same kind x3"
   },
   {
@@ -36,7 +36,7 @@
    "box": "yaku",
    "max": 0,
    "jp": "妖怪大集合スペシャル",
-   "en": "Yokai Gathering Special",
+   "en": "Great Yokai Gathering Special",
    "notes": "Yokai Gathering Special"
   },
   {
@@ -69,7 +69,7 @@
    "box": "yaku",
    "max": 0,
    "jp": "同色3セット",
-   "en": "Three Same-Color Sets",
+   "en": "3 Sets of One Color",
    "notes": "Same color x3"
   },
   {
@@ -80,7 +80,7 @@
    "box": "yaku",
    "max": 0,
    "jp": "妖怪大集合",
-   "en": "Yokai Gathering",
+   "en": "Great Yokai Gathering",
    "notes": "Yokai Gathering"
   },
   {

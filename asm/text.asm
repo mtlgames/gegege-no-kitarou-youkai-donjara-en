@@ -94,14 +94,14 @@ org $A1D63E : sta.l $7E41FA     ; chips, units
 org $A1D643 : sta.l $7E41FC
 org $A1D648 : sta.l $7E423A
 org $A1D64D : sta.l $7E423C
-org $A1D714 : sta.l $7E4334     ; points, tens
-org $A1D719 : sta.l $7E4336
-org $A1D71E : sta.l $7E4374
-org $A1D723 : sta.l $7E4376
-org $A1D732 : sta.l $7E4336     ; points, units
-org $A1D737 : sta.l $7E4338
-org $A1D73C : sta.l $7E4376
-org $A1D741 : sta.l $7E4378
+org $A1D714 : sta.l $7E4332     ; points, tens: column 17
+org $A1D719 : sta.l $7E4334
+org $A1D71E : sta.l $7E4372
+org $A1D723 : sta.l $7E4374
+org $A1D732 : sta.l $7E4334     ; points, units: column 18
+org $A1D737 : sta.l $7E4336
+org $A1D73C : sta.l $7E4374
+org $A1D741 : sta.l $7E4376
 org $A1D7C1 : sta.l $7E43F8     ; chips, units
 org $A1D7C6 : sta.l $7E43FA
 org $A1D7CB : sta.l $7E4438

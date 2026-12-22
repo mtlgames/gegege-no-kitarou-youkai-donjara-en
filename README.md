@@ -3,22 +3,34 @@
 Unofficial English fan translation of **Gegege no Kitarou: Youkai Donjara** (Sufami Turbo for the Super Famicom,
 Bandai, 1996): the source text and tools that build the patch.
 
-**Just want to play?** No release yet. When there is one, it will be under [Releases](../../releases). This repository
-holds no game data you can play; you need your own dump of the Japanese game.
+**Just want to play?** Download the patch from [Releases](../../releases) and follow its README. This repository holds
+no game data you can play; you need your own dump of the Japanese game.
 
 **Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow, crashes. Attaching a savestate
 helps most.
 
 ## Translation status
 
-Not started: the project setup is done, the text is still Japanese. Progress is in `docs/status.md`.
+| Part | Status |
+|---|---|
+| Menus, prompts, speech bubbles, winning hands | Translated |
+| Title screen, logo, banners, results and other lettering drawn as graphics | Translated |
+| Credits | Translated |
+| Sufami Turbo boot logo | Japanese: it belongs to the BIOS, not to the game |
+
+Tested in MesenCE (Mesen, build qa-3), not on real hardware. The Slot B coin mode was only tested up to its menus: it
+needs a second Bandai cartridge.
+
+Known issues: see [Issues](../../issues).
 
 ## What's here
 
 | Path | What it is |
 |---|---|
+| `script/` | Every text block: original Japanese and English. Translation fixes go here. |
+| `gfx/` | The redrawn lettering. |
 | `glossary.md` | Binding names, terms and style rules. |
-| `tools/` | Python build chain. |
+| `tools/` | Python build chain: extract, insert, lint, release. |
 | `tests/` | pytest suite (ROM-dependent tests skip when the ROM is absent). |
 | `docs/re/` | Reverse-engineering notes. |
 | `docs/decisions.md`, `docs/status.md`, `docs/status.json` | Rulings with their reasons; current progress and open bugs; each phase's check and whether it passed. |
@@ -34,7 +46,8 @@ Needs Python 3.12+ with pytest, and your own dump of the Japanese game.
 git clone https://github.com/mtlgames/gegege-no-kitarou-youkai-donjara-en
 cd gegege-no-kitarou-youkai-donjara-en
 # copy your dump to: rom/kitarou-donjara.st
-#   (524288 bytes, SHA-1 965b2582b13ee361eca93937b1b093049bc8d958; the build refuses any other dump, see rom.sha1)
+#   (524288 bytes, CRC32 4296500D, MD5 c9cae86f503bd0b6ebef6c481b179536,
+#   SHA-1 965b2582b13ee361eca93937b1b093049bc8d958; the build refuses any other dump, see rom.sha1)
 python -X utf8 tools/build.py                          # -> build/donjara_en.st
 python -X utf8 tools/check.py                          # text lint, width gate, tests
 ```

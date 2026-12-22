@@ -2,9 +2,9 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, not started. Last build: Phase 8 QA-verified English build (2026-12-22,
-  `sha1=d2109899114b919e14f6f1a1c39ff9b012a0652f`, 1 MiB); boot smoke, 40 tests, lint, width gate, 30/30 visual QA
-  verdicts, and 100/107 text coverage (`7` waived, `0` failing) pass.
+- **Phase:** 9. Release: v1.0 zip built and verified, not published (2026-12-22). Build
+  `sha1=31396ab56b006a20ce98b623ab706313006cba11` (CRC32 `C7F0574E`, 1 MiB); `release/Youkai_Donjara_EN_v1.0.zip` (`.bps` +
+  README). Every gate in `tools/release.py` passes.
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -77,9 +77,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
   issues`), and confirmed `qa_gate.py check` (`30/30 ok, 0 stale`), `qa_gate.py scope` (`0 scenes`), `textcover.py`
   (`100/107 shown, 7 waived, 0 failing`), `inkbox.py` (`0-1 px` on all pure centred boxes), `ocr_jp.py` (`0` real JP),
   `freeze.py` (`0` frozen states), and boot smoke all pass.
-- **Next:** Phase 9. Resolve/tick `docs/polish.md`, run agent playtesters on the release candidate, wire `tools/release.py`
-  (with `jp_left.py`, `bps.py`, `patchaudit.py`, README hashes/placeholders), re-tour any touched scenes (`qa_gate.py scope`),
-  and build + verify the release zip (never run `gh release create`).
+  Phase 9 (release): agent playtests of Free Play, Pair Match, Pata-Pata, Triathlon (reports in `work/play/`), a Tournament
+  run played to elimination and the Slot B menus (no reports written) found Japanese the phase 1 survey had missed: Donjara
+  bubbles, flying letters, drawn hand, podium win (#13-#17 in `docs/re/graphics.md`). All redrawn and seen on a cold boot. Also
+  fixed: "rn"/"rr" touching, pay box and event header spacing, all of `docs/polish.md`. The playtests ran on the build before
+  these fixes; the final build was checked by the 34-scene tour, not replayed by a playtester. Visual QA
+  (`antigravity:gemini-4-neon-high`): 29/34 sheets passed by the reviewer; 5 flags (`select_text`, `slotb_text`,
+  `tri_intro_1..3`) were measured as false alarms and overruled by the author (`work/qa/verdicts/zz_recheck_p9.tsv`).
+  Leftover Japanese-looking data that is not text: `docs/jp_kept.txt`.
+- **Next:** the owner tests `build/donjara_en.st` and publishes v1.0 (`gh release create` is theirs to run).
 - **Open bugs:** none.
 - **Not verified:** Keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.

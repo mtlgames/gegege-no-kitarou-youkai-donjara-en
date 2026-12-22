@@ -316,7 +316,7 @@
    "box": "bg3_tourn_intro",
    "max": 10,
    "jp": "よせんのくみあわせを",
-   "en": "Let's draw the matches",
+   "en": "Let's draw the",
    "notes": "よせんのくみあわせを"
   },
   {
@@ -336,7 +336,7 @@
    "box": "bg3_tourn_intro",
    "max": 4,
    "jp": "きめるよ",
-   "en": "for the preliminaries!",
+   "en": "preliminary bracket!",
    "notes": "きめるよ"
   },
   {
@@ -471,7 +471,7 @@
    "box": "bg3_tri_header",
    "max": 2,
    "jp": "だい",
-   "en": "Event",
+   "en": "Event ",
    "notes": "だい (followed by dynamic event digit)"
   },
   {

@@ -46,6 +46,18 @@ blocks move to the new banks through the same table as the text screens (`$A0:96
 | 11 | Donjara, Slot B Game, coins | `$A8:9B9E` | map `$A8:AC3E` |
 | 12 | Finished! | `$A7:E6AB` = OBJ `$120`+, four 48x48 groups 40 px apart, three colours each | sprites at the end of Pair Match and Pata-Pata |
 
+### Found by the phase 9 playtesters (#13-#17, missed by the survey), also redrawn
+
+| # | Screen / Japanese | English | Tiles | Seen in tour scene |
+|---|---|---|---|---|
+| 13 | Donjara speech bubbles: リーチ, ドンジャラ | Reach! / Donjara! | `$A0:D41D` = OBJ `$1C0`+, loaded with the table, not per turn | `donjara_reach` (Special rules only), `donjara_won` |
+| 14 | Donjara won, flying letters: ドンジャラ | Donjara | `$A0:D8E5` | `donjara_won` |
+| 15 | Donjara, no tiles left and no winner: ながれ | Draw! | `$A0:D06D` | `donjara_drawn` |
+| 16 | Podium, a player is first | YOU WIN! | `$A7:AF98`, rows 5-9 | `podium_won` |
+| 17 | Podium, the ball's streamer | Well done! Kitaro | `$A7:BD05` | `podium_won` (after A) |
+
+A savestate made on an older build keeps the old tiles in VRAM: check these from a cold boot.
+
 - Results: players with equal scores get the same number ("1 1 3 4"), and the game stamps the number, so it is "No. 1", not
   "1st". The number is copied 4 columns further right (`$A2:9692`, `969E`, `96AA`, `96B6`); the 6-column wipe for an
   absent player (`$A2:9B6D`) covers both.

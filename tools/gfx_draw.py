@@ -44,12 +44,12 @@ def ink(text: str, name: str, size: int = 0, spacing: int = 0) -> set[tuple[int,
         w = im.load()
         return {(x - 40, y - 40) for y in range(160) for x in range(600) if w[x, y] > 127}, round(f.getlength(t))
 
-    if spacing:
+    if spacing or name.startswith("helv") and ("rn" in text or "rr" in text):  # these touch in Helvetica and read as "m"
         px, pen = set(), 0
-        for c in text:
+        for n, c in enumerate(text):
             m, adv = mask(c)
             px |= {(x + pen, y) for x, y in m}
-            pen += adv + spacing
+            pen += adv + spacing + (text[n:n + 2] in ("rn", "rr"))
     else:
         px = mask(text)[0]
     x0, y0 = min(x for x, _ in px), min(y for _, y in mask("H")[0])
@@ -273,9 +273,68 @@ def in_play() -> None:
     a.save("finished")
 
 
+def donjara_calls() -> None:
+    """The speech bubbles at the portraits and the big letters that fly in when a hand is won or nobody wins."""
+    a = Art(128, 32, 0)
+    for left, t, w, fill in ((0, "Reach!", 42, 13), (64, "Donjara!", 48, 11)):
+        m = Image.new("L", (64, 32))
+        d = ImageDraw.Draw(m)
+        d.ellipse((5, 1, 61, 28), fill=255)
+        d.polygon([(1, 25), (8, 14), (16, 24)], fill=255)
+        px = {(x, y) for x in range(64) for y in range(32) if m.getpixel((x, y))}
+        inner = px - {(x + i, y + j) for x, y in grow(px) for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))}
+        a.put(px, 14, left).put(inner, 15, left)
+        letters = boxed(t, "LilitaOne-Regular", w, 15)
+        a.text(letters, fill, 14, left + 33 - w // 2, 7, True)
+    a.save("bubbles")
+
+    # One 32x32 group of sprites per part; the groups fly in one after the other and stand side by side in an arc
+    a = Art(128, 32, 0)
+    for n, (t, w, h) in enumerate((("Do", 28, 24), ("n", 20, 19), ("ja", 27, 27), ("ra", 28, 19))):
+        px = boxed(t, "LilitaOne-Regular", w, h)
+        y = 29 - h
+        a.put(grow(px, True), 1, 32 * n + 16 - w // 2, y)
+        a.put(px, lambda x, y, h=h: 10 + min(5, (y * 12 // h + (x + y) % 2) // 2), 32 * n + 16 - w // 2, y)
+    a.save("fly_donjara")
+
+    a = Art(96, 32, 0)
+    for n, (t, w, h) in enumerate((("Dr", 28, 24), ("a", 25, 19), ("w!", 28, 24))):
+        px = boxed(t, "LilitaOne-Regular", w, h)
+        x0, y0 = 32 * n + 16 - w // 2, 29 - h
+        # each group has its own colours: dark at the top, bright at the bottom, light edge (1 4 7 11 / 2 5 8 12 / 3 6 9 13)
+        a.put(grow(px, True), 7 + n, x0, y0)
+        a.put(px, lambda x, y, h=h, n=n: (11 if y * 3 < h - (x + y) % 2 * 3 else 4 if y * 3 < 2 * h - (x + y) % 2 * 3 else 1) + n,
+              x0, y0)
+    a.save("fly_draw")
+
+
+def celebration() -> None:
+    """The podium when the player wins: two 40x40 pictures left and right of the winner, and the streamer in the ball."""
+    a = Art(80, 40, 0)
+    shades = (12, 11, 10, 9, 7, 6, 5, 4, 3, 2, 1)
+    for left, t in ((0, "YOU"), (40, "WIN!")):
+        px = boxed(t, "LilitaOne-Regular", 36, 32)
+        a.put(grow(px, True), 13, left + 2, 4)
+        a.put(px, lambda x, y: shades[min(10, (y * 22 // 32 + (x + y) % 2) // 2)], left + 2, 4)
+    a.save("you_win")
+
+    # The streamer unrolls in 4 pictures; the last one, at (40, 32), shows all of the text, the others its first rows.
+    # The text runs down the paper (48 px), so letters lie on their side: rows of the letter become columns.
+    a = Art(64, 96)
+    text = {(right - y, top + x) for t, right, top in (("Well done!", 57, 39), ("Kitaro", 49, 57)) for x, y in ink(t, "helvB08")}
+    paper = {36: (48, 59), 37: (47, 59), 38: (46, 59), 39: (45, 59), 84: (45, 58), 85: (45, 58),
+             86: (45, 58), 87: (46, 57), 88: (47, 56)}
+    area = {(x, y) for y in range(36, 89) for x in range(44, 60)
+            if paper.get(y, (44, 59))[0] <= x <= paper.get(y, (44, 59))[1]}
+    assert text <= area, sorted(text - area)
+    for dx, dy, last in ((-32, -16, 40), (0, -33, 52), (-32, 0, 67), (0, 0, 88)):
+        a.put({p for p in area if p[1] <= last}, 13, dx, dy).put({p for p in text if p[1] <= last}, 12, dx, dy)
+    a.save("streamer")
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    for draw in (logos, cards, results, backgrounds, slot_b, tournament, in_play):
+    for draw in (logos, cards, results, backgrounds, slot_b, tournament, in_play, donjara_calls, celebration):
         draw()
     names = sorted(p for p in OUT.glob("*.png") if p.name != "_sheet.png")
     sheet = Image.new("RGB", (1160, 1400), (110, 110, 140))

@@ -9,7 +9,9 @@
 --   RESULTS_STRESS=1   : in Results, set tied 4-digit scores (9999, 9999, 1230, 0) for tie + max-digit stress
 --   RESULTS_TOURN=1    : in Results (Tournament), set scores so 2 Finalists + 2 Eliminated display clearly
 --   PODIUM_WIN=0|1     : in Podium, set Tournament winner ($1294=1, $15D1=0, $1295=PODIUM_WIN) -> transitions to 0x0F with portrait
---   OPT_STRESS=1       : in Options, set max turns/BGM/SFX (99) after cycling Difficulty and Sound
+--   WIN_SHOTS='80,185' : with boxshots.lua's WIN=0x14|0x16 (hand won | nobody wins): shoot that many frames into the scene
+--   REACH_BUBBLE=1     : in Donjara (use --mash), shoot the first "Reach!" speech bubble
+--   OPT_STRESS=1     : in Options, set max turns/BGM/SFX (99) after cycling Difficulty and Sound
 --   CREDITS_SHOTS=1    : in Credits, shoot every card as it finishes fading/typing
 
 local function rd(a) return emu.read(a, emu.memType.snesMemory) end
@@ -79,6 +81,7 @@ local reach_seen = 0
 local finish_t = 0
 local inplay = 0
 local podium_shots = 0
+local win_t = 0
 
 if REACH_DEMO then
   L.on_exec(0xA1DA15, 0xA1DA15, function()
@@ -173,6 +176,26 @@ L.on_frame(function(n)
         end
       end
     end
+  end
+
+  if REACH_BUBBLE and sc >= 0x10 and sc <= 0x11 then
+    if win_t > 0 then
+      win_t = win_t + 1
+      if win_t == 12 then L.shot("reach_bubble.png"); L.finish(0) end
+    else
+      for i = 0, 508, 4 do  -- the bubble's first sprite: tile $1C0, on screen
+        local function oam(k) return emu.read(i + k, emu.memType.snesSpriteRam) end
+        if oam(2) == 0xC0 and oam(3) & 1 == 1 and oam(1) < 0xE0 then win_t = 1 end
+      end
+    end
+  end
+
+  if WIN_SHOTS and WIN and sc == WIN then
+    win_t = win_t + 1
+    for t in WIN_SHOTS:gmatch("%d+") do
+      if tonumber(t) == win_t then L.shot(string.format("win_%03d.png", win_t)) end
+    end
+    if win_t == 260 then L.finish(0) end
   end
 
   if PODIUM_WIN ~= nil then

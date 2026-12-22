@@ -34,6 +34,11 @@ SHEETS = {
     0xA7E6AB: [("finished", 0, 0, 40, 48, 0, 0), ("finished", 40, 0, 40, 48, 6, 0),
                ("finished", 80, 0, 40, 48, 0, 6), ("finished", 120, 0, 48, 48, 6, 6)],
     0xA0C370: [("reach", 0, 0, 16, 16, 14, 4), ("reach", 16, 0, 16, 16, 3, 4)],  # right half: free tiles, see ReachBadge
+    0xA0D41D: [("bubbles", 0, 0, 128, 32, 0, 0)],
+    0xA0D8E5: [("fly_donjara", 0, 0, 128, 32, 0, 0)],
+    0xA0D06D: [("fly_draw", 0, 0, 96, 32, 0, 0)],
+    0xA7AF98: [("you_win", 0, 0, 80, 40, 0, 5)],
+    0xA7BD05: [("streamer", 0, 0, 64, 96, 0, 0)],
 }
 WIPE = {0xA98000: [(0, 0, 16, 12)], 0xA7E6AB: [(0, 0, 16, 12)]}  # tile column, row, columns, rows emptied first
 
