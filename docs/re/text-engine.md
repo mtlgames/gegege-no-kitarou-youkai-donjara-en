@@ -147,5 +147,4 @@ Tables: `tbl/jp.tbl` (2bpp `$07:B000`, 16-bit LE, `0000=　` distinct from `2000
 unlocks **Triathlon Mode** (`トライアスロンモード`) in the game-select film strip (`work/qa/re_tour_select/sheet_2.png`).
 
 ## Notes for Phase 5
-- Confirm reachability of `$A1:F449` (`dice_prompt_00` at `$A1:F4A5`, 1bpp half-width) and `$A2:C80F` (`slotb_gap`, `コインでドンジャラする?`) during the Phase 5 marker build.
-- Note `$A0:B038` BG3 charset screens are baked into LZSS tilemaps — Phase 5/7 needs to handle replacing both the charset tables (or switching to a cart VWF/8×16 font hook) and their tilemap blocks.
+- Done, see `english-engine.md`: `dice_prompt_00` is dead code, `slotb_gap` is reachable, the `$A0:B038` screens get new charset lists and maps.

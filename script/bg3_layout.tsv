@@ -1,0 +1,61 @@
+# Where the English for each pre-drawn BG3 line goes (tools/english.py). Tile units (8 px); one row = one 16 px line.
+# align: l c r. fixed = text that is not in ui_bg3.json (signs and numbers the game copies). cols 0 = not drawn: its
+# meaning is in the line named in the note. The code draws the numbers; their columns are set in asm/text.asm.
+# id	map	charset	row	col	cols	align	fixed	note
+bg3_donjara_dice_00	A0CC62	donjara_a1	2	7	18	l	-	-
+bg3_donjara_dice_01	A0CC62	donjara_a1	4	7	18	l	-	-
+bg3_donjara_turn_00	A0CD1C	donjara_a1	1	9	15	l	-	right after the player number: "P's turn"
+bg3_donjara_turn_01	A0CD1C	donjara_a1	5	8	12	l	-	number at columns 20-21
+bg3_donjara_payall_00	A0CDC9	donjara_a1	12	5	12	l	-	number at columns 17-19
+bg3_donjara_payall_01	A0CDC9	donjara_a1	12	21	6	l	-	after the number
+bg3_donjara_payone_00	A0CE7D	donjara_a1	12	8	9	l	-	right after the player number; points at columns 17-19
+bg3_donjara_payone_01	A0CE7D	donjara_a1	12	21	6	l	-	after the number
+bg3_donjara_order_00	A0CF2D	donjara_a1	1	7	18	l	-	-
+bg3_donjara_order_01	A0CF2D	donjara_a1	4	7	18	l	-	-
+bg3_charsel_00	A0CBE4	charsel	3	4	25	l	-	right after the player number: "P..."
+bg3_charsel_code_00	-	charsel	3	3	26	c	-	drawn by code at $A1:9031 from 13 cells in a row
+bg3_tourn_intro_00	A7AE71	tourn_intro	1	5	22	c	-	-
+bg3_tourn_intro_01	A7AE71	tourn_intro	3	5	22	c	-	-
+bg3_tourn_intro_02	A7AE71	tourn_intro	9	6	20	c	-	-
+bg3_tourn_intro_03	A7AE71	tourn_intro	11	6	20	c	-	-
+bg3_continue_00	A6DD85	continue	11	11	10	c	-	-
+bg3_continue_01	A6DD85	continue	14	12	2	l	-	-
+bg3_continue_02	A6DD85	continue	14	15	6	l	-	-
+bg3_continue_03	A6DD85	continue	16	12	2	l	-	-
+bg3_continue_04	A6DD85	continue	16	15	6	l	-	-
+bg3_playercnt_00	A6A982	playercnt	3	7	18	c	-	-
+bg3_tri_header_00	A89B2B	tri_header	4	8	10	r	-	before the event number (column 18)
+bg3_tri_header_01	A89B2B	tri_header	4	19	0	l	-	in tri_header_00
+bg3_options_00	A89909	options	3	10	12	c	-	-
+bg3_options_01	A89909	options	8	6	11	l	-	-
+bg3_options_02	A89909	options	8	18	10	l	-	first value; same text as options_12
+bg3_options_03	A89909	options	11	6	11	l	-	-
+bg3_options_04	A89909	options	14	6	11	l	-	-
+bg3_options_05	A89909	options	17	6	11	l	-	-
+bg3_options_06	A89909	options	20	6	11	l	-	-
+bg3_options_07	A89909	options	20	18	8	l	-	first value; same text as options_09
+bg3_options_08	A89909	options	23	6	11	l	-	-
+bg3_options_09	A89909	options	30	0	8	l	-	copied to row 20
+bg3_options_10	A89909	options	30	8	8	l	-	copied to row 20
+bg3_options_11	A89909	options	32	0	10	l	-	copied to row 8
+bg3_options_12	A89909	options	34	0	10	l	-	copied to row 8
+bg3_options_13	A89909	options	36	0	10	l	-	copied to row 8
+bg3_pairmatch_00	A7EE8F	pairmatch	1	10	13	l	-	right after the player number: "P's turn"
+bg3_pairmatch_01	A7EE8F	pairmatch	4	9	7	l	-	number at columns 16-17
+bg3_pairmatch_02	A7EE8F	pairmatch	4	19	0	l	-	in pairmatch_01
+bg3_pairmatch_03	A7EE8F	pairmatch	9	10	3	l	-	right after the player number
+pairmatch_plus10	A7EE8F	pairmatch	32	0	6	r	+10 	copied to row 9, column 13
+pairmatch_plus5	A7EE8F	pairmatch	32	8	6	r	+5 	copied to row 9, column 13
+pairmatch_plus1	A7EE8F	pairmatch	32	16	6	r	+1 	copied to row 9, column 13
+bg3_pairmatch_04	A7EE8F	pairmatch	9	19	4	l	-	after the score
+bg3_pairmatch_05	A7EE8F	pairmatch	12	9	14	c	-	-
+bg3_pairmatch_06	A7EE8F	pairmatch	12	15	0	l	-	in pairmatch_05
+bg3_pairmatch_07	A7EE8F	pairmatch	17	7	19	l	-	right after the player number
+bg3_pairmatch_08	A7EE8F	pairmatch	20	18	8	l	-	after the score (columns 14-16)
+bg3_pairmatch_09	A7EE8F	pairmatch	25	6	21	l	-	right after the player number
+bg3_pairmatch_10	A7EE8F	pairmatch	28	18	8	l	-	after the score (columns 14-16)
+bg3_patapata_00	A8981E	patapata	1	10	14	l	-	right after the player number: "P's turn"
+bg3_patapata_01	A8981E	patapata	4	7	18	l	-	-
+bg3_patapata_02	A8981E	patapata	7	7	4	l	-	before the number (columns 11-12)
+bg3_patapata_03	A8981E	patapata	7	14	5	l	-	after the number, in its colour
+bg3_patapata_04	A8981E	patapata	7	19	6	l	-	-

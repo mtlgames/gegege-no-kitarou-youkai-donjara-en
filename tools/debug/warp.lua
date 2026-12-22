@@ -25,8 +25,10 @@ local function poke(a, v) return emu.write(a, v, emu.memType.snesMemory) end
 local SAFE_ADDR, SAFE_VAL = 0x7E0081, 0x03
 local SAFE_MIN_FRAME = 600
 
--- Game-select description pointers ($A2:D66E table, bank $A2)
-local SELECT_PTRS = { [0] = 0xD67C, [1] = 0xD6F6, [2] = 0xD796, [3] = 0xD80E, [4] = 0xD88A, [5] = 0xD8E0, [6] = 0xD910 }
+-- Game-select description pointers: table $A2:D66E, text bank in the operand at $A2:D65C (the English build moves both)
+local function select_ptr(i)
+  return peek(0xA2D66E + i * 2) | peek(0xA2D66F + i * 2) << 8 | peek(0xA2D65C) << 16
+end
 
 -- Common player setup so portraits, turn order, and AI flags are valid regardless of warp target.
 local function default_players()
@@ -90,15 +92,15 @@ end
 -- Hook for Game Select description override (s04 init resets $15B4=0 and prints D67C)
 local sel_hook_done = false
 if cfg and cfg.sel ~= nil and cfg.sel ~= 0 then
-  local ptr = SELECT_PTRS[cfg.sel]
   L.on_exec(0xA2D653, 0xA2D653, function()
     if not sel_hook_done then
       sel_hook_done = true
       poke(0x7E15B4, cfg.sel)
       poke(0x7E15B5, 5)
+      local ptr = select_ptr(cfg.sel)
       poke(0x7E0097, ptr & 0xFF)
       poke(0x7E0098, (ptr >> 8) & 0xFF)
-      poke(0x7E0099, 0xA2)
+      poke(0x7E0099, ptr >> 16)
     end
   end)
 end

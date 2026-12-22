@@ -1,0 +1,2 @@
+# id reason
+dice_prompt_00 dead code ($A1:F430 is never called): no screen shows it, docs/re/english-engine.md

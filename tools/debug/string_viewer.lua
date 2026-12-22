@@ -17,11 +17,21 @@ end
 local function peek(a) return emu.read(a, emu.memType.snesMemory) end
 local function poke(a, v) return emu.write(a, v, emu.memType.snesMemory) end
 
+-- Text addresses, read from the ROM's own pointer tables and code operands: the English build moves the text.
+local function ptrs(bank_at, first, count, step)
+  local out = {}
+  for i = 0, count - 1 do
+    local a = first + i * step
+    out[#out + 1] = peek(a) | peek(a + 1) << 8 | peek(bank_at) << 16
+  end
+  return out
+end
+
 local BLOCKS = {
-  select  = { sc = 0x04, list = { 0xA2D67C, 0xA2D6F6, 0xA2D796, 0xA2D80E, 0xA2D88A, 0xA2D8E0, 0xA2D910 } },
-  slotb   = { sc = 0x0D, list = { 0xA2C72D, 0xA2C765, 0xA2C799, 0xA2C7D1, 0xA2C80B, 0xA2C849, 0xA2C873 } },
-  tourn   = { sc = 0x0F, list = { 0xA2CC64, 0xA2CD06 } },
-  credits = { sc = 0x19, list = { 0xABB4DB } },
+  select  = { sc = 0x04, list = ptrs(0xA2D65C, 0xA2D66E, 7, 2) },
+  slotb   = { sc = 0x0D, list = ptrs(0xA2C32B, 0xA2C71F, 7, 2) },
+  tourn   = { sc = 0x0F, list = ptrs(0xA2CC49, 0xA2CC44, 2, 14) },
+  credits = { sc = 0x19, list = ptrs(0xAB8315, 0xAB8310, 1, 2) },
 }
 
 local blk = BLOCKS[VIEW_BLOCK or "select"]
@@ -30,6 +40,7 @@ if not blk then error("string_viewer.lua: unknown VIEW_BLOCK " .. tostring(VIEW_
 local warped = false
 local idx = 0
 local hold = 0
+local settle = 0
 local need_trigger = false
 local active_ptr = nil
 
@@ -77,7 +88,10 @@ L.on_frame(function(n)
 
   -- First shot after previous string finished drawing (when $11DC is 0 or 2=wait)
   local st = peek(0x7E11DC)
-  if st == 1 then return end
+  if st == 1 then settle = 0; return end
+  settle = settle + 1
+  if settle < 20 then return end -- let the fade-in and the last glyph uploads finish
+  settle = 0
 
   if idx > 0 then
     L.shot(string.format("%s_%02d_%06X.png", VIEW_BLOCK or "select", idx - 1, active_ptr))

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build, not started. Last build: identical to the original (2026-12-22, `sha1=965b2582b13ee361eca93937b1b093049bc8d958`).
+- **Phase:** 6. Translate, not started. Last build: no English yet, so identical to the original (2026-12-22, `sha1=965b2582b13ee361eca93937b1b093049bc8d958`); the marker build boots and all boxes are measured.
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -43,10 +43,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
   and `docs/re/graphics.md`). Updated `glossary.md` with recurring game-mode terms. Added `tests/test_extract.py`
   (byte-exact roundtrip, coverage, pointer slots, deterministic re-extract, BG3 quad/palette checks); `check.py` passes
   (12/12 tests) and `batches.py` indexes all 107 entries.
-- **Next:** Phase 5. Engine spike and marker build: choose English font/VWF path (cart font + VWF hook vs built-in
-  `$11D9=1` half-width path), repack extra BG3 text LZSS blocks in `build.py`, produce marker build, verify reachability
-  of `$A1:F449` (`dice_prompt_00`) and `$A2:C80F` (`slotb_gap`), run `jp_left.py` on marker build, and pass `boxes.py`.
+  Phase 5 (engine and marker build): VWF English renderer in Helvetica 12 with the BIOS outline, 1 MiB cart, pre-drawn BG3
+  screens rebuilt from `script/bg3_layout.tsv`; design, hooks and traps in `docs/re/english-engine.md`. `build.py --marker`
+  fills every box to its limit; `tools/boxtour.py` shoots all 15 text groups (cold and played); `tools/fit.py` is the
+  width gate (91 strings, 0 problems). 29/29 scenes also boot on the marker build.
+- **Next:** Phase 6. Fill `docs/translator-brief.md` / `glossary.md` if still template, translate `script/*.json` (`en`
+  fields; budgets in `docs/boxes.tsv`, for `ui_bg3` the `cols` x 8 px in `script/bg3_layout.tsv`), redraw the 12
+  tile-drawn elements of `docs/re/graphics.md`, reviewer pass. Hand names share 63 cells of 16 px: 126 px each on average.
+  Digits the game stamps sit at fixed spots inside some BG3 lines: look at the `bg3_*` box shots before wording those.
 - **Open bugs:** none.
-- **Not verified:** keyboard input in the Mesen window (unattended run; scripted input works). The key map in
+- **Not verified:** the portrait square on the tournament-win screen shows noise after a warp, on the original too (the
+  warp sets no winner); see it after a played tournament in phase 8. Keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
 - **Waiting on the user:** nothing.

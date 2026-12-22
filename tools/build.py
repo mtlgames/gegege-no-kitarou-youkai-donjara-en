@@ -1,11 +1,13 @@
 """build.py: rom/kitarou-donjara.st + this repo -> build/donjara_en.st.
 
-Phase 3 identity build: unpacks the ROM into header, LZSS blocks, and raw gaps/data,
-then repacks with no edits to produce a byte-identical output.
+Unpacks the ROM into header, LZSS blocks, and raw gaps/data and repacks it. With no English in script/ the result is
+byte-identical to the original; with English, tools/english.py adds the text engine, font and text (1 MiB ROM).
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
+import json
 from pathlib import Path
 
 import check_rom
@@ -70,13 +72,42 @@ def build(rom: bytes, *, lzss_edits: dict[int, bytes] | None = None) -> bytes:
     return repack(image, lzss_edits=lzss_edits)
 
 
-if __name__ == "__main__":
+def script_texts() -> dict[str, str]:
+    """{entry id: English} from script/*.json, empty until phase 6 fills it."""
+    out = {}
+    for path in sorted((ROOT / "script").glob("*.json")):
+        for e in json.loads(path.read_text(encoding="utf-8")).get("entries", []):
+            if e.get("en"):
+                out[e["id"]] = e["en"]
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--marker", action="store_true", help="[id] marker text in every box -> build/donjara_marker.st")
+    ap.add_argument("--qa", action="append", default=[], metavar="ID=TEXT",
+                    help=r"replace one string (\n = line break) -> build/donjara_qa.st")
+    a = ap.parse_args()
     check_rom.check()
     orig = ROM.read_bytes()
-    built = build(orig)
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.unlink(missing_ok=True)  # a failed build must not leave a stale ROM
-    OUT.write_bytes(built)
+    built, out = build(orig), OUT
+    texts = script_texts()
+    if a.marker:
+        import marker
+        texts, out = marker.texts(), OUT.with_name("donjara_marker.st")
+    if a.qa:
+        texts |= {k: v.replace("\\n", "\n") for k, v in (q.split("=", 1) for q in a.qa)}
+        out = OUT.with_name("donjara_qa.st")
+    out.parent.mkdir(exist_ok=True)
+    out.unlink(missing_ok=True)  # a failed build must not leave a stale ROM
+    if texts:
+        import english
+        built = english.apply(built, texts)
+    out.write_bytes(built)
     sha = hashlib.sha1(built).hexdigest()
     ident = "identical" if built == orig else f"differs ({sum(a != b for a, b in zip(orig, built))} B)"
-    print(f"built {OUT.relative_to(ROOT).as_posix()} ({len(built)} B, sha1={sha}, {ident})")
+    print(f"built {out.relative_to(ROOT).as_posix()} ({len(built)} B, sha1={sha}, {ident})")
+
+
+if __name__ == "__main__":
+    main()

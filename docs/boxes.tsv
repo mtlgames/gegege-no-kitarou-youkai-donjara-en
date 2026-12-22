@@ -1,0 +1,18 @@
+# group	wrap	line_max	shot	note
+# px groups: line_max = pixels, lines=N in the note; tools/fit.py checks them. bg3 groups: each line's width is its
+# columns in script/bg3_layout.tsv; line_max here is the widest.
+select_desc	px	112	work/qa/shots/boxes/select_desc.png	lines=3
+select_menu	px	112	work/qa/shots/boxes/select_menu.png	lines=3
+slotb	px	184	work/qa/shots/boxes/slotb.png	lines=2
+tourn_win	px	176	work/qa/shots/boxes/tourn_win.png	lines=4
+credits	px	232	work/qa/shots/boxes/credits.png	lines=6
+yaku	px	176	work/qa/shots/boxes/yaku.png	lines=1; 63 cells of 16 px for all 8 names together
+bg3_donjara_a1	px	144	work/qa/shots/boxes/bg3_donjara_a1.png	lines=1
+bg3_charsel	px	208	work/qa/shots/boxes/bg3_charsel.png	lines=1
+bg3_tourn_intro	px	176	work/qa/shots/boxes/bg3_tourn_intro.png	lines=1
+bg3_continue	px	80	work/qa/shots/boxes/bg3_continue.png	lines=1
+bg3_playercnt	px	144	work/qa/shots/boxes/bg3_playercnt.png	lines=1
+bg3_tri_header	px	80	work/qa/shots/boxes/bg3_tri_header.png	lines=1
+bg3_options	px	96	work/qa/shots/boxes/bg3_options.png	lines=1
+bg3_pairmatch	px	168	work/qa/shots/boxes/bg3_pairmatch.png	lines=1
+bg3_patapata	px	144	work/qa/shots/boxes/bg3_patapata.png	lines=1
