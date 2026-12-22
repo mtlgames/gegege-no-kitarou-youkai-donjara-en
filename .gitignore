@@ -10,6 +10,8 @@ tools/*/
 !tools/debug/
 !tools/lua/
 !tools/hooks/
+!tools/emu-config/
+*.st
 *.sfc
 *.smc
 *.gba

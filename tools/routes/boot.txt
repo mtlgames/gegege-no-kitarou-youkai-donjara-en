@@ -1,0 +1,4 @@
+# cold boot: BIOS logo, title, then Start into the main menu
+1080 -
+6 start
+300 -
