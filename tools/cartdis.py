@@ -1,6 +1,6 @@
-"""dis.py: compact 65816 listing of cart code, by the CPU addresses the notes use ($A0-$BF).
+"""cartdis.py: compact 65816 listing of cart code, by the CPU addresses the notes use ($A0-$BF).
 
-    python -X utf8 tools/dis.py A0A4FD:130 A08A2E:25:m8x8 [--rom build/donjara_en.st]
+    python -X utf8 tools/cartdis.py A0A4FD:130 A08A2E:25:m8x8 [--rom build/donjara_en.st]
 """
 import argparse
 import re

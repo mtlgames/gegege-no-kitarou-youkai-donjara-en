@@ -1,6 +1,6 @@
 """fit.py: the width gate. Every text group has a measured box with a shot, and every English line fits its box.
 
-    python -X utf8 tools/fit.py            writes work/boxes_text.tsv, runs the skill's boxes.py on it, checks pixels
+    python -X utf8 tools/fit.py            writes work/boxes_text.tsv, runs tools/boxes.py on it, checks pixels
 """
 from __future__ import annotations
 
@@ -73,13 +73,12 @@ def problems() -> tuple[list[str], list[tuple]]:
 
 
 def main() -> int:
-    from skill import SCRIPTS
     bad, rows = problems()
     TEXT.parent.mkdir(exist_ok=True)
     TEXT.write_text("".join("\t".join((i, g, plain(j).replace("\n", "\\n"), plain(e).replace("\n", "\\n"))) + "\n"
                             for i, g, j, e in rows), encoding="utf-8", newline="\n")
     print("\n".join(bad + [f"fit: {len(rows)} strings, {len(bad)} problems"]))
-    gate = subprocess.run([sys.executable, "-X", "utf8", f"{SCRIPTS}/boxes.py", str(TEXT), str(BOXES),
+    gate = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools/boxes.py"), str(TEXT), str(BOXES),
                            "--root", str(ROOT)]).returncode
     return 1 if bad or gate else 0
 

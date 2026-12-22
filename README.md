@@ -36,7 +36,7 @@ cd gegege-no-kitarou-youkai-donjara-en
 # copy your dump to: rom/kitarou-donjara.st
 #   (524288 bytes, SHA-1 965b2582b13ee361eca93937b1b093049bc8d958; the build refuses any other dump, see rom.sha1)
 python -X utf8 tools/build.py                          # -> build/donjara_en.st
-python -X utf8 tools/check.py                          # tests + text lint
+python -X utf8 tools/check.py                          # text lint, width gate, tests
 ```
 
 The file name must end in `.st`: emulators use it to recognise a Sufami Turbo cart. They also need the Sufami Turbo BIOS.

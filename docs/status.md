@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check, not started. Last build: all text and pictures in English (2026-12-22,
-  `sha1=06e935d547b6e74a66533d17f2196c4b93c484dc`, 1 MiB); boot smoke, 24 tests, width gate and box tour pass.
+- **Phase:** 8. QA in the emulator, not started. Last build: all text and pictures in English (2026-12-22,
+  `sha1=06e935d547b6e74a66533d17f2196c4b93c484dc`, 1 MiB); boot smoke, 34 tests, lint and width gate pass.
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -53,8 +53,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
   -> `gfx/*.png` -> `tools/gfx.py` (places and traps in `docs/re/graphics.md`), seen on screen except those under "Not verified". Reviews: story pass (one
   chapter, `docs/synopsis.md`) and pictures by `antigravity:gemini-helium-high`, accuracy re-run on the current script by
   `antigravity:gemini-4-neon-high`; no open Critical/Important; all Minors in `docs/polish.md`.
-- **Next:** Phase 7. The pictures already go through the build, and `tests/test_english.py` already limits writes to known
-  places: set the phase's one-command check (`batches.py lint`, `fit.py`, tests), run it, look at `romdiff.py` once.
+  Phase 7 (insert, fit, check): `tools/check.py` runs `batches.py check` + `lint`, `fit.py` and all tests (13 s).
+  `tests/test_english.py` now runs on the marker and the real English build: `romdiff.check` with the exact bytes the asm
+  writes, no branch into a hook, no code left pointing at moved text or charset lists, all 28 moved LZSS blocks unpack
+  and are found by both unpackers, no Japanese behind the patched text pointers (each seen failing on a planted fault,
+  except the branch scan). It does not cover text no extractor knows; `jp_left.py` and `textcover.py` (phases 8-9) do.
+- **Next:** Phase 8. Build the QA manifest from the 29 warps plus played routes, get verdicts from the review agent
+  (`vqa.py`), then set the phase's check: `$SKILL` in it is not a real variable, use `tools/st.py qa_gate.py check ...`.
 - **Open bugs:** none.
 - **Not verified:** pictures seen as tiles only: `semifinals`, `block_c`, `block_d`, `finals_wide` (Tournament Special
   bracket) and `card_triathlon` (the `select_tri` warp shows its text, but the film strip stands on Free Play). Shoot them
