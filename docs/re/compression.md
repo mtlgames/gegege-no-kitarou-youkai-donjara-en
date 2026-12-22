@@ -34,6 +34,13 @@ Called via `JSL $A0:96DB`:
 
 *(Implementation note: `A0:96DB` runs the unrolled copy tables at `$A0:98FE` (even) and `$A0:9920` (odd) using `MVN $7E,$7E`.)*
 
+### Hardware-verified decompressor quirks (`$A0:96DB`)
+1. **Ring-wrap bug (`$A0:9863` / `$A0:98DB`):** After any LZ copy, the wrap fixup runs `CMP #$3000 / BMI done / AND #$2FFF / STA $24 / DEC A / BMI done / AND #$000F / MVN $7E,$7E`. When a copy lands `wp` **exactly** on `0x1000` (`$3000`), `AND #$2FFF` gives `$2000`, `DEC A` gives `$1FFF` (positive, so `BMI` is skipped), and `AND #$000F` copies 16 stale bytes from `$7E:3000..$7E:300F` over `ring[0x00..0x0F]`.
+2. **Forward-overlap hazard (`$A0:97B4` -> `$A0:97B9`):** LZ copies update `ring[wp..]` from `ring[src..]` **first**, then re-read `ring[src..]` to write the destination buffer. If `0 < ((src - wp) & 0xFFF) < cnt`, the first copy overwrites `ring[src..]` before the second copy reads it (observed in `$A6:DE4D` on `tourn_intro`, pixel `(183, 187)`, byte `0xE3B`).
+3. **Reserved commands:** `(cmd >> 2) == 0` (`cmd` `0..3`) is reserved for end/RLE, so `src == 0` requires `cnt >= 6`.
+
+`tools/lzss.py`'s compressor avoids all three conditions; verified by dumping `$A6:DE4D` and comparing 5/5 warped scenes pixel-for-pixel in MesenCE.
+
 ## Indirect pointer tables in bank `$A3`
 
 `$A3:8000..$A3:8060` holds 24-bit pointers to compressed sprite/tile sets:

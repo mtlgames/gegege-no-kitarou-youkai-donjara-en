@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build, not started. Last build: identical to the original (2026-12-22).
+- **Phase:** 4. Extract, not started. Last build: identical to the original (2026-12-22, `sha1=965b2582b13ee361eca93937b1b093049bc8d958`).
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -21,8 +21,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `emu.convertAddress(0xFFFFFF)` nil guard in `warp.lua`/`string_viewer.lua` (logged in `docs/skill-gotchas.md`).
   `scene_states.py regen` exited 0 (29/29 states + proof shots in `work/states/`). No SRAM/battery save (`$37=00`), so
   no `--sav-cases`.
-- **Next:** Phase 3. Identity build: implement `$A0:96DB` LZSS+RLE recompressor (or unpack/repack pipeline) so
-  repacking with no edits produces a byte-identical ROM, add an identity test in `tests/`, and update `docs/status.json`.
+  Phase 3 (identity build): implemented `$A0:96DB` LZSS+RLE codec in `tools/lzss.py` with 63 verified non-overlapping
+  blocks (`113,737 B` compressed -> `112,600 B` recompressed, `-1,137 B`, 62/63 fit original slots; `$A7:C4C5` is `+1 B`).
+  Updated `tools/build.py` to unpack/repack header + 63 LZSS blocks + raw gaps (byte-identical with no edits; supports
+  `lzss_edits`). Added `tests/test_identity.py` (identity SHA-1, 63-block roundtrip, edit repack, edge cases, hardware
+  hazard checks). **Hardware-verified 3 `$A0:96DB` bugs** in `docs/re/compression.md`: `$A0:9863/$98DB` exact ring-wrap
+  bug (`wp + cnt == 0x1000`), `$A0:97B4 -> $A0:97B9` forward-overlap hazard (`0 < ((src - wp) & 0xFFF) < cnt`, found on
+  `$A6:DE4D` / `tourn_intro` byte `0xE3B`), and reserved `cmd` `0..3` (`src == 0` requires `cnt >= 6`); compressor avoids
+  all three, verified `0`-byte diff on `$A6:DE4D` dump and 5/5 pixel-identical warped scenes (`title`, `select_free`,
+  `tourn_intro`, `donjara`, `results_tourn`) in MesenCE. Smoke passes on rebuilt `build/donjara_en.st`.
+- **Next:** Phase 4. Extract: build `tbl/` table files (`tbl/jp.tbl` for 2bpp outlined `$07:B000` + yaku 1bpp kanji),
+  extract all dynamic scripts (`$A2:D67C`, `$A2:CC64`, `$A2:CD06`, `$A2:C72D` incl. `$A2:C80F..$A2:C849` gap, `$AB:B4DB`
+  credits), `$A1:D89C` yaku table, and the 10 pre-baked BG3 charset/index tables to `script/` JSON with a roundtrip and
+  coverage test.
 - **Open bugs:** none.
 - **Not verified:** keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
