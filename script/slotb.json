@@ -1,0 +1,97 @@
+{
+ "block": "slotb",
+ "range": [
+  "A2C72D",
+  "A2C899"
+ ],
+ "ptr_table": "A2C71F",
+ "entries": [
+  {
+   "id": "slotb_00",
+   "addr": "A2C72D",
+   "end": "A2C765",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}ドンジャラで\nコインをふやしちゃおう!{pal:0100}{wait}{pal:0000}",
+   "en": "",
+   "notes": "Slot-B intro page 1 (falls through to slotb_01)",
+   "ptr_slot": "A2C71F"
+  },
+  {
+   "id": "slotb_01",
+   "addr": "A2C765",
+   "end": "A2C799",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{clr}Bのコインをつかって\nドンジャラしよう!{pal:0100}{wait}{pal:0000}",
+   "en": "",
+   "notes": "Slot-B intro page 2 (falls through to slotb_02)",
+   "ptr_slot": "A2C721"
+  },
+  {
+   "id": "slotb_02",
+   "addr": "A2C799",
+   "end": "A2C7D1",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{clr}ふえたてんすうのぶんだけBのコインがふえるよ{pal:0100}{wait}{pal:0000}",
+   "en": "",
+   "notes": "Slot-B intro page 3 (falls through to slotb_03)",
+   "ptr_slot": "A2C723"
+  },
+  {
+   "id": "slotb_03",
+   "addr": "A2C7D1",
+   "end": "A2C80B",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{clr}でも、てんすうがへると\nコインもへっちゃうんだ{pal:0100}{wait}{pal:0000}",
+   "en": "",
+   "notes": "Slot-B intro page 4 (falls through to slotb_04)",
+   "ptr_slot": "A2C725"
+  },
+  {
+   "id": "slotb_04",
+   "addr": "A2C80B",
+   "end": "A2C80F",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{jmp:05C7}",
+   "en": "",
+   "notes": "Slot-B JMP trampoline to A2:C705 (INC $82)",
+   "ptr_slot": "A2C727"
+  },
+  {
+   "id": "slotb_gap",
+   "addr": "A2C80F",
+   "end": "A2C849",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{clr}コインでドンジャラする?　　{mark1}　はい　　{mark2}　いいえ{menu:0000}{end}",
+   "en": "",
+   "notes": "Slot-B Yes/No coin prompt (between ptr 4 and ptr 5; verify reachability)"
+  },
+  {
+   "id": "slotb_05",
+   "addr": "A2C849",
+   "end": "A2C873",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{clr}つかうコインのまいすうをきめてください{end}",
+   "en": "",
+   "notes": "Slot-B coin count prompt",
+   "ptr_slot": "A2C729"
+  },
+  {
+   "id": "slotb_06",
+   "addr": "A2C873",
+   "end": "A2C899",
+   "box": "slotb",
+   "max": 0,
+   "jp": "{clr}それでは\nタイトルにもどります{delay:3C00}{end}",
+   "en": "",
+   "notes": "Slot-B return-to-title message",
+   "ptr_slot": "A2C72B"
+  }
+ ]
+}

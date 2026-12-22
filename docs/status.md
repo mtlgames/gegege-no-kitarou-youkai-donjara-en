@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extract, not started. Last build: identical to the original (2026-12-22, `sha1=965b2582b13ee361eca93937b1b093049bc8d958`).
+- **Phase:** 5. Engine spike and marker build, not started. Last build: identical to the original (2026-12-22, `sha1=965b2582b13ee361eca93937b1b093049bc8d958`).
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -30,10 +30,22 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `$A6:DE4D` / `tourn_intro` byte `0xE3B`), and reserved `cmd` `0..3` (`src == 0` requires `cnt >= 6`); compressor avoids
   all three, verified `0`-byte diff on `$A6:DE4D` dump and 5/5 pixel-identical warped scenes (`title`, `select_free`,
   `tourn_intro`, `donjara`, `results_tourn`) in MesenCE. Smoke passes on rebuilt `build/donjara_en.st`.
-- **Next:** Phase 4. Extract: build `tbl/` table files (`tbl/jp.tbl` for 2bpp outlined `$07:B000` + yaku 1bpp kanji),
-  extract all dynamic scripts (`$A2:D67C`, `$A2:CC64`, `$A2:CD06`, `$A2:C72D` incl. `$A2:C80F..$A2:C849` gap, `$AB:B4DB`
-  credits), `$A1:D89C` yaku table, and the 10 pre-baked BG3 charset/index tables to `script/` JSON with a roundtrip and
-  coverage test.
+  Phase 4 (extract): copied `tbl.py`, `romdiff.py`, and `batches.py` into `tools/`; built `tbl/jp.tbl` (2bpp `$07:B000`,
+  16-bit LE, `0000=　` distinct from `2000=\s`) and `tbl/jp_1bpp.tbl` (1bpp BIOS font, visually verified on
+  `work/qa/p4_d89c_1bpp.png` and `work/qa/p4_f4a5_1bpp.png`); built `tools/extract.py` -> 8 files in `script/`
+  (107 entries + 10 BG3 charsets): `select.json` (7), `slotb.json` (8, split at interior entry points + gap
+  `$A2:C80F`), `tourn.json` (2, incl. trailing `$FFFF`), `credits.json` (27), `yaku.json` (8 1bpp names),
+  `dice_prompt.json` (1 **real** 1bpp half-width `$11D9=1` string at `$A1:F4A5`:
+  `Aボタンでサイコロを回してね。もう一度押すと止まるよ。`), `bg3_charsets.json` (10), and `ui_bg3.json` (54: 53 spans
+  across 13 LZSS BG3 text tilemaps + `$A1:9031` code loop ` さあゲームをはじめよう `). Discovered master LZSS
+  descriptor table `$A0:AC00..$A0:AFB5` with 21 additional blocks outside Phase 3's `lzss.BLOCKS` (incl. 6 missing BG3
+  text tilemaps: `$A0:CAB8`, `$A0:CBE4`, `$A6:A982`, `$A6:DD85`, `$A8:9909`, `$A8:9B2B`; updated `docs/re/compression.md`
+  and `docs/re/graphics.md`). Updated `glossary.md` with recurring game-mode terms. Added `tests/test_extract.py`
+  (byte-exact roundtrip, coverage, pointer slots, deterministic re-extract, BG3 quad/palette checks); `check.py` passes
+  (12/12 tests) and `batches.py` indexes all 107 entries.
+- **Next:** Phase 5. Engine spike and marker build: choose English font/VWF path (cart font + VWF hook vs built-in
+  `$11D9=1` half-width path), repack extra BG3 text LZSS blocks in `build.py`, produce marker build, verify reachability
+  of `$A1:F449` (`dice_prompt_00`) and `$A2:C80F` (`slotb_gap`), run `jp_left.py` on marker build, and pass `boxes.py`.
 - **Open bugs:** none.
 - **Not verified:** keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.

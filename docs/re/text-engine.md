@@ -122,18 +122,30 @@ Complete ROM scan (both byte phases, 16-bit LE kana runs `>= 5` chars + all `JSL
 
 | Block (CPU) | File range | Pointers | Caller | Content |
 |---|---|---|---|---|
-| `$A1:D89C` | `0D89C..0D908` | 1 table (54 words) | `$A1:D50C` (`JSL $80:FF0C`, 1bpp kanji) | Donjara yaku/hand names (`同種3セット`, `鬼太郎スペシャル`, `妖怪大集合スペシャル`, `2+1セット`, `天敵セット`, `同色3セット`, `妖怪大集合`, `同色2+1セット`) |
-| `$A2:C72D` | `1472D..14899` | `$A2:C71F` (7× 16-bit LE) | `$A2:C32E` / `$A2:C343` (`$A2:C229` tick) | Slot-B coin link mode (`ドンジャラでコインをふやしちゃおう!` etc.) |
-| `$A2:CC64` | `14C64..14D04` | direct | `$A2:CC4C` (`$A2:CB1C` tick) | Tournament win prompt (basic -> hints at Special!) |
-| `$A2:CD06` | `14D06..14DC8` | direct | `$A2:CC5A` (`$A2:CB1C` tick) | Tournament Special win prompt — reveals secret code: **A, B, B, A on title then Start -> Triathlon Mode** |
+| `$A1:D89C` | `0D89C..0D908` | 1 table (54 words, 8 names, `$FFFF` at `D908`) | `$A1:D50C` (`JSL $80:FF0C`, 1bpp kanji) | Donjara yaku/hand names (`同種3セット`, `鬼太郎スペシャル`, `妖怪大集合スペシャル`, `2+1セット`, `天敵セット`, `同色3セット`, `妖怪大集合`, `同色2+1セット`) |
+| `$A1:F4A5` | `0F4A5..0F4DD` | direct (`$11D9=1`, `$11DA=0` 1bpp half-width!) | `$A1:F466` (`$A1:F449`) | Dice roll prompt (`Aボタンでサイコロを回してね。もう一度押すと止まるよ。`) — live example of built-in half-width `$11D9=1` |
+| `$A2:C72D` | `1472D..14899` | `$A2:C71F` (7× 16-bit LE; 0..4 share one string ending at `<JMP:C705>`) | `$A2:C32E` / `$A2:C343` (`$A2:C229` tick) | Slot-B coin link mode (`ドンジャラでコインをふやしちゃおう!` etc.) + gap `$A2:C80F..$A2:C849` (`コインでドンジャラする?`) |
+| `$A2:CC64` | `14C64..14D06` | direct | `$A2:CC4C` (`$A2:CB1C` tick) | Tournament win prompt (basic -> hints at Special!) |
+| `$A2:CD06` | `14D06..14DCA` | direct | `$A2:CC5A` (`$A2:CB1C` tick) | Tournament Special win prompt — reveals secret code: **A, B, B, A on title then Start -> Triathlon Mode** |
 | `$A2:D67C` | `1567C..1593E` | `$A2:D66E` (7× 16-bit LE) | `$A2:D658` / `$A2:D653` (`$A2:8EFD` tick) | Game-select descriptions (0=Free Play, 1=Tournament, 2=Pair Match, 3=Pata-Pata, 4=Triathlon, 5=Confirm A/B, 6=Basic/Special menu) |
-| `$AB:B4DB` | `5B4DB..5B8FD` | direct + `<JMP>` chain | `$AB:8318` (`$AB:80B8` tick) | **Staff credits** (Executive Producer through Chief Producer + `おわり`) — in scope per D3 |
+| `$AB:B4DB` | `5B4DB..5B8FD` | direct + `<JMP>` chain (27 segments) | `$AB:8318` (`$AB:80B8` tick) | **Staff credits** (Executive Producer through Chief Producer + `おわり`) — in scope per D3 |
+
+**Extracted BG3 text tilemaps (Phase 4, 13 LZSS blocks + 1 code loop, 54 entries in `script/ui_bg3.json`):**
+- Donjara (`$A1:8C5E` / `$A2:BBFB`): `$A0:CC62` (dice prompt), `$A0:CD1C` (turn / remaining tiles), `$A0:CDC9` (pay all), `$A0:CE7D` (pay one), `$A0:CF2D` (roll for order)
+- Character Select (`$A1:90DA`): `$A0:CBE4` (`1Pキャラクターをえらぼう`) + code loop at `$A1:9031` (` さあゲームをはじめよう `)
+- Tournament Intro (`$A1:A685`): `$A7:AE71`
+- Continue (`$A2:9D01`): `$A6:DD85` (`つづける? A はい B いいえ`)
+- Player Count (`$A2:A177`): `$A6:A982` (`なんにんであそぶ?`)
+- Triathlon Event Header (`$A2:D024`): `$A8:9B2B` (`だい  しゅもく`)
+- Options (`$A2:D4E3`): `$A8:9909` (all labels + staging strings `ステレオ`, `モノラル`, `やさしい`, `ふつう`, `むずかしい`)
+- Pair Match (`$A2:F9CD`): `$A7:EE8F`
+- Pata-Pata (`$A2:FD1D`): `$A8:981E`
+
+Tables: `tbl/jp.tbl` (2bpp `$07:B000`, 16-bit LE, `0000=　` distinct from `2000=\s`), `tbl/jp_1bpp.tbl` (1bpp BIOS font for `$A1:D89C` and `$A1:F4A5`). Extractor: `tools/extract.py` -> `script/*.json` (107 entries total, 100% roundtrip verified by `tests/test_extract.py`).
 
 **Bonus finding — hidden cheat code (verified in emulator):** pressing `A, B, B, A` on the title screen then `Start`
 unlocks **Triathlon Mode** (`トライアスロンモード`) in the game-select film strip (`work/qa/re_tour_select/sheet_2.png`).
 
-## Notes for Phase 2 / Phase 4
-- Also check `$A1:F466` (`LDX #$F4A5` -> `A1:F4A5` looks like non-text / stub? Verify in emulator before extracting).
-- Check `$A2:C80F..$A2:C849` (gap between pointer 4 `<JMP:C705>` and pointer 5 `つかうコイン...` — kana scan saw `コインでドンジャラする` at `A2:C811`!).
-- Check whether any other game mode contains tile-based or code-built (`LDA #imm / STA`) text during Phase 4's
-  marker build.
+## Notes for Phase 5
+- Confirm reachability of `$A1:F449` (`dice_prompt_00` at `$A1:F4A5`, 1bpp half-width) and `$A2:C80F` (`slotb_gap`, `コインでドンジャラする?`) during the Phase 5 marker build.
+- Note `$A0:B038` BG3 charset screens are baked into LZSS tilemaps — Phase 5/7 needs to handle replacing both the charset tables (or switching to a cart VWF/8×16 font hook) and their tilemap blocks.

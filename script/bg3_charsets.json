@@ -1,0 +1,2720 @@
+{
+ "charsets": {
+  "donjara_a1": {
+   "addr": "A18C5E",
+   "end": "A18CD0",
+   "callers": [
+    "A18C01",
+    "A2CA01"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 1
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0041",
+     "ch": "A",
+     "inv": 1,
+     "idx": 6
+    },
+    {
+     "op": "glyph",
+     "word": "0133",
+     "ch": "ボ",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "00C0",
+     "ch": "タ",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "00DD",
+     "ch": "ン",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "0086",
+     "ch": "を",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "0095",
+     "ch": "お",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "009C",
+     "ch": "し",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "00E3",
+     "ch": "て",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "00BB",
+     "ch": "サ",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "00B2",
+     "ch": "イ",
+     "inv": 1,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "00BA",
+     "ch": "コ",
+     "inv": 1,
+     "idx": 16
+    },
+    {
+     "op": "glyph",
+     "word": "00DB",
+     "ch": "ロ",
+     "inv": 1,
+     "idx": 17
+    },
+    {
+     "op": "glyph",
+     "word": "00EC",
+     "ch": "ふ",
+     "inv": 1,
+     "idx": 18
+    },
+    {
+     "op": "glyph",
+     "word": "008F",
+     "ch": "っ",
+     "inv": 1,
+     "idx": 19
+    },
+    {
+     "op": "glyph",
+     "word": "00E8",
+     "ch": "ね",
+     "inv": 1,
+     "idx": 20
+    },
+    {
+     "op": "glyph",
+     "word": "0050",
+     "ch": "P",
+     "inv": 1,
+     "idx": 21
+    },
+    {
+     "op": "glyph",
+     "word": "00E9",
+     "ch": "の",
+     "inv": 1,
+     "idx": 22
+    },
+    {
+     "op": "glyph",
+     "word": "010F",
+     "ch": "ば",
+     "inv": 1,
+     "idx": 23
+    },
+    {
+     "op": "glyph",
+     "word": "00FD",
+     "ch": "ん",
+     "inv": 1,
+     "idx": 24
+    },
+    {
+     "op": "glyph",
+     "word": "010D",
+     "ch": "で",
+     "inv": 1,
+     "idx": 25
+    },
+    {
+     "op": "glyph",
+     "word": "009D",
+     "ch": "す",
+     "inv": 1,
+     "idx": 26
+    },
+    {
+     "op": "glyph",
+     "word": "009A",
+     "ch": "こ",
+     "inv": 1,
+     "idx": 27
+    },
+    {
+     "op": "glyph",
+     "word": "00F8",
+     "ch": "り",
+     "inv": 1,
+     "idx": 28
+    },
+    {
+     "op": "glyph",
+     "word": "0134",
+     "ch": "パ",
+     "inv": 1,
+     "idx": 29
+    },
+    {
+     "op": "glyph",
+     "word": "00B2",
+     "ch": "イ",
+     "inv": 1,
+     "idx": 30
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 31
+    },
+    {
+     "op": "glyph",
+     "word": "0030",
+     "ch": "0",
+     "inv": 1,
+     "idx": 32
+    },
+    {
+     "op": "glyph",
+     "word": "0031",
+     "ch": "1",
+     "inv": 1,
+     "idx": 33
+    },
+    {
+     "op": "glyph",
+     "word": "0032",
+     "ch": "2",
+     "inv": 1,
+     "idx": 34
+    },
+    {
+     "op": "glyph",
+     "word": "0033",
+     "ch": "3",
+     "inv": 1,
+     "idx": 35
+    },
+    {
+     "op": "glyph",
+     "word": "0034",
+     "ch": "4",
+     "inv": 1,
+     "idx": 36
+    },
+    {
+     "op": "glyph",
+     "word": "0035",
+     "ch": "5",
+     "inv": 1,
+     "idx": 37
+    },
+    {
+     "op": "glyph",
+     "word": "0036",
+     "ch": "6",
+     "inv": 1,
+     "idx": 38
+    },
+    {
+     "op": "glyph",
+     "word": "0037",
+     "ch": "7",
+     "inv": 1,
+     "idx": 39
+    },
+    {
+     "op": "glyph",
+     "word": "0038",
+     "ch": "8",
+     "inv": 1,
+     "idx": 40
+    },
+    {
+     "op": "glyph",
+     "word": "0039",
+     "ch": "9",
+     "inv": 1,
+     "idx": 41
+    },
+    {
+     "op": "glyph",
+     "word": "0108",
+     "ch": "ぜ",
+     "inv": 1,
+     "idx": 42
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 1,
+     "idx": 43
+    },
+    {
+     "op": "glyph",
+     "word": "0096",
+     "ch": "か",
+     "inv": 1,
+     "idx": 44
+    },
+    {
+     "op": "glyph",
+     "word": "00F7",
+     "ch": "ら",
+     "inv": 1,
+     "idx": 45
+    },
+    {
+     "op": "glyph",
+     "word": "00F0",
+     "ch": "み",
+     "inv": 1,
+     "idx": 46
+    },
+    {
+     "op": "glyph",
+     "word": "00E5",
+     "ch": "な",
+     "inv": 1,
+     "idx": 47
+    },
+    {
+     "op": "glyph",
+     "word": "0106",
+     "ch": "じ",
+     "inv": 1,
+     "idx": 48
+    },
+    {
+     "op": "glyph",
+     "word": "008D",
+     "ch": "ゅ",
+     "inv": 1,
+     "idx": 49
+    },
+    {
+     "op": "glyph",
+     "word": "0097",
+     "ch": "き",
+     "inv": 1,
+     "idx": 50
+    },
+    {
+     "op": "glyph",
+     "word": "00F2",
+     "ch": "め",
+     "inv": 1,
+     "idx": 51
+    },
+    {
+     "op": "glyph",
+     "word": "00EF",
+     "ch": "ま",
+     "inv": 1,
+     "idx": 52
+    },
+    {
+     "op": "glyph",
+     "word": "00E1",
+     "ch": "ち",
+     "inv": 1,
+     "idx": 53
+    }
+   ]
+  },
+  "charsel": {
+   "addr": "A190DA",
+   "end": "A19126",
+   "callers": [
+    "A18FE4"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 1
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0031",
+     "ch": "1",
+     "inv": 1,
+     "idx": 6
+    },
+    {
+     "op": "glyph",
+     "word": "0032",
+     "ch": "2",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "0033",
+     "ch": "3",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "0034",
+     "ch": "4",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "0050",
+     "ch": "P",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "00B7",
+     "ch": "キ",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "00AC",
+     "ch": "ャ",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "00D7",
+     "ch": "ラ",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "00B8",
+     "ch": "ク",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "00C0",
+     "ch": "タ",
+     "inv": 1,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "00B0",
+     "ch": "ー",
+     "inv": 1,
+     "idx": 16
+    },
+    {
+     "op": "glyph",
+     "word": "0086",
+     "ch": "を",
+     "inv": 1,
+     "idx": 17
+    },
+    {
+     "op": "glyph",
+     "word": "0094",
+     "ch": "え",
+     "inv": 1,
+     "idx": 18
+    },
+    {
+     "op": "glyph",
+     "word": "00F7",
+     "ch": "ら",
+     "inv": 1,
+     "idx": 19
+    },
+    {
+     "op": "glyph",
+     "word": "0113",
+     "ch": "ぼ",
+     "inv": 1,
+     "idx": 20
+    },
+    {
+     "op": "glyph",
+     "word": "0093",
+     "ch": "う",
+     "inv": 1,
+     "idx": 21
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 22
+    },
+    {
+     "op": "glyph",
+     "word": "009B",
+     "ch": "さ",
+     "inv": 1,
+     "idx": 23
+    },
+    {
+     "op": "glyph",
+     "word": "0091",
+     "ch": "あ",
+     "inv": 1,
+     "idx": 24
+    },
+    {
+     "op": "glyph",
+     "word": "0123",
+     "ch": "ゲ",
+     "inv": 1,
+     "idx": 25
+    },
+    {
+     "op": "glyph",
+     "word": "00B0",
+     "ch": "ー",
+     "inv": 1,
+     "idx": 26
+    },
+    {
+     "op": "glyph",
+     "word": "00D1",
+     "ch": "ム",
+     "inv": 1,
+     "idx": 27
+    },
+    {
+     "op": "glyph",
+     "word": "0086",
+     "ch": "を",
+     "inv": 1,
+     "idx": 28
+    },
+    {
+     "op": "glyph",
+     "word": "00EA",
+     "ch": "は",
+     "inv": 1,
+     "idx": 29
+    },
+    {
+     "op": "glyph",
+     "word": "0106",
+     "ch": "じ",
+     "inv": 1,
+     "idx": 30
+    },
+    {
+     "op": "glyph",
+     "word": "00F2",
+     "ch": "め",
+     "inv": 1,
+     "idx": 31
+    },
+    {
+     "op": "glyph",
+     "word": "00F6",
+     "ch": "よ",
+     "inv": 1,
+     "idx": 32
+    },
+    {
+     "op": "glyph",
+     "word": "0093",
+     "ch": "う",
+     "inv": 1,
+     "idx": 33
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 34
+    }
+   ]
+  },
+  "tourn_intro": {
+   "addr": "A1A685",
+   "end": "A1A6CD",
+   "callers": [
+    "A19CE9"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 1
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 6
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "00C4",
+     "ch": "ト",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "00B0",
+     "ch": "ー",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "00C5",
+     "ch": "ナ",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "00D2",
+     "ch": "メ",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "00DD",
+     "ch": "ン",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "00E0",
+     "ch": "た",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "0096",
+     "ch": "か",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "0100",
+     "ch": "が",
+     "inv": 1,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "00EA",
+     "ch": "は",
+     "inv": 1,
+     "idx": 16
+    },
+    {
+     "op": "glyph",
+     "word": "0106",
+     "ch": "じ",
+     "inv": 1,
+     "idx": 17
+    },
+    {
+     "op": "glyph",
+     "word": "00EF",
+     "ch": "ま",
+     "inv": 1,
+     "idx": 18
+    },
+    {
+     "op": "glyph",
+     "word": "00F9",
+     "ch": "る",
+     "inv": 1,
+     "idx": 19
+    },
+    {
+     "op": "glyph",
+     "word": "00F6",
+     "ch": "よ",
+     "inv": 1,
+     "idx": 20
+    },
+    {
+     "op": "glyph",
+     "word": "009E",
+     "ch": "せ",
+     "inv": 1,
+     "idx": 21
+    },
+    {
+     "op": "glyph",
+     "word": "00FD",
+     "ch": "ん",
+     "inv": 1,
+     "idx": 22
+    },
+    {
+     "op": "glyph",
+     "word": "00E9",
+     "ch": "の",
+     "inv": 1,
+     "idx": 23
+    },
+    {
+     "op": "glyph",
+     "word": "0098",
+     "ch": "く",
+     "inv": 1,
+     "idx": 24
+    },
+    {
+     "op": "glyph",
+     "word": "00F0",
+     "ch": "み",
+     "inv": 1,
+     "idx": 25
+    },
+    {
+     "op": "glyph",
+     "word": "0091",
+     "ch": "あ",
+     "inv": 1,
+     "idx": 26
+    },
+    {
+     "op": "glyph",
+     "word": "00FC",
+     "ch": "わ",
+     "inv": 1,
+     "idx": 27
+    },
+    {
+     "op": "glyph",
+     "word": "0086",
+     "ch": "を",
+     "inv": 1,
+     "idx": 28
+    },
+    {
+     "op": "glyph",
+     "word": "0097",
+     "ch": "き",
+     "inv": 1,
+     "idx": 29
+    },
+    {
+     "op": "glyph",
+     "word": "00F2",
+     "ch": "め",
+     "inv": 1,
+     "idx": 30
+    }
+   ]
+  },
+  "continue": {
+   "addr": "A29D01",
+   "end": "A29D2D",
+   "callers": [
+    "A29BED"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 1
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 6
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "00E2",
+     "ch": "つ",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "010C",
+     "ch": "づ",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "0099",
+     "ch": "け",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "00F9",
+     "ch": "る",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "003F",
+     "ch": "?",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "0041",
+     "ch": "A",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "0042",
+     "ch": "B",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "00EA",
+     "ch": "は",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 1,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "0094",
+     "ch": "え",
+     "inv": 1,
+     "idx": 16
+    }
+   ]
+  },
+  "playercnt": {
+   "addr": "A2A177",
+   "end": "A2A19F",
+   "callers": [
+    "A2A112"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 1
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 6
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "00E5",
+     "ch": "な",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "00FD",
+     "ch": "ん",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "00E6",
+     "ch": "に",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "010D",
+     "ch": "で",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "0091",
+     "ch": "あ",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "009F",
+     "ch": "そ",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "0111",
+     "ch": "ぶ",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "003F",
+     "ch": "?",
+     "inv": 1,
+     "idx": 14
+    }
+   ]
+  },
+  "donjara_a2": {
+   "addr": "A2BBFB",
+   "end": "A2BC6D",
+   "callers": [
+    "A2B80F"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 1
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0041",
+     "ch": "A",
+     "inv": 1,
+     "idx": 6
+    },
+    {
+     "op": "glyph",
+     "word": "0133",
+     "ch": "ボ",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "00C0",
+     "ch": "タ",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "00DD",
+     "ch": "ン",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "0086",
+     "ch": "を",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "0095",
+     "ch": "お",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "009C",
+     "ch": "し",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "00E3",
+     "ch": "て",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "00BB",
+     "ch": "サ",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "00B2",
+     "ch": "イ",
+     "inv": 1,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "00BA",
+     "ch": "コ",
+     "inv": 1,
+     "idx": 16
+    },
+    {
+     "op": "glyph",
+     "word": "00DB",
+     "ch": "ロ",
+     "inv": 1,
+     "idx": 17
+    },
+    {
+     "op": "glyph",
+     "word": "00EC",
+     "ch": "ふ",
+     "inv": 1,
+     "idx": 18
+    },
+    {
+     "op": "glyph",
+     "word": "008F",
+     "ch": "っ",
+     "inv": 1,
+     "idx": 19
+    },
+    {
+     "op": "glyph",
+     "word": "00E8",
+     "ch": "ね",
+     "inv": 1,
+     "idx": 20
+    },
+    {
+     "op": "glyph",
+     "word": "0050",
+     "ch": "P",
+     "inv": 1,
+     "idx": 21
+    },
+    {
+     "op": "glyph",
+     "word": "00E9",
+     "ch": "の",
+     "inv": 1,
+     "idx": 22
+    },
+    {
+     "op": "glyph",
+     "word": "010F",
+     "ch": "ば",
+     "inv": 1,
+     "idx": 23
+    },
+    {
+     "op": "glyph",
+     "word": "00FD",
+     "ch": "ん",
+     "inv": 1,
+     "idx": 24
+    },
+    {
+     "op": "glyph",
+     "word": "010D",
+     "ch": "で",
+     "inv": 1,
+     "idx": 25
+    },
+    {
+     "op": "glyph",
+     "word": "009D",
+     "ch": "す",
+     "inv": 1,
+     "idx": 26
+    },
+    {
+     "op": "glyph",
+     "word": "009A",
+     "ch": "こ",
+     "inv": 1,
+     "idx": 27
+    },
+    {
+     "op": "glyph",
+     "word": "00F8",
+     "ch": "り",
+     "inv": 1,
+     "idx": 28
+    },
+    {
+     "op": "glyph",
+     "word": "0134",
+     "ch": "パ",
+     "inv": 1,
+     "idx": 29
+    },
+    {
+     "op": "glyph",
+     "word": "00B2",
+     "ch": "イ",
+     "inv": 1,
+     "idx": 30
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 31
+    },
+    {
+     "op": "glyph",
+     "word": "0030",
+     "ch": "0",
+     "inv": 1,
+     "idx": 32
+    },
+    {
+     "op": "glyph",
+     "word": "0031",
+     "ch": "1",
+     "inv": 1,
+     "idx": 33
+    },
+    {
+     "op": "glyph",
+     "word": "0032",
+     "ch": "2",
+     "inv": 1,
+     "idx": 34
+    },
+    {
+     "op": "glyph",
+     "word": "0033",
+     "ch": "3",
+     "inv": 1,
+     "idx": 35
+    },
+    {
+     "op": "glyph",
+     "word": "0034",
+     "ch": "4",
+     "inv": 1,
+     "idx": 36
+    },
+    {
+     "op": "glyph",
+     "word": "0035",
+     "ch": "5",
+     "inv": 1,
+     "idx": 37
+    },
+    {
+     "op": "glyph",
+     "word": "0036",
+     "ch": "6",
+     "inv": 1,
+     "idx": 38
+    },
+    {
+     "op": "glyph",
+     "word": "0037",
+     "ch": "7",
+     "inv": 1,
+     "idx": 39
+    },
+    {
+     "op": "glyph",
+     "word": "0038",
+     "ch": "8",
+     "inv": 1,
+     "idx": 40
+    },
+    {
+     "op": "glyph",
+     "word": "0039",
+     "ch": "9",
+     "inv": 1,
+     "idx": 41
+    },
+    {
+     "op": "glyph",
+     "word": "0108",
+     "ch": "ぜ",
+     "inv": 1,
+     "idx": 42
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 1,
+     "idx": 43
+    },
+    {
+     "op": "glyph",
+     "word": "0096",
+     "ch": "か",
+     "inv": 1,
+     "idx": 44
+    },
+    {
+     "op": "glyph",
+     "word": "00F7",
+     "ch": "ら",
+     "inv": 1,
+     "idx": 45
+    },
+    {
+     "op": "glyph",
+     "word": "00F0",
+     "ch": "み",
+     "inv": 1,
+     "idx": 46
+    },
+    {
+     "op": "glyph",
+     "word": "00E5",
+     "ch": "な",
+     "inv": 1,
+     "idx": 47
+    },
+    {
+     "op": "glyph",
+     "word": "0106",
+     "ch": "じ",
+     "inv": 1,
+     "idx": 48
+    },
+    {
+     "op": "glyph",
+     "word": "008D",
+     "ch": "ゅ",
+     "inv": 1,
+     "idx": 49
+    },
+    {
+     "op": "glyph",
+     "word": "0097",
+     "ch": "き",
+     "inv": 1,
+     "idx": 50
+    },
+    {
+     "op": "glyph",
+     "word": "00F2",
+     "ch": "め",
+     "inv": 1,
+     "idx": 51
+    },
+    {
+     "op": "glyph",
+     "word": "00EF",
+     "ch": "ま",
+     "inv": 1,
+     "idx": 52
+    },
+    {
+     "op": "glyph",
+     "word": "00E1",
+     "ch": "ち",
+     "inv": 1,
+     "idx": 53
+    }
+   ]
+  },
+  "tri_header": {
+   "addr": "A2D024",
+   "end": "A2D04E",
+   "callers": [
+    "A2CF6F"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 1
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 6
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "010A",
+     "ch": "だ",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "009C",
+     "ch": "し",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "008D",
+     "ch": "ゅ",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "00F3",
+     "ch": "も",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "0098",
+     "ch": "く",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "0031",
+     "ch": "1",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "0032",
+     "ch": "2",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "0033",
+     "ch": "3",
+     "inv": 1,
+     "idx": 15
+    }
+   ]
+  },
+  "options": {
+   "addr": "A2D4E3",
+   "end": "A2D561",
+   "callers": [
+    "A2D38C"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 1
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 6
+    },
+    {
+     "op": "glyph",
+     "word": "0000",
+     "ch": "　",
+     "inv": 0,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "0030",
+     "ch": "0",
+     "inv": 0,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "0031",
+     "ch": "1",
+     "inv": 0,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "0032",
+     "ch": "2",
+     "inv": 0,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "0033",
+     "ch": "3",
+     "inv": 0,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "0034",
+     "ch": "4",
+     "inv": 0,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "0035",
+     "ch": "5",
+     "inv": 0,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "0036",
+     "ch": "6",
+     "inv": 0,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "0037",
+     "ch": "7",
+     "inv": 0,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "0038",
+     "ch": "8",
+     "inv": 0,
+     "idx": 16
+    },
+    {
+     "op": "glyph",
+     "word": "0039",
+     "ch": "9",
+     "inv": 0,
+     "idx": 17
+    },
+    {
+     "op": "glyph",
+     "word": "0095",
+     "ch": "お",
+     "inv": 0,
+     "idx": 18
+    },
+    {
+     "op": "glyph",
+     "word": "00FD",
+     "ch": "ん",
+     "inv": 0,
+     "idx": 19
+    },
+    {
+     "op": "glyph",
+     "word": "0100",
+     "ch": "が",
+     "inv": 0,
+     "idx": 20
+    },
+    {
+     "op": "glyph",
+     "word": "0098",
+     "ch": "く",
+     "inv": 0,
+     "idx": 21
+    },
+    {
+     "op": "glyph",
+     "word": "009A",
+     "ch": "こ",
+     "inv": 0,
+     "idx": 22
+    },
+    {
+     "op": "glyph",
+     "word": "0093",
+     "ch": "う",
+     "inv": 0,
+     "idx": 23
+    },
+    {
+     "op": "glyph",
+     "word": "0096",
+     "ch": "か",
+     "inv": 0,
+     "idx": 24
+    },
+    {
+     "op": "glyph",
+     "word": "00F3",
+     "ch": "も",
+     "inv": 0,
+     "idx": 25
+    },
+    {
+     "op": "glyph",
+     "word": "010E",
+     "ch": "ど",
+     "inv": 0,
+     "idx": 26
+    },
+    {
+     "op": "glyph",
+     "word": "00F9",
+     "ch": "る",
+     "inv": 0,
+     "idx": 27
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "00B5",
+     "ch": "オ",
+     "inv": 1,
+     "idx": 28
+    },
+    {
+     "op": "glyph",
+     "word": "0136",
+     "ch": "プ",
+     "inv": 1,
+     "idx": 29
+    },
+    {
+     "op": "glyph",
+     "word": "00BC",
+     "ch": "シ",
+     "inv": 1,
+     "idx": 30
+    },
+    {
+     "op": "glyph",
+     "word": "00AE",
+     "ch": "ョ",
+     "inv": 1,
+     "idx": 31
+    },
+    {
+     "op": "glyph",
+     "word": "00DD",
+     "ch": "ン",
+     "inv": 1,
+     "idx": 32
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "00BB",
+     "ch": "サ",
+     "inv": 0,
+     "idx": 33
+    },
+    {
+     "op": "glyph",
+     "word": "00B3",
+     "ch": "ウ",
+     "inv": 0,
+     "idx": 34
+    },
+    {
+     "op": "glyph",
+     "word": "00DD",
+     "ch": "ン",
+     "inv": 0,
+     "idx": 35
+    },
+    {
+     "op": "glyph",
+     "word": "012E",
+     "ch": "ド",
+     "inv": 0,
+     "idx": 36
+    },
+    {
+     "op": "glyph",
+     "word": "00BD",
+     "ch": "ス",
+     "inv": 0,
+     "idx": 37
+    },
+    {
+     "op": "glyph",
+     "word": "00C3",
+     "ch": "テ",
+     "inv": 0,
+     "idx": 38
+    },
+    {
+     "op": "glyph",
+     "word": "00DA",
+     "ch": "レ",
+     "inv": 0,
+     "idx": 39
+    },
+    {
+     "op": "glyph",
+     "word": "00B5",
+     "ch": "オ",
+     "inv": 0,
+     "idx": 40
+    },
+    {
+     "op": "glyph",
+     "word": "00D3",
+     "ch": "モ",
+     "inv": 0,
+     "idx": 41
+    },
+    {
+     "op": "glyph",
+     "word": "00C9",
+     "ch": "ノ",
+     "inv": 0,
+     "idx": 42
+    },
+    {
+     "op": "glyph",
+     "word": "00D7",
+     "ch": "ラ",
+     "inv": 0,
+     "idx": 43
+    },
+    {
+     "op": "glyph",
+     "word": "00D9",
+     "ch": "ル",
+     "inv": 0,
+     "idx": 44
+    },
+    {
+     "op": "glyph",
+     "word": "00F1",
+     "ch": "む",
+     "inv": 0,
+     "idx": 45
+    },
+    {
+     "op": "glyph",
+     "word": "0107",
+     "ch": "ず",
+     "inv": 0,
+     "idx": 46
+    },
+    {
+     "op": "glyph",
+     "word": "0096",
+     "ch": "か",
+     "inv": 0,
+     "idx": 47
+    },
+    {
+     "op": "glyph",
+     "word": "009C",
+     "ch": "し",
+     "inv": 0,
+     "idx": 48
+    },
+    {
+     "op": "glyph",
+     "word": "009B",
+     "ch": "さ",
+     "inv": 0,
+     "idx": 49
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 0,
+     "idx": 50
+    },
+    {
+     "op": "glyph",
+     "word": "00EC",
+     "ch": "ふ",
+     "inv": 0,
+     "idx": 51
+    },
+    {
+     "op": "glyph",
+     "word": "00E2",
+     "ch": "つ",
+     "inv": 0,
+     "idx": 52
+    },
+    {
+     "op": "glyph",
+     "word": "00F4",
+     "ch": "や",
+     "inv": 0,
+     "idx": 53
+    },
+    {
+     "op": "glyph",
+     "word": "00C0",
+     "ch": "タ",
+     "inv": 0,
+     "idx": 54
+    },
+    {
+     "op": "glyph",
+     "word": "00B0",
+     "ch": "ー",
+     "inv": 0,
+     "idx": 55
+    },
+    {
+     "op": "glyph",
+     "word": "009D",
+     "ch": "す",
+     "inv": 0,
+     "idx": 56
+    }
+   ]
+  },
+  "pairmatch": {
+   "addr": "A2F9CD",
+   "end": "A2FA25",
+   "callers": [
+    "A2DF8C"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 1
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 6
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0050",
+     "ch": "P",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "0030",
+     "ch": "0",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "0031",
+     "ch": "1",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "0032",
+     "ch": "2",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "0033",
+     "ch": "3",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "0034",
+     "ch": "4",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "0035",
+     "ch": "5",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "0036",
+     "ch": "6",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "0037",
+     "ch": "7",
+     "inv": 1,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "0038",
+     "ch": "8",
+     "inv": 1,
+     "idx": 16
+    },
+    {
+     "op": "glyph",
+     "word": "0039",
+     "ch": "9",
+     "inv": 1,
+     "idx": 17
+    },
+    {
+     "op": "glyph",
+     "word": "00E9",
+     "ch": "の",
+     "inv": 1,
+     "idx": 18
+    },
+    {
+     "op": "glyph",
+     "word": "010F",
+     "ch": "ば",
+     "inv": 1,
+     "idx": 19
+    },
+    {
+     "op": "glyph",
+     "word": "00FD",
+     "ch": "ん",
+     "inv": 1,
+     "idx": 20
+    },
+    {
+     "op": "glyph",
+     "word": "010D",
+     "ch": "で",
+     "inv": 1,
+     "idx": 21
+    },
+    {
+     "op": "glyph",
+     "word": "009D",
+     "ch": "す",
+     "inv": 1,
+     "idx": 22
+    },
+    {
+     "op": "glyph",
+     "word": "009A",
+     "ch": "こ",
+     "inv": 1,
+     "idx": 23
+    },
+    {
+     "op": "glyph",
+     "word": "00F8",
+     "ch": "り",
+     "inv": 1,
+     "idx": 24
+    },
+    {
+     "op": "glyph",
+     "word": "0134",
+     "ch": "パ",
+     "inv": 1,
+     "idx": 25
+    },
+    {
+     "op": "glyph",
+     "word": "00B2",
+     "ch": "イ",
+     "inv": 1,
+     "idx": 26
+    },
+    {
+     "op": "glyph",
+     "word": "002B",
+     "ch": "+",
+     "inv": 1,
+     "idx": 27
+    },
+    {
+     "op": "glyph",
+     "word": "002D",
+     "ch": "-",
+     "inv": 1,
+     "idx": 28
+    },
+    {
+     "op": "glyph",
+     "word": "0021",
+     "ch": "!",
+     "inv": 1,
+     "idx": 29
+    },
+    {
+     "op": "glyph",
+     "word": "00E3",
+     "ch": "て",
+     "inv": 1,
+     "idx": 30
+    },
+    {
+     "op": "glyph",
+     "word": "009D",
+     "ch": "す",
+     "inv": 1,
+     "idx": 31
+    },
+    {
+     "op": "glyph",
+     "word": "0093",
+     "ch": "う",
+     "inv": 1,
+     "idx": 32
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 1,
+     "idx": 33
+    },
+    {
+     "op": "glyph",
+     "word": "00EA",
+     "ch": "は",
+     "inv": 1,
+     "idx": 34
+    },
+    {
+     "op": "glyph",
+     "word": "0111",
+     "ch": "ぶ",
+     "inv": 1,
+     "idx": 35
+    },
+    {
+     "op": "glyph",
+     "word": "00F3",
+     "ch": "も",
+     "inv": 1,
+     "idx": 36
+    },
+    {
+     "op": "glyph",
+     "word": "008F",
+     "ch": "っ",
+     "inv": 1,
+     "idx": 37
+    },
+    {
+     "op": "glyph",
+     "word": "0096",
+     "ch": "か",
+     "inv": 1,
+     "idx": 38
+    }
+   ]
+  },
+  "patapata": {
+   "addr": "A2FD1D",
+   "end": "A2FD71",
+   "callers": [
+    "A2E959"
+   ],
+   "ops": [
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 0,
+     "idx": 0
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0020",
+     "ch": " ",
+     "inv": 1,
+     "idx": 1
+    },
+    {
+     "op": "inv0",
+     "word": "FFFD"
+    },
+    {
+     "op": "glyph",
+     "word": "0018",
+     "ch": "[18][00]",
+     "inv": 0,
+     "idx": 2
+    },
+    {
+     "op": "glyph",
+     "word": "0019",
+     "ch": "[19][00]",
+     "inv": 0,
+     "idx": 3
+    },
+    {
+     "op": "glyph",
+     "word": "001A",
+     "ch": "[1A][00]",
+     "inv": 0,
+     "idx": 4
+    },
+    {
+     "op": "glyph",
+     "word": "001B",
+     "ch": "[1B][00]",
+     "inv": 0,
+     "idx": 5
+    },
+    {
+     "op": "glyph",
+     "word": "001C",
+     "ch": "[1C][00]",
+     "inv": 0,
+     "idx": 6
+    },
+    {
+     "op": "inv1",
+     "word": "FFFE"
+    },
+    {
+     "op": "glyph",
+     "word": "0050",
+     "ch": "P",
+     "inv": 1,
+     "idx": 7
+    },
+    {
+     "op": "glyph",
+     "word": "0030",
+     "ch": "0",
+     "inv": 1,
+     "idx": 8
+    },
+    {
+     "op": "glyph",
+     "word": "0031",
+     "ch": "1",
+     "inv": 1,
+     "idx": 9
+    },
+    {
+     "op": "glyph",
+     "word": "0032",
+     "ch": "2",
+     "inv": 1,
+     "idx": 10
+    },
+    {
+     "op": "glyph",
+     "word": "0033",
+     "ch": "3",
+     "inv": 1,
+     "idx": 11
+    },
+    {
+     "op": "glyph",
+     "word": "0034",
+     "ch": "4",
+     "inv": 1,
+     "idx": 12
+    },
+    {
+     "op": "glyph",
+     "word": "0035",
+     "ch": "5",
+     "inv": 1,
+     "idx": 13
+    },
+    {
+     "op": "glyph",
+     "word": "0036",
+     "ch": "6",
+     "inv": 1,
+     "idx": 14
+    },
+    {
+     "op": "glyph",
+     "word": "0037",
+     "ch": "7",
+     "inv": 1,
+     "idx": 15
+    },
+    {
+     "op": "glyph",
+     "word": "0038",
+     "ch": "8",
+     "inv": 1,
+     "idx": 16
+    },
+    {
+     "op": "glyph",
+     "word": "0039",
+     "ch": "9",
+     "inv": 1,
+     "idx": 17
+    },
+    {
+     "op": "glyph",
+     "word": "00E9",
+     "ch": "の",
+     "inv": 1,
+     "idx": 18
+    },
+    {
+     "op": "glyph",
+     "word": "010F",
+     "ch": "ば",
+     "inv": 1,
+     "idx": 19
+    },
+    {
+     "op": "glyph",
+     "word": "00FD",
+     "ch": "ん",
+     "inv": 1,
+     "idx": 20
+    },
+    {
+     "op": "glyph",
+     "word": "010D",
+     "ch": "で",
+     "inv": 1,
+     "idx": 21
+    },
+    {
+     "op": "glyph",
+     "word": "009D",
+     "ch": "す",
+     "inv": 1,
+     "idx": 22
+    },
+    {
+     "op": "glyph",
+     "word": "0041",
+     "ch": "A",
+     "inv": 1,
+     "idx": 23
+    },
+    {
+     "op": "glyph",
+     "word": "0133",
+     "ch": "ボ",
+     "inv": 1,
+     "idx": 24
+    },
+    {
+     "op": "glyph",
+     "word": "00C0",
+     "ch": "タ",
+     "inv": 1,
+     "idx": 25
+    },
+    {
+     "op": "glyph",
+     "word": "00DD",
+     "ch": "ン",
+     "inv": 1,
+     "idx": 26
+    },
+    {
+     "op": "glyph",
+     "word": "0086",
+     "ch": "を",
+     "inv": 1,
+     "idx": 27
+    },
+    {
+     "op": "glyph",
+     "word": "0095",
+     "ch": "お",
+     "inv": 1,
+     "idx": 28
+    },
+    {
+     "op": "glyph",
+     "word": "009C",
+     "ch": "し",
+     "inv": 1,
+     "idx": 29
+    },
+    {
+     "op": "glyph",
+     "word": "00E3",
+     "ch": "て",
+     "inv": 1,
+     "idx": 30
+    },
+    {
+     "op": "glyph",
+     "word": "00E8",
+     "ch": "ね",
+     "inv": 1,
+     "idx": 31
+    },
+    {
+     "op": "glyph",
+     "word": "0091",
+     "ch": "あ",
+     "inv": 1,
+     "idx": 32
+    },
+    {
+     "op": "glyph",
+     "word": "00E4",
+     "ch": "と",
+     "inv": 1,
+     "idx": 33
+    },
+    {
+     "op": "glyph",
+     "word": "0096",
+     "ch": "か",
+     "inv": 1,
+     "idx": 34
+    },
+    {
+     "op": "glyph",
+     "word": "0092",
+     "ch": "い",
+     "inv": 1,
+     "idx": 35
+    },
+    {
+     "op": "glyph",
+     "word": "00B0",
+     "ch": "ー",
+     "inv": 1,
+     "idx": 36
+    }
+   ]
+  }
+ }
+}

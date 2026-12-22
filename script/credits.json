@@ -1,0 +1,252 @@
+{
+ "block": "credits",
+ "range": [
+  "ABB4DB",
+  "ABB8FD"
+ ],
+ "entries": [
+  {
+   "id": "credits_00",
+   "addr": "ABB4DB",
+   "end": "ABB4E7",
+   "box": "credits",
+   "max": 0,
+   "jp": "{spd1}{clr}{font:0100}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_01",
+   "addr": "ABB4E7",
+   "end": "ABB541",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nエグゼクティブプロデューサー\n\n　　　　おおした　さとし\n　　　　まにわ　えいさく{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_02",
+   "addr": "ABB541",
+   "end": "ABB54D",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_03",
+   "addr": "ABB54D",
+   "end": "ABB581",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nチーフディレクター\n\n　　　　むとう　ひとし{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_04",
+   "addr": "ABB581",
+   "end": "ABB58D",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_05",
+   "addr": "ABB58D",
+   "end": "ABB5CF",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nディレクター\n\n　　　　いけだ　まさる\n　　　　まき　なみ{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_06",
+   "addr": "ABB5CF",
+   "end": "ABB5DB",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_07",
+   "addr": "ABB5DB",
+   "end": "ABB621",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nプログラム\n\n　　　　ちば　ひろき\n　　　　はたけやま　けいき{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_08",
+   "addr": "ABB621",
+   "end": "ABB62D",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_09",
+   "addr": "ABB62D",
+   "end": "ABB67B",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nグラフィックデザイン\n\n　　　　おおはし　まさふみ\n　　　　まき　なみ{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_10",
+   "addr": "ABB67B",
+   "end": "ABB687",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_11",
+   "addr": "ABB687",
+   "end": "ABB6D9",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\n　　　　すがわ　のりこ\n　　　　さいとう　もとい\n　　　　たかぎ　のりよし{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_12",
+   "addr": "ABB6D9",
+   "end": "ABB6E5",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_13",
+   "addr": "ABB6E5",
+   "end": "ABB717",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nコンポーザー\n\n　　　　おおくま　けんいち{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_14",
+   "addr": "ABB717",
+   "end": "ABB723",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_15",
+   "addr": "ABB723",
+   "end": "ABB759",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nサウンドプログラム\n\n　　　　かさはら　さなえ{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_16",
+   "addr": "ABB759",
+   "end": "ABB765",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_17",
+   "addr": "ABB765",
+   "end": "ABB7B3",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nスペシャルサンクス\n\n　　　　しょうじ　たかし\n　　　　うちだ　なるお{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_18",
+   "addr": "ABB7B3",
+   "end": "ABB7BF",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_19",
+   "addr": "ABB7BF",
+   "end": "ABB811",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\n　　　　みかだ　ひろし\n　　　　くぼた　つよし\n　　　　さいじょう　よしお{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_20",
+   "addr": "ABB811",
+   "end": "ABB81D",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_21",
+   "addr": "ABB81D",
+   "end": "ABB88B",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\n　　　　みうら　しん\n　　　　はらだ　むねあき\n　　　　はたおか　ひろゆき\n　　　　えんどう　みつあき{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_22",
+   "addr": "ABB88B",
+   "end": "ABB897",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_23",
+   "addr": "ABB897",
+   "end": "ABB8CD",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\nチーフプロデューサー\n\n　　　　くぼ　かつのり{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_24",
+   "addr": "ABB8CD",
+   "end": "ABB8D9",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{jmp:2583}",
+   "en": ""
+  },
+  {
+   "id": "credits_25",
+   "addr": "ABB8D9",
+   "end": "ABB8F3",
+   "box": "credits",
+   "max": 0,
+   "jp": "{clr}\n\n　　　　　おわり{jmp:1D83}",
+   "en": ""
+  },
+  {
+   "id": "credits_26",
+   "addr": "ABB8F3",
+   "end": "ABB8FD",
+   "box": "credits",
+   "max": 0,
+   "jp": "{delay:F000}{delay:5A00}{end}",
+   "en": ""
+  }
+ ]
+}

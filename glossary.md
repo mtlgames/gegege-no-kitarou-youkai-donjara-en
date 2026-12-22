@@ -16,12 +16,13 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
   sleazy, "Heh heh...".
 
 ## Characters
-Seeded from the owner's Fukkatsu! Tenma Daiou patch (D8). Not yet checked against this game's text: phase 4 adds the
-names that occur and drops the rest.
+Seeded from the owner's Fukkatsu! Tenma Daiou patch (D8). Phase 4 checked against extracted script text: `鬼太郎`
+appears in `yaku_01`; the remaining character names are not in script text (portraits/tiles on Character Select), kept
+here for consistency across graphics/future checks.
 
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
-| 鬼太郎 | Kitaro | | | Kitarou |
+| 鬼太郎 | Kitaro | | in script (`yaku_01`) | Kitarou |
 | 目玉のオヤジ | Medama Oyaji | | Kitaro's eyeball father | Daddy Eyeball |
 | とうさん | Father | | Kitaro to Medama Oyaji | |
 | ねずみ男 | Nezumi Otoko | | | Rat Man, Ratman |
@@ -40,6 +41,14 @@ names that occur and drops the rest.
 |---|---|---|---|---|
 | 妖怪 | yokai | | plural yokai | youkai |
 | ドンジャラ | Donjara | | Bandai's mahjong-like tile game | |
+| フリープレイ | Free Play | | mode name (`select_00`) | |
+| トーナメント | Tournament | | mode name (`select_01`, `tourn`) | |
+| ペアマッチ | Pair Match | | mode name (`select_02`) | |
+| パタパタじんとり | Pata-Pata Territory | | mode name (`select_03`) | |
+| トライアスロンモード | Triathlon Mode | | secret mode (`select_04`, `tourn_win_special`) | |
+| ベーシック | Basic | | tournament difficulty (`select_06`) | |
+| スペシャル | Special | | tournament/yaku tier (`select_06`, `yaku`) | |
+| ターン | turn | | Options & Pata-Pata | |
 
 ## Decisions from earlier batches
 - None yet.

@@ -1,0 +1,87 @@
+{
+ "block": "select",
+ "range": [
+  "A2D67C",
+  "A2D93E"
+ ],
+ "ptr_table": "A2D66E",
+ "entries": [
+  {
+   "id": "select_00",
+   "addr": "A2D67C",
+   "end": "A2D6F6",
+   "ptr_slot": "A2D66E",
+   "box": "select_desc",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}ドンジャラ\n　フリープレイ{delay:7800}{clr}1ゲームだけ\nあそぶことが\nできるよ{delay:7800}{clr}おともだちと\nあそぶことが\nできるんだ{end}",
+   "en": "",
+   "notes": "Free Play description"
+  },
+  {
+   "id": "select_01",
+   "addr": "A2D6F6",
+   "end": "A2D796",
+   "ptr_slot": "A2D670",
+   "box": "select_desc",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}ドンジャラ\n　トーナメント{delay:7800}{clr}ぜんいんさんかのかちぬきせんだよ{delay:7800}{clr}ゆうしょうできるようがんばってね!{delay:7800}{clr}ゆうしょうするといいことあるかも・・・!{end}",
+   "en": "",
+   "notes": "Tournament description"
+  },
+  {
+   "id": "select_02",
+   "addr": "A2D796",
+   "end": "A2D80E",
+   "ptr_slot": "A2D672",
+   "box": "select_desc",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}ペアマッチ\n　　　ゲーム{delay:7800}{clr}パイをひらいておなじえをあわせるゲーム{delay:7800}{clr}ひとりでも\nおともだちともあそべるよ{end}",
+   "en": "",
+   "notes": "Pair Match description"
+  },
+  {
+   "id": "select_03",
+   "addr": "A2D80E",
+   "end": "A2D88A",
+   "ptr_slot": "A2D674",
+   "box": "select_desc",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}パタパタ\n　　じんとり{delay:7800}{clr}マスをはさんでじんちを、ひろげていくゲーム{delay:7800}{clr}てんすうの\nたかいひとが\nかちだよ!!{end}",
+   "en": "",
+   "notes": "Pata-Pata description"
+  },
+  {
+   "id": "select_04",
+   "addr": "A2D88A",
+   "end": "A2D8E0",
+   "ptr_slot": "A2D676",
+   "box": "select_desc",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}トライアスロン　　　　モード{delay:7800}{clr}みっつのゲームのごうけいてんをきそうゲーム{end}",
+   "en": "",
+   "notes": "Triathlon Mode description"
+  },
+  {
+   "id": "select_05",
+   "addr": "A2D8E0",
+   "end": "A2D910",
+   "ptr_slot": "A2D678",
+   "box": "select_menu",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}これでいい?\n　A　はい\n　B　いいえ{end}",
+   "en": "",
+   "notes": "Confirm A/B prompt"
+  },
+  {
+   "id": "select_06",
+   "addr": "A2D910",
+   "end": "A2D93E",
+   "ptr_slot": "A2D67A",
+   "box": "select_menu",
+   "max": 0,
+   "jp": "{clr}{font:0100}{inv1}{mark1}　ベーシック\n\n{mark2}　スペシャル{menu:0000}{end}",
+   "en": "",
+   "notes": "Tournament Basic/Special menu"
+  }
+ ]
+}

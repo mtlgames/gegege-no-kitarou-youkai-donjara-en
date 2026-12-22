@@ -1,0 +1,98 @@
+{
+ "block": "yaku",
+ "range": [
+  "A1D89C",
+  "A1D908"
+ ],
+ "terminator": "A1D908",
+ "entries": [
+  {
+   "id": "yaku_00",
+   "addr": "A1D89C",
+   "end": "A1D8A8",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "同種3セット",
+   "en": "",
+   "notes": "Same kind x3"
+  },
+  {
+   "id": "yaku_01",
+   "addr": "A1D8A8",
+   "end": "A1D8B8",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "鬼太郎スペシャル",
+   "en": "",
+   "notes": "Kitaro Special"
+  },
+  {
+   "id": "yaku_02",
+   "addr": "A1D8B8",
+   "end": "A1D8CC",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "妖怪大集合スペシャル",
+   "en": "",
+   "notes": "Yokai Gathering Special"
+  },
+  {
+   "id": "yaku_03",
+   "addr": "A1D8CC",
+   "end": "A1D8D8",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "2+1セット",
+   "en": "",
+   "notes": "2+1 Set"
+  },
+  {
+   "id": "yaku_04",
+   "addr": "A1D8D8",
+   "end": "A1D8E2",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "天敵セット",
+   "en": "",
+   "notes": "Natural Enemy Set"
+  },
+  {
+   "id": "yaku_05",
+   "addr": "A1D8E2",
+   "end": "A1D8EE",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "同色3セット",
+   "en": "",
+   "notes": "Same color x3"
+  },
+  {
+   "id": "yaku_06",
+   "addr": "A1D8EE",
+   "end": "A1D8F8",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "妖怪大集合",
+   "en": "",
+   "notes": "Yokai Gathering"
+  },
+  {
+   "id": "yaku_07",
+   "addr": "A1D8F8",
+   "end": "A1D908",
+   "font": "1bpp",
+   "box": "yaku",
+   "max": 0,
+   "jp": "同色2+1セット",
+   "en": "",
+   "notes": "Same color 2+1 Set"
+  }
+ ]
+}

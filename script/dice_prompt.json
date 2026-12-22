@@ -1,0 +1,20 @@
+{
+ "block": "dice_prompt",
+ "range": [
+  "A1F4A5",
+  "A1F4DD"
+ ],
+ "entries": [
+  {
+   "id": "dice_prompt_00",
+   "addr": "A1F4A5",
+   "end": "A1F4DD",
+   "font": "1bpp_halfwidth",
+   "box": "dice_prompt",
+   "max": 0,
+   "jp": "Aボタンでサイコロを回してね。もう一度押すと止まるよ。{end}",
+   "en": "",
+   "notes": "1bpp half-width ($11D9=1, $11DA=0) prompt loaded by $A1:F449 (verify reachability in Phase 5)"
+  }
+ ]
+}

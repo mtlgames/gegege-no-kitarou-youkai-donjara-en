@@ -1,0 +1,29 @@
+{
+ "block": "tourn",
+ "range": [
+  "A2CC64",
+  "A2CDCA"
+ ],
+ "entries": [
+  {
+   "id": "tourn_win_basic",
+   "addr": "A2CC64",
+   "end": "A2CD06",
+   "box": "tourn_win",
+   "max": 0,
+   "jp": "{font:0100}{inv1}ゆうしょうおめでとう\nトーナメントスペシャルでゆうしょうすると、\nいいことがあるよ。{pal:0100}{wait}{pal:0000}こんどはトーナメント\nスペシャルにちょうせんしてね!{delay:0A00}{jmp:5FCC}{end}",
+   "en": "",
+   "notes": "Tournament Basic victory (caller $A2:CC4C)"
+  },
+  {
+   "id": "tourn_win_special",
+   "addr": "A2CD06",
+   "end": "A2CDCA",
+   "box": "tourn_win",
+   "max": 0,
+   "jp": "{font:0100}{inv1}トーナメントで\nゆうしょうできたきみにいいことをおしえてあげるよ。{pal:0100}{wait}{pal:0000}タイトルがめんでA・B・B・Aをおしてから\nスタートすると、{pal:0200}トライアスロンモード{pal:0000}であそべるんだ。{delay:0A00}{jmp:5FCC}{end}",
+   "en": "",
+   "notes": "Tournament Special victory; reveals A,B,B,A+Start Triathlon cheat ($A2:CC5A)"
+  }
+ ]
+}

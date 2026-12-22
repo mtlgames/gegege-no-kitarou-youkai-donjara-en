@@ -1,0 +1,65 @@
+# Gegege no Kitarou: Youkai Donjara (Sufami Turbo)
+# BIOS 1bpp kanji/kana font ($04:8000..$07:AFFF via JSL $80:FF0C, mode $11DA=0), 16-bit LE word keys.
+# Verified visually against work/qa/p4_d89c_1bpp.png and work/qa/p4_f4a5_1bpp.png.
+
+# Punctuation & ASCII
+0400=。
+2F00=+
+4B00=1
+4C00=2
+4D00=3
+5400=A
+
+# Hiragana
+8D00=う
+9E00=し
+A000=す
+AD00=て
+AE00=で
+AF00=と
+B400=ね
+C500=ま
+C900=も
+CF00=よ
+D200=る
+D900=を
+
+# Katakana
+DE00=イ
+ED00=コ
+EF00=サ
+F100=シ
+F300=ス
+F500=セ
+F900=タ
+FD00=ッ
+0201=ト
+1401=ペ
+1601=ボ
+1D01=ャ
+2501=ル
+2701=ロ
+2D01=ン
+
+# Kanji
+B601=一
+2702=押
+7902=回
+7E02=怪
+5403=鬼
+FF04=合
+B305=止
+2106=種
+4806=集
+F306=色
+2608=太
+4D08=大
+2809=敵
+3709=天
+5909=度
+8F09=同
+350C=妖
+E60C=郎
+
+# Control codes
+FFFF={end}

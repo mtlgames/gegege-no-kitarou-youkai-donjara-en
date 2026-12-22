@@ -41,6 +41,22 @@ Called via `JSL $A0:96DB`:
 
 `tools/lzss.py`'s compressor avoids all three conditions; verified by dumping `$A6:DE4D` and comparing 5/5 warped scenes pixel-for-pixel in MesenCE.
 
+## Master LZSS descriptor table (`$A0:AC00..$A0:AFB5`)
+
+Phase 4 discovered the game's LZSS pack descriptor table at `$A0:AC00..$A0:AFB5` (referencing 56 LZSS blocks, including
+**21 blocks outside Phase 3's 63-block `lzss.BLOCKS`**). Key newly found BG3 text tilemap blocks:
+- `$A0:CAB8` (`04AB8..04BA4`, `0x0800` B) — Character Select BG
+- `$A0:CBE4` (`04BE4..04C62`, `0x0800` B) — Character Select text (`1Pキャラクターをえらぼう`)
+- `$A6:A74E` (`3274E..32895`), `$A6:A895` (`32895..32982`), `$A6:A982` (`32982..329EE`, `0x0800` B) — Player Count (`なんにんであそぶ?`)
+- `$A6:DD85` (`35D85..35E4D`, `0x0800` B) — Continue prompt (`つづける? A はい B いいえ`)
+- `$A8:9909` (`41909..41B2B`, `0x0A00` B) — Options menu text & staging strings
+- `$A8:9B2B` (`41B2B..41B9E`, `0x0800` B) — Triathlon event header (`だい  しゅもく`)
+
+Other newly found blocks in `$A0:AC00..$A0:AFB5`: `$A6:F3E3`, `$A6:F6A7`, `$A7:AF98`, `$A7:BBF9`, `$A7:C9A0`, `$A7:D0D8`,
+`$A7:D299`, `$A7:D347`, `$A7:D46E`, `$A7:F65A`, `$A7:F8C7`, `$A8:AC3E`, `$A9:E295`, `$A9:EC11`, `$A9:EC8A` (plus
+`$A0:CFD0` and `$A6:F272` found by gap scan). `tools/lzss.py`'s `BLOCKS` tuple stays at the 63 blocks asserted by
+Phase 3's `tests/test_identity.py`; Phase 5/7 should repack text-bearing extra blocks via `lzss.compress` as well.
+
 ## Indirect pointer tables in bank `$A3`
 
 `$A3:8000..$A3:8060` holds 24-bit pointers to compressed sprite/tile sets:
