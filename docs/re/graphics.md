@@ -24,7 +24,7 @@ Per **D3**, credits are English.
 | 8 | Tournament top banner & bracket labels | ドンジャラトーナメント大会 / 優勝 / 準決勝 / 決勝 / A-Dブロック | `$A7:9CC9` (`39CC9..3ACF2`) | 4bpp, LZSS -> `0x2000` B | BG | verified (`re_lz_all_big.png`, `re_tour_tourn/sheet_2.png`) |
 | 9 | Tournament outcome banners | 決勝進出 / 予選落ち | `$A6:D582` (`35582..35CC5`) | 4bpp, LZSS -> `0x1000` B | BG/OBJ | verified (`re_lz_new_big.png`) |
 | 10 | Results / Score / Triathlon ranking labels | スコア / 1-4位 / ドンジャラ / フリープレイ / トーナメント / ペアマッチゲーム / パタパタじんとり / 同点 / トライアスロンモード | `$A6:BD52` (`33D52..3519F`) | 4bpp, LZSS -> `0x3000` B | BG | verified (`re_lz_new_big.png`) |
-| 11 | Slot-B coin link UI | ドンジャラ / まい / Bスロットの | `$A8:9900` (`41900..43900`) | 4bpp, **uncompressed** | BG/OBJ | verified (`re_a8_banners.png`) |
+| 11 | Slot-B coin link UI | ドンジャラ / まい / Bスロットのゲーム | `$A8:9900` (`41900..43900`) | 4bpp, **uncompressed** | BG/OBJ | verified (`re_a8_banners.png`, `work/states/slotb_coin.png`) |
 | 12 | Ending screen | おしまい | `$A7:E6AB` (`3E6AB..3EDEF`) | 4bpp, LZSS -> `0x1800` B | BG | verified (`re_lz_new_big.png`) |
 
 ## Already English / numeric (no redraw needed)
@@ -36,6 +36,15 @@ Per **D3**, credits are English.
 | Donjara tile face numbers (`1-9`, `10`, `5`, `1`) | `$A3:8091` (`18091..19AD9`) | `re_sweep_a3_grid.png` |
 
 ## Open checks for Phase 2 / Phase 8
-- **Unseen screens to warp to in Phase 2:** Options menu (`$A2:D4E3` — not reachable from game-select Up/Down; check trigger!), Donjara win/ron/yaku declaration screen, Pair Match / Pata-Pata gameplay & results, Triathlon intro & results, Tournament finals / victory / credits, Slot-B coin link dialog.
-- Confirm whether `A8:9900` is also used during normal Donjara `ドンジャラ!` calls (or if another banner exists in the unseen end-of-hand screen).
-- Confirm whether `A9:8000` (intro logo) and `AC:8000` (title logo) share any tiles or tilemaps.
+- **Confirmed in Phase 2:**
+  - Options menu (`$A2:D4E3`) is scene `0x18`, opened with **Select** on the Title screen; uses pre-baked BG3 charset only (no extra tile-drawn JP).
+  - Tournament outcome banners (`決勝進出` / `予選落ち`, `$A6:D582`) confirmed in scene `0x05` with `$1294=1`.
+  - Results headers (`$A6:BD52`) confirmed in scene `0x05` for `$1294=0..4`.
+  - Triathlon intro (`$A2:D024`) confirmed in scene `0x17` for `$1297=1..3`.
+  - Slot-B coin link (`$A8:9900`) confirmed in scene `0x0D` (`Bスロットのゲーム`).
+  - Credits (`$AB:B4DB`, scene `0x19`) end on dynamic-text `おわり` (~frame 5200).
+- **Still open for Phase 5/8:**
+  - Confirm in-game Donjara win/ron/yaku declaration screen (yaku kanji `$A1:D89C` is loaded in scene `0x12` init `$A1:86F6`; scenes `0x10`/`0x14`/`0x16` are Donjara hand-eval/round-end sub-scenes entered from live play).
+  - Confirm where `おしまい` (`$A7:E6AB`, pack `$A0:AE20`/`$A0:AE48`) appears in-game.
+  - Confirm whether `A8:9900` is also used during normal Donjara `ドンジャラ!` calls.
+  - Confirm whether `A9:8000` (intro logo) and `AC:8000` (title logo) share any tiles or tilemaps.

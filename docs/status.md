@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 2. Debug tool, not started. Last build: identical to the original (2026-12-22).
+- **Phase:** 3. Identity build, not started. Last build: identical to the original (2026-12-22).
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -12,10 +12,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
   all direct and `$A3` indirect blocks; 12 tile-drawn Japanese graphics elements surveyed (4 hidden end-game/result/banner
   blocks found by chain scan + both copies of the title logo); 56.8 KiB trailing `0xFF` free-space candidates (13 KiB in
   bank `$28/$A8`); secret title cheat `A, B, B, A` + Start unlocks Triathlon Mode.
-- **Next:** Phase 2. Build `tools/debug/warp.lua` and `tools/debug/scenes.tsv` covering Title, Game Select (incl.
-  Triathlon), Options (`$A2:D4E3`), Player Count, Char Select, Donjara (incl. win/yaku screen), Tournament (intro,
-  bracket, advance/eliminated, victory basic & special), Pair Match, Pata-Pata, Triathlon intro & results, Slot-B coin
-  link, Credits, Ending (`おしまい`), and the string viewer; confirm the few unseen screens from `docs/re/graphics.md`.
+  Phase 2 (debug tool): mapped `$A0:AB08` scene table (`0x03..0x19`) and WRAM flags in `docs/re/scenes.md`; built
+  `tools/debug/warp.lua`, `tools/debug/scenes.tsv` (29 scenes incl. Title, all 5 Game Select cards incl. Triathlon,
+  Options = Select on Title / scene `0x18`, Player Count, Char Select, Donjara order/roll/table, Tournament intro +
+  basic/special victory, Results for all 5 modes incl. `決勝進出`/`予選落ち`, Podium, Pair Match, Pata-Pata, Triathlon
+  events 1-3, Slot-B coin link, Credits + `おわり`), and `tools/debug/string_viewer.lua` (verified on `select` 7/7,
+  `tourn` 2/2, `slotb` 7/7 in the game's own box; fixed `slotb[1..6]` `$11DA/$11DB` inheritance). Added
+  `emu.convertAddress(0xFFFFFF)` nil guard in `warp.lua`/`string_viewer.lua` (logged in `docs/skill-gotchas.md`).
+  `scene_states.py regen` exited 0 (29/29 states + proof shots in `work/states/`). No SRAM/battery save (`$37=00`), so
+  no `--sav-cases`.
+- **Next:** Phase 3. Identity build: implement `$A0:96DB` LZSS+RLE recompressor (or unpack/repack pipeline) so
+  repacking with no edits produces a byte-identical ROM, add an identity test in `tests/`, and update `docs/status.json`.
 - **Open bugs:** none.
 - **Not verified:** keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.

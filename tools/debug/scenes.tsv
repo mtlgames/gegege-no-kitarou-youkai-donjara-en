@@ -1,0 +1,33 @@
+# scene	addr=val	frames
+# Phase 2 scene list for Gegege no Kitarou: Youkai Donjara (Sufami Turbo)
+# Every scene boots cold, waits for Title idle, writes WRAM and triggers $80=3 (init + fade-in).
+# Budgets include headroom for longer English dynamic text.
+title	0x7E0081=0x03	1200
+select_free	0x7E0081=0x04	1000
+select_tourn	0x7E15B4=0x01	1000
+select_pair	0x7E15B4=0x02	1000
+select_pata	0x7E15B4=0x03	1000
+select_tri	0x7E15B4=0x04	1000
+options	0x7E0081=0x18	900
+player_count	0x7E0081=0x06	900
+char_select	0x7E0081=0x13	900
+donjara_order	0x7E0081=0x0A	900
+donjara_roll	0x7E0081=0x12	900
+donjara	0x7E0081=0x11	800
+tourn_intro	0x7E0081=0x09	1000
+tourn_win_basic	0x7E1295=0x00	1100
+tourn_win_special	0x7E1295=0x01	1100
+results_free	0x7E1294=0x00	900
+results_tourn	0x7E1294=0x01	900
+results_pair	0x7E1294=0x02	900
+results_pata	0x7E1294=0x03	900
+results_tri	0x7E1294=0x04	900
+podium	0x7E0081=0x07	900
+pair_match	0x7E0081=0x08	900
+pata_pata	0x7E0081=0x0C	900
+tri_intro_1	0x7E1297=0x01	900
+tri_intro_2	0x7E1297=0x02	900
+tri_intro_3	0x7E1297=0x03	900
+slotb_coin	0x7E0081=0x0D	1000
+credits	0x7E0081=0x19	1200
+credits_end	0x7E0081=0x19	5900

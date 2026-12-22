@@ -15,4 +15,5 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | [cart.md](cart.md) | Sufami Turbo header, memory mapping, BIOS, `.st` naming | verified, except ROM growth and BIOS use (now verified: BIOS fonts used) |
 | [text-engine.md](text-engine.md) | Dual-mode dynamic engine, both BIOS fonts, control codes, 10 pre-baked charsets, all script ranges, A-B-B-A cheat | verified |
 | [compression.md](compression.md) | `$A0:96DB` LZSS+RLE format, `$A3` indirect tables, bank usage and 56.8 KiB free-space candidates | verified (decompression; recompressor in Phase 3) |
-| [graphics.md](graphics.md) | Survey of all 12 tile-drawn Japanese elements (uncompressed + LZSS) and already-English assets | verified; Options/win/result screens to confirm by warp in Phase 2 |
+| [graphics.md](graphics.md) | Survey of all 12 tile-drawn Japanese elements (uncompressed + LZSS) and already-English assets | verified; Options/results/Triathlon/Slot-B confirmed in Phase 2 |
+| [scenes.md](scenes.md) | `$A0:AB08` scene table (`0x03..0x19`), `$80` dispatcher, and WRAM flags for warps | verified |
