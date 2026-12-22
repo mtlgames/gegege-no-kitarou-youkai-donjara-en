@@ -1,0 +1,8 @@
+# id	reason
+dice_prompt_00	dead code ($A1:F430 is never called): no screen shows it, docs/re/english-engine.md
+bg3_tri_header_01	merged into bg3_tri_header_00 ("Event 1")
+bg3_pairmatch_02	merged into bg3_pairmatch_01 ("Tiles left 67")
+bg3_pairmatch_04	merged into pairmatch_plus10/5/1 fixed strips ("+10 points", "+5 points", "+1 point")
+bg3_pairmatch_06	merged into bg3_pairmatch_05 ("Go again!")
+bg3_patapata_03	merged into bg3_patapata_02 ("Turns left 10")
+bg3_patapata_04	merged into bg3_patapata_02 ("Turns left 10")

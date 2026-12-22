@@ -103,15 +103,42 @@ def main() -> None:
     if texts:
         import english
         import romdiff
-        built, writes = english.apply(built, texts)
+        addrs: dict[str, int] = {}
+        built, writes = english.apply(built, texts, meta=addrs)
         out.with_suffix(".writes.txt").write_text(  # for tools/romdiff.py ORIG NEW --writes
             "".join(f"{off:06X} {old.hex()} {new.hex()} {by}\n" for off, old, new, by in writes), encoding="utf-8")
         if errors := romdiff.check(orig, built, [], writes)[0]:
             raise SystemExit("\n".join(e[:300] for e in errors[:20]))
+        if out == OUT:
+            write_exports(addrs, texts)
     out.write_bytes(built)
     sha = hashlib.sha1(built).hexdigest()
     ident = "identical" if built == orig else f"differs ({sum(a != b for a, b in zip(orig, built))} B)"
     print(f"built {out.relative_to(ROOT).as_posix()} ({len(built)} B, sha1={sha}, {ident})")
+
+
+def write_exports(dyn_addrs: dict[str, int], texts: dict[str, str]) -> None:
+    """Write build/strings.tsv (for textcover.py) and build/text.tsv (for qa_gate.py init --export)."""
+    import english
+    strings_lines = ["# id\taddr\n"]
+    text_lines = ["id\tgroup\tjp\ten\n"]
+    for block in (*english.BLOCKS, "yaku", "dice_prompt", "ui_bg3"):
+        for idx, e in enumerate(english.entries(block)):
+            eid = e["id"]
+            if block in english.BLOCKS:
+                addr = dyn_addrs[eid]
+            elif block == "yaku":
+                addr = 0xA1D87C + idx * 4
+            elif block == "dice_prompt":
+                addr = int(e["addr"], 16)
+            else:
+                addr = 0x700000 + idx
+            strings_lines.append(f"{eid}\t{addr:06X}\n")
+            jp = e.get("jp", "").replace("\n", "\\n")
+            en = texts.get(eid, "").replace("\n", "\\n")
+            text_lines.append(f"{eid}\t{e.get('box', block)}\t{jp}\t{en}\n")
+    (OUT.parent / "strings.tsv").write_text("".join(strings_lines), encoding="utf-8", newline="\n")
+    (OUT.parent / "text.tsv").write_text("".join(text_lines), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

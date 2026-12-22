@@ -75,12 +75,16 @@ endmacro
 
 %cmpl($A19010)                  ; character select "1P": right half
 %cmpl($A1901A)
+org $A1900B : sta.l $7E38DC     ; character select "1P": column 6 (centred)
+org $A19015 : sta.l $7E391C
 %cmpl($A1D590)                  ; Donjara turn box "1P"
 %cmpl($A1D59A)
 %cmpl($A1D7F7)                  ; Donjara pay box "1P"
 %cmpl($A1D801)
 %cmpl($A2E9B9)                  ; Pata-Pata "1P"
 %cmpl($A2E9C3)
+org $A2E9B4 : sta.l $7E426A     ; Pata-Pata "1P": column 13 (centred)
+org $A2E9BE : sta.l $7E42AA
 
 org $A1D5DF : sta.l $7E417A     ; tiles left, units
 org $A1D5E4 : sta.l $7E417C
@@ -103,14 +107,14 @@ org $A1D7C6 : sta.l $7E43FA
 org $A1D7CB : sta.l $7E4438
 org $A1D7D0 : sta.l $7E443A
 
-org $A2E9F0 : sta.l $7E43EC     ; Pata-Pata turns left, tens: from column 11 to 14 ("Turns left 10")
-org $A2E9F5 : sta.l $7E43EE
-org $A2E9FA : sta.l $7E442C
-org $A2E9FF : sta.l $7E442E
-org $A2EA0F : sta.l $7E43EE     ; units
-org $A2EA14 : sta.l $7E43F0
-org $A2EA19 : sta.l $7E442E
-org $A2EA1E : sta.l $7E4430
+org $A2E9F0 : sta.l $7E43F6     ; Pata-Pata turns left, tens: column 19 ("Turns left 10", centred)
+org $A2E9F5 : sta.l $7E43F8
+org $A2E9FA : sta.l $7E4436
+org $A2E9FF : sta.l $7E4438
+org $A2EA0F : sta.l $7E43F8     ; units: column 20
+org $A2EA14 : sta.l $7E43FA
+org $A2EA19 : sta.l $7E4438
+org $A2EA1E : sta.l $7E443A
 
 org $A2D3D4 : ldx.w #$03A6      ; options: music, sound effects, turns, units
 org $A2D40C : ldx.w #$0466
@@ -123,18 +127,26 @@ org $A2CF9D : sta.l $7E3174
 org $A2CFA2 : sta.l $7E3176
 
 ; Pair Match
+org $A2E012 : ldx.w #$031A      ; turn "1P": column 13 (centred)
 org $A2E015 : jsr PlayerDigit
+org $A2E06B : ldx.w #$0316      ; score "2P": column 11 (centred with "+10 points")
 org $A2E06E : jsr PlayerDigit
+org $A2E07D : ldy.w #$3B2C      ; "+10 points" destination: column 14
+org $A2E0B3 : ldx.w #$0312      ; double "3P": column 9 (centred)
 org $A2E0B6 : jsr PlayerDigit
+org $A2E105 : ldx.w #$0312      ; half "3P": column 9 (centred)
 org $A2E108 : jsr PlayerDigit
 org $A2E080 : lda.w #$0A02      ; "+10 points" strip: 10 columns x 2 rows, was 6
 org $A2E23D                     ; its place for characters 4-6 ("+5"): column 10
     dw $4824,$4824,$4824
 org $A2E243                     ; and 7-9 ("+1"): column 20
     dw $4838,$4838,$4838
-org $A2E03F : ldx.w #$03E0      ; tiles left, tens
-org $A2E17A : ldx.w #$03DE      ; score, tens (hundreds stay at $03DC)
-org $A2E18C : ldx.w #$03E0      ; score, units
+org $A2E03F : ldx.w #$03E4      ; tiles left, tens (col 18)
+org $A2E051 : ldx.w #$03E6      ; tiles left, units (col 19)
+org $A2E15E : ldx.w #$03D8      ; score, hundreds (col 12)
+org $A2E17A : ldx.w #$03DA      ; score, tens (col 13)
+org $A2E18C : ldx.w #$03DC      ; score, units (col 14)
+org $A2E18F : jsr PlayerDigit   ; units digit: left half only so col 15 ("points") is untouched
 org $A2E0D9
     jsl SignPos
     db $80, $0C                 ; bra $E0EB: lda #plus / jsr stamp
@@ -425,17 +437,17 @@ Remap:                          ; LZSS source A(low) bank : X address. Edited bl
     jml $A096DF
 
 SignPos:                        ; X = map offset of the sign: just left of the first digit
-    ldx #$03DE
+    ldx #$03DA
     lda $1464
     and #$00FF
     cmp #$000A                  ; 10 = no digit
     beq +
-    ldx #$03DC
+    ldx #$03D8
     lda $1463
     and #$00FF
     cmp #$000A
     beq +
-    ldx #$03DA
+    ldx #$03D6
 +   rtl
 ReachBadge:                     ; draw the badge object at $8F twice: tile $CE 8 px to the left, tile $C3 8 px to the right
     php

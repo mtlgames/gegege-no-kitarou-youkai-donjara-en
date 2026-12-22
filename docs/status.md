@@ -2,8 +2,9 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator, not started. Last build: all text and pictures in English (2026-12-22,
-  `sha1=fdb86785abdd146681f8c418530c3f09b6ff88ad`, 1 MiB); boot smoke, 40 tests, lint and width gate pass.
+- **Phase:** 9. Release, not started. Last build: Phase 8 QA-verified English build (2026-12-22,
+  `sha1=d2109899114b919e14f6f1a1c39ff9b012a0652f`, 1 MiB); boot smoke, 40 tests, lint, width gate, 30/30 visual QA
+  verdicts, and 100/107 text coverage (`7` waived, `0` failing) pass.
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -61,12 +62,25 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `tests/test_english.py` runs on the marker and the real English build: the write log, no branch into a hook, no code left pointing at moved text or charset lists, all 28 moved LZSS blocks unpack
   and are found by both unpackers, no Japanese behind the patched text pointers (each seen failing on a planted fault,
   except the branch scan). It does not cover text no extractor knows; `jp_left.py` and `textcover.py` (phases 8-9) do.
-- **Next:** Phase 8. Build the QA manifest from the 29 warps plus played routes, get verdicts from the review agent
-  (`vqa.py`), then set the phase's check: `$SKILL` in it is not a real variable, use `tools/st.py qa_gate.py check ...`.
+  Phase 8 (QA in the emulator): `tools/build.py` now writes `build/strings.tsv` and `build/text.tsv`; created
+  `docs/text_unshown.tsv` (only the 7 dead/merged entries from `script/keep_jp.txt`), `docs/visual-qa-brief.md`,
+  `tools/debug/cover.lua`, `tools/debug/tour_hooks.lua`, and `tools/tour.py` (using `pool.py`). Ran 30-scene cold-boot
+  and played tours on both EN (`work/qa/tour`, `work/qa/cover`) and JP (`work/qa/tour_jp`), covering all 12 tile-drawn
+  graphics elements, all 8 yaku hands, `A, B, B, A + Start` Triathlon unlock + all 5 film-strip cards, Podium ->
+  Tournament Victory with live portrait, stress numbers (`99` chips/turns, `9999` tied scores), and all 13 credits
+  cards. Independent Visual QA (`vqa.py` with `antigravity:gemini-4-neon-high`, paired EN|JP) flagged 7 issues on round
+  1; fixed BG3 centering and spacing in Character Select (`bg3_charsel_00`), Pata-Pata (`bg3_patapata_00..02`), and
+  Pair Match (`bg3_pairmatch_00..10`, `pairmatch_plus*`, `SignPos`, units `PlayerDigit` at `$A2:E18F`), plus tour capture
+  timing for `credits` (`$AB:831D` + 10 frames) and `donjara_yaku_2` (confirmed portrait shift matches JP); confirmed
+  `tri_intro_3` `Donjara` centering via `inkbox.py` (`left 71 right 70`, center `128.0`). Re-toured all 30 scenes on
+  build `d2109899`, regenerated `work/states` (`29/29 ok`), re-verified 8 updated sheets via `vqa.py` (`8/8 ok, 0
+  issues`), and confirmed `qa_gate.py check` (`30/30 ok, 0 stale`), `qa_gate.py scope` (`0 scenes`), `textcover.py`
+  (`100/107 shown, 7 waived, 0 failing`), `inkbox.py` (`0-1 px` on all pure centred boxes), `ocr_jp.py` (`0` real JP),
+  `freeze.py` (`0` frozen states), and boot smoke all pass.
+- **Next:** Phase 9. Resolve/tick `docs/polish.md`, run agent playtesters on the release candidate, wire `tools/release.py`
+  (with `jp_left.py`, `bps.py`, `patchaudit.py`, README hashes/placeholders), re-tour any touched scenes (`qa_gate.py scope`),
+  and build + verify the release zip (never run `gh release create`).
 - **Open bugs:** none.
-- **Not verified:** pictures seen as tiles only: `semifinals`, `block_c`, `block_d`, `finals_wide` (Tournament Special
-  bracket) and `card_triathlon` (the `select_tri` warp shows its text, but the film strip stands on Free Play). Shoot them
-  in phase 8, with `title_start` and `mode_donjara` (both seen in English, but in no review sheet). The portrait square on the tournament-win screen shows noise after a warp, on the original too (the
-  warp sets no winner); see it after a played tournament in phase 8. Keyboard input in the Mesen window (unattended run; scripted input works). The key map in
+- **Not verified:** Keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
 - **Waiting on the user:** nothing.

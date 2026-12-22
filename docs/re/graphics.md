@@ -59,15 +59,17 @@ blocks move to the new banks through the same table as the text screens (`$A0:96
 | Scoreboard / bubble / dice digits `0-9`, `-`, `10-12` | `$A0:B07F`, `$A0:B654`, `$A7:C5C8`, `$A7:F09F` | `re_lz_all_big.png`, `re_lz_new_big.png` |
 | Donjara tile face numbers (`1-9`, `10`, `5`, `1`) | `$A3:8091` (`18091..19AD9`) | `re_sweep_a3_grid.png` |
 
-## Open checks for Phase 2 / Phase 8
+## Phase 8 verified checks (all 12 elements confirmed on screen)
 - **Confirmed in Phase 2:**
   - Options menu (`$A2:D4E3`) is scene `0x18`, opened with **Select** on the Title screen; uses pre-baked BG3 charset only (no extra tile-drawn JP).
-  - Tournament outcome banners (`決勝進出` / `予選落ち`, `$A6:D582`) confirmed in scene `0x05` with `$1294=1`.
+  - Tournament outcome banners (`Finalist!` / `Eliminated`, `$A6:D582`) confirmed in scene `0x05` with `$1294=1`, `$15E6<2`.
   - Results headers (`$A6:BD52`) confirmed in scene `0x05` for `$1294=0..4`.
-  - Triathlon intro (`$A2:D024`) confirmed in scene `0x17` for `$1297=1..3`.
-  - Slot-B coin link (`$A8:9900`) confirmed in scene `0x0D` (`Bスロットのゲーム`).
-  - Credits (`$AB:B4DB`, scene `0x19`) end on dynamic-text `おわり` (~frame 5200).
-- **Still open for Phase 5/8:**
-  - Confirm in-game Donjara win/ron/yaku declaration screen (yaku kanji `$A1:D89C` is loaded in scene `0x12` init `$A1:86F6`; scenes `0x10`/`0x14`/`0x16` are Donjara hand-eval/round-end sub-scenes entered from live play).
-  - Confirm whether `A8:9900` is also used during normal Donjara `ドンジャラ!` calls.
-  - Semifinals, C Block and D Block labels: seen as tiles only, look at them in a Tournament Special.
+  - Triathlon intro (`$A2:D024`) confirmed in scene `0x17` for `$1297=1..3` (`$1297=3` displays `mode_donjara` from `$A6:D3E8` row 24).
+  - Slot-B coin link (`$A8:9900`) confirmed in scene `0x0D` (`Slot B Game`, `Donjara`, `coins`).
+  - Credits (`$AB:B4DB`, scene `0x19`) end on dynamic-text `The End` (~frame 5200).
+- **Confirmed in Phase 8:**
+  - All 12 tile-drawn elements verified in zoomed cold-boot shots in `work/qa/tour/` (paired with JP twins in `work/qa/tour_jp/` and passed by `vqa.py`): intro flying logo (`boot_title`), title logo + copyright + `Start` (`boot_title`), all 5 Game Select film-strip cards incl. `Triathlon Mode` via `A, B, B, A + Start` (`select_cards`), all 3 menu backgrounds (`select_cards`, `player_count`, `char_select`), `REACH` badge in Donjara table overview (`donjara_table`), Tournament banner + `A Block` / `B Block` / `Finals` (`tourn_bracket`), `Finalist!` / `Eliminated` (`results_tourn`), all 5 results headers + `mode_donjara` (`results_*`, `tri_intro_3`), Slot-B UI (`slotb_flow`), and `Finished!` at the end of Pair Match and Pata-Pata (`pair_finish`, `pata_pata`).
+  - All 8 Donjara winning hand names (`yaku_00..07`) verified in `donjara_yaku_1` (scene `0x14`, pay-all) and `donjara_yaku_2` (scene `0x15`, pay-one).
+  - Confirmed `$A8:9B9E` / `$A8:AC3E` is referenced only in scene `0x0D` (`$A0:AEC0`/`$A0:AECC`), never during normal Donjara play.
+  - Confirmed Tournament bracket sprite table `$A1:A4FB` uses `finals_wide` (`$C8-$CE`), `block_a` (`$A0-$A6`), `block_b` (`$A8-$AA`), and `banner`; `semifinals`, `block_c`, `block_d`, and narrow `finals` tiles in `$A7:9CC9` are unused by any sprite list in the ROM (single-cart mode has 8 characters: A Block + B Block -> Finals), though still redrawn in English.
+  - Confirmed Tournament Victory (`scene 0x0F`) winner portrait uploads `$7F:1000` loaded by Podium (`scene 0x07`); entering `0x0F` from `podium` renders Kitaro's cheering sprite cleanly (`tourn_win_basic`, `tourn_win_special`).

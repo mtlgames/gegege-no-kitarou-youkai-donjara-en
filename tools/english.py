@@ -48,9 +48,12 @@ ASM_SITES = {  # every place asm/text.asm writes in the original half -> the who
     0xA0A449: "205EA4", 0xA0AFB6: "08C23048", 0xA096DB: "08C2308B",  # TextChar, CellBlit, Remap
     0xA0A366: "A904", 0xA0A3D0: "A904", 0xA0A5CF: "A904", 0xA0A5DA: "A908",  # text speed
     0xA0F300: "FF" * 0x100, 0xA2FE00: "FF" * 0x40,  # free bank tails
-    # sta.l of a digit's blank right half
+    # sta.l of a digit's blank right half + centred player digit positions
+    0xA1900B: "8FD6387E", 0xA19015: "8F16397E",
     0xA19010: "8FD8387E", 0xA1901A: "8F18397E", 0xA1D590: "8F62407E", 0xA1D59A: "8FA2407E",
-    0xA1D7F7: "8F20437E", 0xA1D801: "8F60437E", 0xA2E9B9: "8F64427E", 0xA2E9C3: "8FA4427E",
+    0xA1D7F7: "8F20437E", 0xA1D801: "8F60437E",
+    0xA2E9B4: "8F62427E", 0xA2E9BE: "8FA2427E",
+    0xA2E9B9: "8F64427E", 0xA2E9C3: "8FA4427E",
     # Donjara: tiles left, chips, points, chips
     0xA1D5DF: "8F7C417E", 0xA1D5E4: "8F7E417E", 0xA1D5E9: "8FBC417E", 0xA1D5EE: "8FBE417E",
     0xA1D63E: "8FFC417E", 0xA1D643: "8FFE417E", 0xA1D648: "8F3C427E", 0xA1D64D: "8F3E427E",
@@ -63,8 +66,10 @@ ASM_SITES = {  # every place asm/text.asm writes in the original half -> the who
     0xA2D3D4: "A2A803", 0xA2D40C: "A26804", 0xA2D48F: "A2E802",  # options
     0xA2CF93: "8F2A317E", 0xA2CF98: "8F2C317E", 0xA2CF9D: "8F6A317E", 0xA2CFA2: "8F6C317E",  # Triathlon event
     # Pair Match: jsr $E193, strip size and places, ldx of the numbers, the two loops that placed the sign
-    0xA2E015: "2093E1", 0xA2E06E: "2093E1", 0xA2E0B6: "2093E1", 0xA2E108: "2093E1", 0xA2E0EE: "2093E1", 0xA2E142: "2093E1",
-    0xA2E080: "A90206", 0xA2E23D: "2048" * 3 + "3048" * 3, 0xA2E03F: "A2DE03", 0xA2E17A: "A2E003", 0xA2E18C: "A2E403",
+    0xA2E012: "A21203", 0xA2E06B: "A21203", 0xA2E07D: "A02A3B", 0xA2E0B3: "A20C03", 0xA2E105: "A20A03",
+    0xA2E015: "2093E1", 0xA2E06E: "2093E1", 0xA2E0B6: "2093E1", 0xA2E108: "2093E1", 0xA2E0EE: "2093E1", 0xA2E142: "2093E1", 0xA2E18F: "2093E1",
+    0xA2E080: "A90206", 0xA2E23D: "2048" * 3 + "3048" * 3,
+    0xA2E03F: "A2DE03", 0xA2E051: "A2E203", 0xA2E15E: "A2DC03", 0xA2E17A: "A2E003", 0xA2E18C: "A2E403",
     0xA2E0D9: "A2E003BF10387EC90420F006CACACACA80F1", 0xA2E12D: "A2E003BF10387EC90420F006CACACACA80F1",
     0xA29692: "A0AA31", 0xA2969E: "A0EA32", 0xA296AA: "A02A34", 0xA296B6: "A06A35",  # Results
     0xA1DB17: "229F9FA0",  # ReachBadge
@@ -190,7 +195,7 @@ def add_code(img: Image) -> None:
     assert not stray, f"text.asm writes outside ASM_SITES: {stray[:8]}"
 
 
-def add_text(img: Image, texts: dict[str, str]) -> None:
+def add_text(img: Image, texts: dict[str, str], addrs: dict[str, int] | None = None) -> None:
     tbl = Table.load(ROOT / "tbl/jp.tbl")
     pos = TEXT
     for block, (jmp_bank, firsts, banks) in BLOCKS.items():
@@ -219,6 +224,8 @@ def add_text(img: Image, texts: dict[str, str]) -> None:
         assert len(new_bank) == len(old_bank) == 1, f"{block}: text in more than one bank"
         for where, op in banks.items():
             img.write(where - 1, op + bytes(new_bank), op + bytes(old_bank), f"{block} bank")
+        if addrs is not None:
+            addrs.update(addr)
 
 
 class Cells:
@@ -276,6 +283,8 @@ def add_screens(img: Image, cells: Cells, rom: bytes, texts: dict[str, str], pos
         for n, use in uses.items():
             if use == "keep":
                 code[n], inv[n] = int(jp[n]["word"], 16), jp[n]["inv"]
+            elif use in "+-":
+                code[n] = cells.code(line(use, 8, "r"), 0, name not in CLEAR_TEXT)
             else:
                 code[n] = cells.code(line(use, 16, "l"), 0, name not in CLEAR_TEXT)
         free = [n for n in range(MAX_CELLS) if n not in uses]
@@ -359,11 +368,11 @@ def add_pictures(img: Image, rom: bytes, pos: int) -> int:
     return pos
 
 
-def apply(rom: bytes, texts: dict[str, str]) -> tuple[bytes, list[tuple]]:
+def apply(rom: bytes, texts: dict[str, str], meta: dict[str, int] | None = None) -> tuple[bytes, list[tuple]]:
     img = Image(rom)
     add_code(img)
     add_font(img)
-    add_text(img, texts)
+    add_text(img, texts, meta)
     cells = Cells(img)
     pos = add_yaku(img, cells, texts, DATA)
     pos = add_screens(img, cells, rom, texts, pos)
