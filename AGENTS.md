@@ -6,6 +6,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Build:    `python -X utf8 tools/build.py`        -> build/donjara_en.st (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Fit:      `python -X utf8 tools/fit.py` (width gate: every line against `docs/boxes.tsv` and `script/bg3_layout.tsv`)
+- Pictures: `python -X utf8 tools/gfx_draw.py` redraws `gfx/*.png` (look at `work/gfx_sheet.png`); `tools/build.py` imports them through `tools/gfx.py`
 - Boxes:    `python -X utf8 tools/build.py --marker`, then `python -X utf8 tools/boxtour.py [ROM] [--only GROUP,...]` (a shot of every text box, any build, about a minute)
 - Smoke:    `python -X utf8 tools/st.py emu.py build/donjara_en.st --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/st.py emu.py build/donjara_en.st --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='name'" --frames 900 --sheet` (phase 2 writes warp.lua and `tools/debug/scenes.tsv`; never ask the user to play to a scene)

@@ -43,12 +43,12 @@ JAPANESE = re.compile(r"[぀-ヿ一-鿿]")
 BLANK = " 　"
 
 # ---- ADAPTER: this game's text format ----
-TOKEN = re.compile(r"\[[^\]\n]*\]")  # control codes and placeholders; must survive translation
-FREE = {"[n]"}  # layout codes the English may place freely; one ending in ":" frees every argument ("{pause:")
+TOKEN = re.compile(r"\{[^}\n]*\}")  # control codes and placeholders; must survive translation
+FREE = set()  # layout codes the English may place freely; one ending in ":" frees every argument ("{pause:")
 VARIABLE = r"\[var[^\]]*\]"  # a number the game draws: "1st" comes out as "1th"
 PRINTF = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[cdiouxXeEfgGs]")  # sprintf'd text: EN keeps JP's conversions in order
 HONORIFICS = {}  # per the glossary ruling, e.g. {"先生": "-sensei", "さん": "-san"}; empty if honorifics are dropped
-NEWLINE = "\\n"  # how the script writes a line break inside en, e.g. "[nl]"
+NEWLINE = "\n"  # how the script writes a line break inside en, e.g. "[nl]"
 PADS = set()  # codes that draw a blank cell (e.g. "[F4]"): placed freely, and count as blanks in the leading-blank check
 WIDTH_UNIT = "chars"  # "bytes" when a limit is a byte budget (one-byte English in an SJIS/UTF-8 slot)
 LISTS = set()  # box groups whose line breaks separate records (place lists, "NAME LVn" rows): EN keeps JP's line count
@@ -144,10 +144,9 @@ def width(line, entry):
 
 
 def width_problems(entry, en):
-    """Over the box's real limit; add lines per page here when boxes have a page limit."""
-    if entry.get("max") and max(width(line, entry) for line in lines(en)) > entry["max"]:
-        return [f"over the {entry['max']} limit"]
-    return []
+    """Pixels and lines per page against the measured boxes: tools/fit.py."""
+    import fit
+    return fit.entry_problems(entry, en)
 
 
 def story(synopsis):
@@ -165,7 +164,7 @@ def story(synopsis):
     return out
 
 
-TABLES = []  # the project's .tbl files (HEX=glyph lines), relative to the repo: their glyphs count as encodable
+TABLES = ["tbl/jp.tbl"]  # the 16 px blank; the project's .tbl files (HEX=glyph lines), relative to the repo: their glyphs count as encodable
 _glyphs = None
 
 

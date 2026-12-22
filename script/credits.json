@@ -21,7 +21,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nエグゼクティブプロデューサー\n\n　　　　おおした　さとし\n　　　　まにわ　えいさく{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nExecutive Producers\n\n　　　　Satoshi Oshita\n　　　　Eisaku Maniwa{jmp:1D83}"
   },
   {
    "id": "credits_02",
@@ -39,7 +39,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nチーフディレクター\n\n　　　　むとう　ひとし{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nChief Director\n\n　　　　Hitoshi Muto{jmp:1D83}"
   },
   {
    "id": "credits_04",
@@ -57,7 +57,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nディレクター\n\n　　　　いけだ　まさる\n　　　　まき　なみ{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nDirectors\n\n　　　　Masaru Ikeda\n　　　　Nami Maki{jmp:1D83}"
   },
   {
    "id": "credits_06",
@@ -75,7 +75,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nプログラム\n\n　　　　ちば　ひろき\n　　　　はたけやま　けいき{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nProgramming\n\n　　　　Hiroki Chiba\n　　　　Keiki Hatakeyama{jmp:1D83}"
   },
   {
    "id": "credits_08",
@@ -93,7 +93,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nグラフィックデザイン\n\n　　　　おおはし　まさふみ\n　　　　まき　なみ{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nGraphic Design\n\n　　　　Masafumi Ohashi\n　　　　Nami Maki{jmp:1D83}"
   },
   {
    "id": "credits_10",
@@ -111,7 +111,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\n　　　　すがわ　のりこ\n　　　　さいとう　もとい\n　　　　たかぎ　のりよし{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\n　　　　Noriko Sugawa\n　　　　Motoi Saito\n　　　　Noriyoshi Takagi{jmp:1D83}"
   },
   {
    "id": "credits_12",
@@ -129,7 +129,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nコンポーザー\n\n　　　　おおくま　けんいち{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nComposer\n\n　　　　Kenichi Okuma{jmp:1D83}"
   },
   {
    "id": "credits_14",
@@ -147,7 +147,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nサウンドプログラム\n\n　　　　かさはら　さなえ{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nSound Programming\n\n　　　　Sanae Kasahara{jmp:1D83}"
   },
   {
    "id": "credits_16",
@@ -165,7 +165,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nスペシャルサンクス\n\n　　　　しょうじ　たかし\n　　　　うちだ　なるお{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nSpecial Thanks\n\n　　　　Takashi Shoji\n　　　　Naruo Uchida{jmp:1D83}"
   },
   {
    "id": "credits_18",
@@ -183,7 +183,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\n　　　　みかだ　ひろし\n　　　　くぼた　つよし\n　　　　さいじょう　よしお{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\n　　　　Hiroshi Mikada\n　　　　Tsuyoshi Kubota\n　　　　Yoshio Saijo{jmp:1D83}"
   },
   {
    "id": "credits_20",
@@ -201,7 +201,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\n　　　　みうら　しん\n　　　　はらだ　むねあき\n　　　　はたおか　ひろゆき\n　　　　えんどう　みつあき{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\n　　　　Shin Miura\n　　　　Muneaki Harada\n　　　　Hiroyuki Hataoka\n　　　　Mitsuaki Endo{jmp:1D83}"
   },
   {
    "id": "credits_22",
@@ -219,7 +219,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\nチーフプロデューサー\n\n　　　　くぼ　かつのり{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\nChief Producer\n\n　　　　Katsunori Kubo{jmp:1D83}"
   },
   {
    "id": "credits_24",
@@ -237,7 +237,7 @@
    "box": "credits",
    "max": 0,
    "jp": "{clr}\n\n　　　　　おわり{jmp:1D83}",
-   "en": ""
+   "en": "{clr}\n\n　　　　　The End{jmp:1D83}"
   },
   {
    "id": "credits_26",

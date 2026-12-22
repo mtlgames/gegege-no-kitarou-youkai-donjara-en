@@ -22,7 +22,7 @@
    "box": "bg3_donjara_a1",
    "max": 8,
    "jp": "Aボタンをおして",
-   "en": "",
+   "en": "Press the A Button",
    "notes": "Aボタンをおして"
   },
   {
@@ -47,7 +47,7 @@
    "box": "bg3_donjara_a1",
    "max": 9,
    "jp": "サイコロをふってね",
-   "en": "",
+   "en": "to roll the dice!",
    "notes": "サイコロをふってね"
   },
   {
@@ -69,7 +69,7 @@
    "box": "bg3_donjara_a1",
    "max": 6,
    "jp": "Pのばんです",
-   "en": "",
+   "en": "P's turn",
    "notes": "Pのばんです (preceded by dynamic 1-4)"
   },
   {
@@ -90,7 +90,7 @@
    "box": "bg3_donjara_a1",
    "max": 5,
    "jp": "のこりパイ",
-   "en": "",
+   "en": "Tiles left",
    "notes": "のこりパイ"
   },
   {
@@ -111,7 +111,7 @@
    "box": "bg3_donjara_a1",
    "max": 5,
    "jp": "みんなから",
-   "en": "",
+   "en": "Everyone pays",
    "notes": "みんなから"
   },
   {
@@ -129,7 +129,7 @@
    "box": "bg3_donjara_a1",
    "max": 2,
    "jp": "てん",
-   "en": "",
+   "en": "points",
    "notes": "てん"
   },
   {
@@ -148,7 +148,7 @@
    "box": "bg3_donjara_a1",
    "max": 3,
    "jp": "Pから",
-   "en": "",
+   "en": "P pays",
    "notes": "Pから (preceded by dynamic 1-4)"
   },
   {
@@ -166,7 +166,7 @@
    "box": "bg3_donjara_a1",
    "max": 2,
    "jp": "てん",
-   "en": "",
+   "en": "points",
    "notes": "てん"
   },
   {
@@ -187,7 +187,7 @@
    "box": "bg3_donjara_a1",
    "max": 5,
    "jp": "サイコロで",
-   "en": "",
+   "en": "Roll the dice to decide",
    "notes": "サイコロで"
   },
   {
@@ -212,7 +212,7 @@
    "box": "bg3_donjara_a1",
    "max": 9,
    "jp": "じゅんいをきめます",
-   "en": "",
+   "en": "the playing order.",
    "notes": "じゅんいをきめます"
   },
   {
@@ -241,7 +241,7 @@
    "box": "bg3_charsel",
    "max": 13,
    "jp": "1Pキャラクターをえらぼう",
-   "en": "",
+   "en": "P, choose your character!",
    "notes": "1Pキャラクターをえらぼう (1P overwritten by $A1:9000)"
   },
   {
@@ -268,7 +268,7 @@
    "box": "bg3_tourn_intro",
    "max": 11,
    "jp": "トーナメントたいかいが",
-   "en": "",
+   "en": "The Tournament",
    "notes": "トーナメントたいかいが"
   },
   {
@@ -290,7 +290,7 @@
    "box": "bg3_tourn_intro",
    "max": 6,
    "jp": "はじまるよー",
-   "en": "",
+   "en": "is about to begin!",
    "notes": "はじまるよー"
   },
   {
@@ -316,7 +316,7 @@
    "box": "bg3_tourn_intro",
    "max": 10,
    "jp": "よせんのくみあわせを",
-   "en": "",
+   "en": "Let's draw the matches",
    "notes": "よせんのくみあわせを"
   },
   {
@@ -336,7 +336,7 @@
    "box": "bg3_tourn_intro",
    "max": 4,
    "jp": "きめるよ",
-   "en": "",
+   "en": "for the preliminaries!",
    "notes": "きめるよ"
   },
   {
@@ -357,7 +357,7 @@
    "box": "bg3_continue",
    "max": 5,
    "jp": "つづける?",
-   "en": "",
+   "en": "Continue?",
    "notes": "つづける?"
   },
   {
@@ -374,7 +374,7 @@
    "box": "bg3_continue",
    "max": 1,
    "jp": "A",
-   "en": "",
+   "en": "A",
    "notes": "A"
   },
   {
@@ -392,7 +392,7 @@
    "box": "bg3_continue",
    "max": 2,
    "jp": "はい",
-   "en": "",
+   "en": "Yes",
    "notes": "はい"
   },
   {
@@ -409,7 +409,7 @@
    "box": "bg3_continue",
    "max": 1,
    "jp": "B",
-   "en": "",
+   "en": "B",
    "notes": "B"
   },
   {
@@ -428,7 +428,7 @@
    "box": "bg3_continue",
    "max": 3,
    "jp": "いいえ",
-   "en": "",
+   "en": "No",
    "notes": "いいえ"
   },
   {
@@ -453,7 +453,7 @@
    "box": "bg3_playercnt",
    "max": 9,
    "jp": "なんにんであそぶ?",
-   "en": "",
+   "en": "How many players?",
    "notes": "なんにんであそぶ?"
   },
   {
@@ -471,7 +471,7 @@
    "box": "bg3_tri_header",
    "max": 2,
    "jp": "だい",
-   "en": "",
+   "en": "Event",
    "notes": "だい (followed by dynamic event digit)"
   },
   {
@@ -512,7 +512,7 @@
    "box": "bg3_options",
    "max": 5,
    "jp": "オプション",
-   "en": "",
+   "en": "Options",
    "notes": "オプション"
   },
   {
@@ -533,7 +533,7 @@
    "box": "bg3_options",
    "max": 5,
    "jp": "むずかしさ",
-   "en": "",
+   "en": "Difficulty",
    "notes": "むずかしさ"
   },
   {
@@ -552,7 +552,7 @@
    "box": "bg3_options",
    "max": 3,
    "jp": "ふつう",
-   "en": "",
+   "en": "Normal",
    "notes": "ふつう (initial display)"
   },
   {
@@ -573,7 +573,7 @@
    "box": "bg3_options",
    "max": 5,
    "jp": "ターンすう",
-   "en": "",
+   "en": "Turns",
    "notes": "ターンすう"
   },
   {
@@ -593,7 +593,7 @@
    "box": "bg3_options",
    "max": 4,
    "jp": "おんがく",
-   "en": "",
+   "en": "Music",
    "notes": "おんがく"
   },
   {
@@ -614,7 +614,7 @@
    "box": "bg3_options",
    "max": 5,
    "jp": "こうかおん",
-   "en": "",
+   "en": "Sound Effects",
    "notes": "こうかおん"
   },
   {
@@ -634,7 +634,7 @@
    "box": "bg3_options",
    "max": 4,
    "jp": "サウンド",
-   "en": "",
+   "en": "Sound",
    "notes": "サウンド"
   },
   {
@@ -654,7 +654,7 @@
    "box": "bg3_options",
    "max": 4,
    "jp": "ステレオ",
-   "en": "",
+   "en": "Stereo",
    "notes": "ステレオ (initial display)"
   },
   {
@@ -673,7 +673,7 @@
    "box": "bg3_options",
    "max": 3,
    "jp": "もどる",
-   "en": "",
+   "en": "Back",
    "notes": "もどる"
   },
   {
@@ -693,7 +693,7 @@
    "box": "bg3_options",
    "max": 4,
    "jp": "ステレオ",
-   "en": "",
+   "en": "Stereo",
    "notes": "ステレオ (staging copy)"
   },
   {
@@ -713,7 +713,7 @@
    "box": "bg3_options",
    "max": 4,
    "jp": "モノラル",
-   "en": "",
+   "en": "Mono",
    "notes": "モノラル (staging copy)"
   },
   {
@@ -733,7 +733,7 @@
    "box": "bg3_options",
    "max": 4,
    "jp": "やさしい",
-   "en": "",
+   "en": "Easy",
    "notes": "やさしい (staging copy)"
   },
   {
@@ -752,7 +752,7 @@
    "box": "bg3_options",
    "max": 3,
    "jp": "ふつう",
-   "en": "",
+   "en": "Normal",
    "notes": "ふつう (staging copy)"
   },
   {
@@ -773,7 +773,7 @@
    "box": "bg3_options",
    "max": 5,
    "jp": "むずかしい",
-   "en": "",
+   "en": "Hard",
    "notes": "むずかしい (staging copy)"
   },
   {
@@ -795,7 +795,7 @@
    "box": "bg3_pairmatch",
    "max": 6,
    "jp": "Pのばんです",
-   "en": "",
+   "en": "P's turn",
    "notes": "Pのばんです"
   },
   {
@@ -814,7 +814,7 @@
    "box": "bg3_pairmatch",
    "max": 3,
    "jp": "のこり",
-   "en": "",
+   "en": "Tiles left",
    "notes": "のこり"
   },
   {
@@ -849,7 +849,7 @@
    "box": "bg3_pairmatch",
    "max": 1,
    "jp": "P",
-   "en": "",
+   "en": "P",
    "notes": "P"
   },
   {
@@ -885,7 +885,7 @@
    "box": "bg3_pairmatch",
    "max": 2,
    "jp": "もう",
-   "en": "",
+   "en": "Go again!",
    "notes": "もう"
   },
   {
@@ -930,7 +930,7 @@
    "box": "bg3_pairmatch",
    "max": 9,
    "jp": "Pてんすう2ばい!",
-   "en": "",
+   "en": "P's score doubled!",
    "notes": "Pてんすう2ばい!"
   },
   {
@@ -948,7 +948,7 @@
    "box": "bg3_pairmatch",
    "max": 2,
    "jp": "てん",
-   "en": "",
+   "en": "points",
    "notes": "てん"
   },
   {
@@ -974,7 +974,7 @@
    "box": "bg3_pairmatch",
    "max": 10,
    "jp": "Pてんすうはんぶん!",
-   "en": "",
+   "en": "P's score halved!",
    "notes": "Pてんすうはんぶん!"
   },
   {
@@ -992,7 +992,7 @@
    "box": "bg3_pairmatch",
    "max": 2,
    "jp": "てん",
-   "en": "",
+   "en": "points",
    "notes": "てん"
   },
   {
@@ -1014,7 +1014,7 @@
    "box": "bg3_patapata",
    "max": 6,
    "jp": "Pのばんです",
-   "en": "",
+   "en": "P's turn",
    "notes": "Pのばんです"
   },
   {
@@ -1039,7 +1039,7 @@
    "box": "bg3_patapata",
    "max": 9,
    "jp": "Aボタンをおしてね",
-   "en": "",
+   "en": "Press the A Button!",
    "notes": "Aボタンをおしてね"
   },
   {
@@ -1057,7 +1057,7 @@
    "box": "bg3_patapata",
    "max": 2,
    "jp": "あと",
-   "en": "",
+   "en": "Turns left",
    "notes": "あと"
   },
   {
@@ -1123,7 +1123,7 @@
    "box": "bg3_charsel",
    "max": 13,
    "jp": " さあゲームをはじめよう ",
-   "en": "",
+   "en": " Now, let's start the game! ",
    "notes": "Code loop at $A1:9031 writes sequential 13 glyphs (tile 0x58..0x88) to $7E:38D6"
   }
  ]

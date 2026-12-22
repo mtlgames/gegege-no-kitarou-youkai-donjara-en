@@ -14,7 +14,7 @@
    "box": "select_desc",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}ドンジャラ\n　フリープレイ{delay:7800}{clr}1ゲームだけ\nあそぶことが\nできるよ{delay:7800}{clr}おともだちと\nあそぶことが\nできるんだ{end}",
-   "en": "",
+   "en": "{clr}{font:0100}{inv1}Donjara\n　Free Play{delay:7800}{clr}Play just\none game!{delay:7800}{clr}You can\nplay it with\nyour friends!{end}",
    "notes": "Free Play description"
   },
   {
@@ -25,7 +25,7 @@
    "box": "select_desc",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}ドンジャラ\n　トーナメント{delay:7800}{clr}ぜんいんさんかのかちぬきせんだよ{delay:7800}{clr}ゆうしょうできるようがんばってね!{delay:7800}{clr}ゆうしょうするといいことあるかも・・・!{end}",
-   "en": "",
+   "en": "{clr}{font:0100}{inv1}Donjara\n　Tournament{delay:7800}{clr}A knockout\ntournament that\neveryone joins!{delay:7800}{clr}Do your best\nto win it all!{delay:7800}{clr}Win, and\nsomething good\nmight happen...!{end}",
    "notes": "Tournament description"
   },
   {
@@ -36,7 +36,7 @@
    "box": "select_desc",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}ペアマッチ\n　　　ゲーム{delay:7800}{clr}パイをひらいておなじえをあわせるゲーム{delay:7800}{clr}ひとりでも\nおともだちともあそべるよ{end}",
-   "en": "",
+   "en": "{clr}{font:0100}{inv1}Pair Match\n　　Game{delay:7800}{clr}Turn over tiles\nand match the\npictures!{delay:7800}{clr}Play alone\nor with\nyour friends!{end}",
    "notes": "Pair Match description"
   },
   {
@@ -47,7 +47,7 @@
    "box": "select_desc",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}パタパタ\n　　じんとり{delay:7800}{clr}マスをはさんでじんちを、ひろげていくゲーム{delay:7800}{clr}てんすうの\nたかいひとが\nかちだよ!!{end}",
-   "en": "",
+   "en": "{clr}{font:0100}{inv1}Pata-Pata\n　Territory{delay:7800}{clr}Trap squares\nto expand your\nterritory!{delay:7800}{clr}The highest\nscore wins!!{end}",
    "notes": "Pata-Pata description"
   },
   {
@@ -58,7 +58,7 @@
    "box": "select_desc",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}トライアスロン　　　　モード{delay:7800}{clr}みっつのゲームのごうけいてんをきそうゲーム{end}",
-   "en": "",
+   "en": "{clr}{font:0100}{inv1}Triathlon\n　　Mode{delay:7800}{clr}Compete for the\nbest total score\nin three games!{end}",
    "notes": "Triathlon Mode description"
   },
   {
@@ -69,7 +69,7 @@
    "box": "select_menu",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}これでいい?\n　A　はい\n　B　いいえ{end}",
-   "en": "",
+   "en": "{clr}{font:0100}{inv1}Is this OK?\n　A　Yes\n　B　No{end}",
    "notes": "Confirm A/B prompt"
   },
   {
@@ -80,7 +80,7 @@
    "box": "select_menu",
    "max": 0,
    "jp": "{clr}{font:0100}{inv1}{mark1}　ベーシック\n\n{mark2}　スペシャル{menu:0000}{end}",
-   "en": "",
+   "en": "{clr}{font:0100}{inv1}{mark1}　Basic\n\n{mark2}　Special{menu:0000}{end}",
    "notes": "Tournament Basic/Special menu"
   }
  ]

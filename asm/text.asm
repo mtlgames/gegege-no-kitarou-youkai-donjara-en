@@ -103,10 +103,14 @@ org $A1D7C6 : sta.l $7E43FA
 org $A1D7CB : sta.l $7E4438
 org $A1D7D0 : sta.l $7E443A
 
-org $A2EA0F : sta.l $7E43E8     ; Pata-Pata turns left, units
-org $A2EA14 : sta.l $7E43EA
-org $A2EA19 : sta.l $7E4428
-org $A2EA1E : sta.l $7E442A
+org $A2E9F0 : sta.l $7E43EC     ; Pata-Pata turns left, tens: from column 11 to 14 ("Turns left 10")
+org $A2E9F5 : sta.l $7E43EE
+org $A2E9FA : sta.l $7E442C
+org $A2E9FF : sta.l $7E442E
+org $A2EA0F : sta.l $7E43EE     ; units
+org $A2EA14 : sta.l $7E43F0
+org $A2EA19 : sta.l $7E442E
+org $A2EA1E : sta.l $7E4430
 
 org $A2D3D4 : ldx.w #$03A6      ; options: music, sound effects, turns, units
 org $A2D40C : ldx.w #$0466
@@ -123,6 +127,11 @@ org $A2E015 : jsr PlayerDigit
 org $A2E06E : jsr PlayerDigit
 org $A2E0B6 : jsr PlayerDigit
 org $A2E108 : jsr PlayerDigit
+org $A2E080 : lda.w #$0A02      ; "+10 points" strip: 10 columns x 2 rows, was 6
+org $A2E23D                     ; its place for characters 4-6 ("+5"): column 10
+    dw $4824,$4824,$4824
+org $A2E243                     ; and 7-9 ("+1"): column 20
+    dw $4838,$4838,$4838
 org $A2E03F : ldx.w #$03E0      ; tiles left, tens
 org $A2E17A : ldx.w #$03DE      ; score, tens (hundreds stay at $03DC)
 org $A2E18C : ldx.w #$03E0      ; score, units
@@ -135,6 +144,15 @@ org $A2E12D
 
 org $A2E0EE : jsr PlayerDigit   ; the sign, left half only
 org $A2E142 : jsr PlayerDigit
+
+; Results: "No." stands left of the rank number, so the number goes 4 columns to the right (docs/re/graphics.md)
+org $A29692 : ldy.w #$31B2
+org $A2969E : ldy.w #$32F2
+org $A296AA : ldy.w #$3432
+org $A296B6 : ldy.w #$3572
+
+; Donjara: the Reach badge is two sprites wide
+org $A1DB17 : jsl ReachBadge
 
 org $A2FE00                     ; free tail of bank $A2
 PlayerDigit:                    ; $E193 without the blank right half
@@ -419,4 +437,32 @@ SignPos:                        ; X = map offset of the sign: just left of the f
     beq +
     ldx #$03DA
 +   rtl
+ReachBadge:                     ; draw the badge object at $8F twice: tile $CE 8 px to the left, tile $C3 8 px to the right
+    php
+    rep #$30
+    phx
+    ldx $8F
+    lda $0349,x                 ; x position
+    pha
+    sec
+    sbc #$0008
+    sta $0349,x
+    jsl $A09F9F
+    lda $0349,x
+    clc
+    adc #$0010
+    sta $0349,x
+    lda $036F,x                 ; tile
+    pha
+    sec
+    sbc #$000B
+    sta $036F,x
+    jsl $A09F9F
+    pla
+    sta $036F,x
+    pla
+    sta $0349,x
+    plx
+    plp
+    rtl
 assert pc() <= $B08800

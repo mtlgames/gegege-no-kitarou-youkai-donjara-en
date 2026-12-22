@@ -27,6 +27,30 @@ Per **D3**, credits are English.
 | 11 | Slot-B coin link UI | ドンジャラ / まい / Bスロットのゲーム | `$A8:9B9E..$A8:B900` (`41B9E..43900`; note `41909..41B9E` are LZSS tilemaps for Options/Triathlon!) | 4bpp, **uncompressed** | BG/OBJ | verified (`re_a8_banners.png`, `work/states/slotb_coin.png`) |
 | 12 | Ending screen | おしまい | `$A7:E6AB` (`3E6AB..3EDEF`) | 4bpp, LZSS -> `0x1800` B | BG | verified (`re_lz_new_big.png`) |
 
+## Redrawn in English (phase 6): all 12
+
+`tools/gfx_draw.py` draws `gfx/*.png` (palette numbers, not colours); `tools/gfx.py` puts them in at build time. Changed LZSS
+blocks move to the new banks through the same table as the text screens (`$A0:96DB` hook and pack list).
+
+| # | English | Tiles | Placed by |
+|---|---|---|---|
+| 1 | GeGeGe no / Kitaro | `$A9:8000`, sheet cells (0,0) and (4,4) | sprites, OBJ tile `$100`+ |
+| 2, 3 | same + Yokai Donjara; Mizuki Pro, Toei Animation | `$AC:8000` (BG1, 512 tiles) | map `$AC:E000` |
+| 4 | Start | `$A9:D1D8`, 8x2 tiles, 16 per row | sprites |
+| 5 | Free Play, Tournament, Pair Match, Pata-Pata Territory, Triathlon Mode | `$A6:8000` | map `$A6:9DA8`, 32 wide, 7 rows per card |
+| 6 | How Many Players? / Game Select / Character Select | `$A6:AF55` (tiles 0x00-0xFF; the empty ones are unused) | maps `$A6:A895`, `$A6:A109`, `$A0:CAB8` |
+| 7 | REACH | `$A0:C370`, cells (14,4) and (3,4) = OBJ `$CE`, `$C3` (rows 6-7 of the block are never uploaded) | object script `$A1:DB56`; `ReachBadge` in `asm/text.asm` draws it twice, 32 px |
+| 8 | Donjara Tournament, Finals, Semifinals, A-D Block | `$A7:9CC9` = OBJ `$100`+; the banner is cut at 128 px (rows 0-3, then 4-7) | sprites; "ock" is shared by the four blocks |
+| 9 | Finalist! / Eliminated | `$A6:D582`, rows 0-3 and 4-7 = OBJ `$100`, `$140` | sprites |
+| 10 | mode names, Score, No. | `$A6:BD52` | maps `$A6:D3E8` (names, 3 rows each, copied by `$A2:CFCA` and the results) and `$A6:D1DF` (table) |
+| 11 | Donjara, Slot B Game, coins | `$A8:9B9E` | map `$A8:AC3E` |
+| 12 | Finished! | `$A7:E6AB` = OBJ `$120`+, four 48x48 groups 40 px apart, three colours each | sprites at the end of Pair Match and Pata-Pata |
+
+- Results: players with equal scores get the same number ("1 1 3 4"), and the game stamps the number, so it is "No. 1", not
+  "1st". The number is copied 4 columns further right (`$A2:9692`, `969E`, `96AA`, `96B6`); the 6-column wipe for an
+  absent player (`$A2:9B6D`) covers both.
+- `同点` (tie) in `$A6:BD52` tiles 0x100-0x113: no map and no code found that shows it; left as it is.
+
 ## Already English / numeric (no redraw needed)
 
 | Element | Source | Verified in |
@@ -45,6 +69,5 @@ Per **D3**, credits are English.
   - Credits (`$AB:B4DB`, scene `0x19`) end on dynamic-text `おわり` (~frame 5200).
 - **Still open for Phase 5/8:**
   - Confirm in-game Donjara win/ron/yaku declaration screen (yaku kanji `$A1:D89C` is loaded in scene `0x12` init `$A1:86F6`; scenes `0x10`/`0x14`/`0x16` are Donjara hand-eval/round-end sub-scenes entered from live play).
-  - Confirm where `おしまい` (`$A7:E6AB`, pack `$A0:AE20`/`$A0:AE48`) appears in-game.
   - Confirm whether `A8:9900` is also used during normal Donjara `ドンジャラ!` calls.
-  - Confirm whether `A9:8000` (intro logo) and `AC:8000` (title logo) share any tiles or tilemaps.
+  - Semifinals, C Block and D Block labels: seen as tiles only, look at them in a Tournament Special.

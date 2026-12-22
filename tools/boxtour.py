@@ -36,7 +36,7 @@ RUNS = {
     "charsel": (1200, [WARP, BOXES], ["SCENE='char_select'"], ["--mash", "20", "--shots", "690"]),
     "tourn_intro": (1300, [WARP], ["SCENE='tourn_intro'"], ["--shot-every", "10"]),
     "continue": (760, [WARP], ["SCENE='results_free'"], ["--mash", "60"]),
-    "pair": (9000, [WARP, BOXES], ["SCENE='pair_match'", "CPU=1"], []),
+    "pair_c": (4000, [WARP, BOXES], ["SCENE='pair_match'", "CPU=1", "HALF=1"], []),
     "pair_b": (4000, [WARP, BOXES], ["SCENE='pair_match'", "CPU=1", "DOUBLE=1"], []),
     "pay_all": (3400, [WARP, BOXES], ["SCENE='donjara_order'", "WIN=0x14", "HAND=2", "CHIPS=1"], ["--mash", "30"]),
     "pay_one": (3400, [WARP, BOXES], ["SCENE='donjara_order'", "WIN=0x15", "HAND=3"], ["--mash", "30"]),
@@ -73,6 +73,7 @@ def main() -> int:
     groups = {g: s for g, s in SHOTS.items() if not a.only or g in a.only.split(",")}
     runs = a.out / "_runs"
     need = [r for r in RUNS if any(Path(r).match(pat) for s in groups.values() for pat, _ in s)]
+    need.sort(key=lambda r: -RUNS[r][0])  # longest first: the pool ends sooner
 
     def run(name: str) -> str | None:
         frames, scripts, vars_, extra = RUNS[name]

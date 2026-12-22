@@ -24,7 +24,7 @@ bg3_continue_02	A6DD85	continue	14	15	6	l	-	-
 bg3_continue_03	A6DD85	continue	16	12	2	l	-	-
 bg3_continue_04	A6DD85	continue	16	15	6	l	-	-
 bg3_playercnt_00	A6A982	playercnt	3	7	18	c	-	-
-bg3_tri_header_00	A89B2B	tri_header	4	8	10	r	-	before the event number (column 18)
+bg3_tri_header_00	A89B2B	tri_header	4	7	10	r	-	before the event number (column 18)
 bg3_tri_header_01	A89B2B	tri_header	4	19	0	l	-	in tri_header_00
 bg3_options_00	A89909	options	3	10	12	c	-	-
 bg3_options_01	A89909	options	8	6	11	l	-	-
@@ -44,10 +44,10 @@ bg3_pairmatch_00	A7EE8F	pairmatch	1	10	13	l	-	right after the player number: "P'
 bg3_pairmatch_01	A7EE8F	pairmatch	4	9	7	l	-	number at columns 16-17
 bg3_pairmatch_02	A7EE8F	pairmatch	4	19	0	l	-	in pairmatch_01
 bg3_pairmatch_03	A7EE8F	pairmatch	9	10	3	l	-	right after the player number
-pairmatch_plus10	A7EE8F	pairmatch	32	0	6	r	+10 	copied to row 9, column 13
-pairmatch_plus5	A7EE8F	pairmatch	32	8	6	r	+5 	copied to row 9, column 13
-pairmatch_plus1	A7EE8F	pairmatch	32	16	6	r	+1 	copied to row 9, column 13
-bg3_pairmatch_04	A7EE8F	pairmatch	9	19	4	l	-	after the score
+pairmatch_plus10	A7EE8F	pairmatch	32	0	10	r	+10 points	copied to row 9, column 13; $A2E23D holds the three places
+pairmatch_plus5	A7EE8F	pairmatch	32	10	10	r	+5 points	copied to row 9, column 13
+pairmatch_plus1	A7EE8F	pairmatch	32	20	10	r	+1 point	copied to row 9, column 13
+bg3_pairmatch_04	A7EE8F	pairmatch	9	19	0	l	-	in pairmatch_plus10, _plus5 and _plus1
 bg3_pairmatch_05	A7EE8F	pairmatch	12	9	14	c	-	-
 bg3_pairmatch_06	A7EE8F	pairmatch	12	15	0	l	-	in pairmatch_05
 bg3_pairmatch_07	A7EE8F	pairmatch	17	7	19	l	-	right after the player number
@@ -56,6 +56,6 @@ bg3_pairmatch_09	A7EE8F	pairmatch	25	6	21	l	-	right after the player number
 bg3_pairmatch_10	A7EE8F	pairmatch	28	18	8	l	-	after the score (columns 14-16)
 bg3_patapata_00	A8981E	patapata	1	10	14	l	-	right after the player number: "P's turn"
 bg3_patapata_01	A8981E	patapata	4	7	18	l	-	-
-bg3_patapata_02	A8981E	patapata	7	7	4	l	-	before the number (columns 11-12)
-bg3_patapata_03	A8981E	patapata	7	14	5	l	-	after the number, in its colour
-bg3_patapata_04	A8981E	patapata	7	19	6	l	-	-
+bg3_patapata_02	A8981E	patapata	7	7	7	l	-	number at columns 14-15
+bg3_patapata_03	A8981E	patapata	7	14	0	l	-	in patapata_02
+bg3_patapata_04	A8981E	patapata	7	19	0	l	-	in patapata_02

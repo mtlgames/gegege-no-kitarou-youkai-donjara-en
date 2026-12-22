@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 import font
+import gfx
 import lzss
 from extract import snes_to_off
 from tbl import Table
@@ -86,6 +87,7 @@ class Image:
     def __init__(self, rom: bytes):
         self.b = bytearray(rom) + b"\xFF" * (SIZE - len(rom))
         self.b[0x36] = SIZE >> 17  # cart header: size in 128 KiB units
+        self.moved = bytearray()  # REMAP_TABLE
 
     def put(self, addr: int, data: bytes) -> int:
         """Write into the new banks; the space must be free. Returns the next address."""
@@ -101,6 +103,17 @@ class Image:
 
     def word(self, addr: int, value: int) -> None:
         self.poke(addr, struct.pack("<H", value & 0xFFFF))
+
+    def move(self, old: int, data: bytes, pos: int) -> int:
+        """Put a changed LZSS block at pos (or the next bank) and send both unpackers there. Returns the next address."""
+        comp = lzss.compress(data)
+        if (pos & 0x7FFF) + len(comp) > 0x8000:
+            pos = (pos & 0xFF0000) + 0x18000
+        self.moved += struct.pack("<HHHH", old & 0xFFFF, old >> 16, pos & 0xFFFF, pos >> 16)
+        at = snes_to_off(PACKS[0])
+        while (at := self.b.find(old.to_bytes(3, "little"), at, snes_to_off(PACKS[1]))) >= 0:
+            self.b[at:at + 3] = pos.to_bytes(3, "little")
+        return self.put(pos, comp)
 
 
 def add_font(img: Image) -> None:
@@ -209,7 +222,6 @@ def add_screens(img: Image, cells: Cells, rom: bytes, texts: dict[str, str], pos
     sets = json.loads((SCRIPT / "bg3_charsets.json").read_text(encoding="utf-8"))["charsets"]
     pals = {e["id"]: e["pal"] for e in entries("ui_bg3")}
     spans = layout()
-    remap = bytearray()
     for name, (blank, clear, uses) in CHARSETS.items():
         code, inv = [0] * MAX_CELLS, [0] * MAX_CELLS
         jp = [o for o in sets[name]["ops"] if o["op"] == "glyph"]
@@ -258,21 +270,17 @@ def add_screens(img: Image, cells: Cells, rom: bytes, texts: dict[str, str], pos
                 except ValueError as e:
                     raise ValueError(f"{s['id']}: {e}") from None
                 for c in range(0, s["cols"], 2):
-                    if not any(v for r in rows for v in r[c * 8:c * 8 + 16]):
+                    if any(v for r in rows for v in r[c * 8:c * 8 + 16]):
+                        n = cell(cells.code(rows, c * 8, pal != 1))
+                    elif s["fixed"] != "-":  # a strip the game copies over the box: its place on the map has no box
+                        n = blank
+                    else:
                         continue
-                    n = cell(cells.code(rows, c * 8, pal != 1))
                     for q in range(4):
                         if (q & 1) + c < s["cols"]:
                             at = ((s["row"] + (q >> 1)) * 32 + s["col"] + c + (q & 1)) * 2
                             struct.pack_into("<H", m, at, 0x2000 | pal << 10 | n * 4 | q)
-            comp = lzss.compress(bytes(m))
-            if (pos & 0x7FFF) + len(comp) > 0x8000:
-                pos = (pos & 0xFF0000) + 0x18000
-            remap += struct.pack("<HHHH", old & 0xFFFF, old >> 16, pos & 0xFFFF, pos >> 16)
-            at = snes_to_off(PACKS[0])
-            while (at := img.b.find(old.to_bytes(3, "little"), at, snes_to_off(PACKS[1]))) >= 0:
-                img.b[at:at + 3] = pos.to_bytes(3, "little")
-            pos = img.put(pos, comp)
+            pos = img.move(old, bytes(m), pos)
         words, state = [0xFFFD], 0  # like the original lists: the last screen may have left inversion on
         for c, i in zip(code, inv):
             if c < 0x200 and i != state:
@@ -292,7 +300,15 @@ def add_screens(img: Image, cells: Cells, rom: bytes, texts: dict[str, str], pos
                 img.poke(call - 3, bytes([pos >> 16]))
         pos = img.put(pos, data)
         print(f"  charset {name}: {MAX_CELLS - len(free)} of {MAX_CELLS} cells")
-    img.put(REMAP_TABLE, bytes(remap) + b"\0\0")
+    return pos
+
+
+def add_pictures(img: Image, rom: bytes, pos: int) -> int:
+    for addr, data in gfx.changes(rom).items():
+        if addr in gfx.RAW:
+            img.poke(addr, data)
+        else:
+            pos = img.move(addr, data, pos)
     return pos
 
 
@@ -303,5 +319,7 @@ def apply(rom: bytes, texts: dict[str, str]) -> bytes:
     add_text(img, texts)
     cells = Cells(img)
     pos = add_yaku(img, cells, texts, DATA)
-    add_screens(img, cells, rom, texts, pos)
+    pos = add_screens(img, cells, rom, texts, pos)
+    add_pictures(img, rom, pos)
+    img.put(REMAP_TABLE, bytes(img.moved) + b"\0\0")
     return bytes(img.b)

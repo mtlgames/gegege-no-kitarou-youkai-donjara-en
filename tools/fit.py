@@ -39,33 +39,34 @@ def width(row: str) -> int:
     return sum(16 if c == JP_BLANK else font.width(c) for c in row) + 1
 
 
+def entry_problems(e: dict, en: str) -> list[str]:
+    """One entry's English against its box: pixels and lines per page. Also the width rule of tools/batches.py."""
+    import english
+    px, lines = boxes()[e["box"]]
+    spans = {s["id"]: s["cols"] * 8 for s in english.layout()}
+    px = spans.get(e["id"], px)
+    bad = []
+    for n, page in enumerate(pages(en) if en else []):
+        got = page.split("\n")
+        if len(got) > lines:
+            bad.append(f"page {n}: {len(got)} lines, the box has {lines}")
+        bad += [f"page {n}: {r!r} is {width(r)} px, the box has {px}" for r in got if width(r) > px]
+    return bad
+
+
 def problems() -> tuple[list[str], list[tuple]]:
     import english
     limit, bad, rows = boxes(), [], []
-    for block in english.BLOCKS:
-        for e in english.entries(block):
-            px, lines = limit[e["box"]]
-            if not plain(e["jp"]).strip():
-                continue
-            rows.append((e["id"], e["box"], e["jp"], e["en"]))
-            for n, page in enumerate(pages(e["en"])):
-                got = page.split("\n")
-                if len(got) > lines:
-                    bad.append(f"{e['id']} page {n}: {len(got)} lines, the box has {lines}")
-                bad += [f"{e['id']} page {n}: {r!r} is {width(r)} px, the box has {px}" for r in got if width(r) > px]
-    for e in english.entries("yaku"):
-        rows.append((e["id"], e["box"], e["jp"], e["en"]))
-        if width(e["en"]) > limit["yaku"][0]:
-            bad.append(f"{e['id']}: {width(e['en'])} px, the box has {limit['yaku'][0]}")
     ui = {e["id"]: e for e in english.entries("ui_bg3")}
+    for e in [e for block in (*english.BLOCKS, "yaku") for e in english.entries(block)] + list(ui.values()):
+        if plain(e["jp"]).strip():
+            rows.append((e["id"], e["box"], e["jp"], e["en"]))
+            bad += [f"{e['id']}: {p}" for p in entry_problems(e, e["en"])]
     spans = [s for s in english.layout() if s["fixed"] == "-"]
     if set(ui) != {s["id"] for s in spans}:
         bad.append(f"bg3_layout.tsv and ui_bg3.json differ: {sorted(set(ui) ^ {s['id'] for s in spans})}")
     for s in spans:
         e = ui[s["id"]]
-        rows.append((e["id"], e["box"], e["jp"], e["en"]))
-        if e["en"] and width(e["en"]) > s["cols"] * 8:
-            bad.append(f"{e['id']}: {e['en']!r} is {width(e['en'])} px, the line has {s['cols'] * 8}")
         if s["cols"] * 8 > limit[e["box"]][0]:
             bad.append(f"{e['id']}: line of {s['cols'] * 8} px, docs/boxes.tsv says {limit[e['box']][0]}")
     return bad, rows

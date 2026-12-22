@@ -12,7 +12,7 @@
    "box": "tourn_win",
    "max": 0,
    "jp": "{font:0100}{inv1}ゆうしょうおめでとう\nトーナメントスペシャルでゆうしょうすると、\nいいことがあるよ。{pal:0100}{wait}{pal:0000}こんどはトーナメント\nスペシャルにちょうせんしてね!{delay:0A00}{jmp:5FCC}{end}",
-   "en": "",
+   "en": "{font:0100}{inv1}Congratulations! You won!\nWin Tournament Special,\nand something good\nwill happen.{pal:0100}{wait}{pal:0000}Next, take on\nTournament Special!{delay:0A00}{jmp:5FCC}{end}",
    "notes": "Tournament Basic victory (caller $A2:CC4C)"
   },
   {
@@ -22,7 +22,7 @@
    "box": "tourn_win",
    "max": 0,
    "jp": "{font:0100}{inv1}トーナメントで\nゆうしょうできたきみにいいことをおしえてあげるよ。{pal:0100}{wait}{pal:0000}タイトルがめんでA・B・B・Aをおしてから\nスタートすると、{pal:0200}トライアスロンモード{pal:0000}であそべるんだ。{delay:0A00}{jmp:5FCC}{end}",
-   "en": "",
+   "en": "{font:0100}{inv1}You won the Tournament,\nso I'll let you in on\nsomething good.{pal:0100}{wait}{pal:0000}On the title screen, press\nA, B, B, A and then Start\nto play {pal:0200}Triathlon Mode{pal:0000}!{delay:0A00}{jmp:5FCC}{end}",
    "notes": "Tournament Special victory; reveals A,B,B,A+Start Triathlon cheat ($A2:CC5A)"
   }
  ]

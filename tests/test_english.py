@@ -13,6 +13,7 @@ import build  # noqa: E402
 import english  # noqa: E402
 import fit  # noqa: E402
 import font  # noqa: E402
+import gfx  # noqa: E402
 import marker  # noqa: E402
 from extract import snes_to_off  # noqa: E402
 
@@ -51,6 +52,7 @@ def test_changes_stay_in_known_places(built):
     ok |= set(range(snes_to_off(0xA1D87C), snes_to_off(0xA1D89C)))  # hand-name table
     ok |= {snes_to_off(a) for a in (0xA1D515, 0xA1D516, 0xA1D553, 0xA1D554, 0xA1D559, 0xA1D55A)}
     ok |= set(range(*map(snes_to_off, english.PACKS)))
+    ok |= {snes_to_off(a) + i for a, size in gfx.RAW.items() for i in range(size)}  # uncompressed pictures
     changed = {i for i in range(len(ROM)) if ROM[i] != built[i]}
     assert not {f"{i:05X}" for i in changed - ok}
 

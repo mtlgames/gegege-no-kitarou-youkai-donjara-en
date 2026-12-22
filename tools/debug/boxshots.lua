@@ -3,7 +3,7 @@
 --     --script tools/debug/boxshots.lua --var "SCENE='pair_match'" --var CPU=1 --frames 12000
 --   CPU=1     the four players are computers, so the match plays itself
 --   WIN=0x14  after 300 frames of Donjara play, jump to the win scene (0x14 = paid by all, 0x15 = paid by one player)
---   DOUBLE=1  Pair Match: after the third pair, jump to the double-points box
+--   DOUBLE=1  Pair Match: after the third pair, jump to the double-points box (HALF=1: the half-points box)
 --   CHIPS=1  show the Special tournament's chip count
 --   HAND=1-8force that winning hand on the Donjara pay box, to see each name
 --   BOXMAX=n  shots per box (default 3); BOXWAIT=n frames after the draw (default 40)
@@ -24,7 +24,7 @@ for addr, name in pairs(DRAWS) do
     end
     count[name] = (count[name] or 0) + 1
     if count[name] <= (BOXMAX or 3) then due[#due + 1] = { n = nil, name = name .. "_" .. count[name] } end
-    if DOUBLE and name == "pair_score" and count[name] == 3 then double_in = 60 end
+    if (DOUBLE or HALF) and name == "pair_score" and count[name] == 3 then double_in = 60 end
     L.log("BOX " .. name)
     if name:sub(1, 11) == "donjara_pay" then name = "donjara_pay" end
   end)
@@ -35,7 +35,7 @@ L.on_frame(function(n)
   local sc = rd(0x7E0081)
   if double_in > 0 then
     double_in = double_in - 1
-    if double_in == 0 then wr(0x7E0082, 0x21); wr(0x7E0083, 0) end  -- the state $A2:B194 enters
+    if double_in == 0 then wr(0x7E0082, HALF and 0x1A or 0x21); wr(0x7E0083, 0) end  -- states of $A2:B25A, $A2:B362
   end
   if CHIPS and sc >= 0x10 and sc <= 0x16 then  -- the Special tournament's extra chip count in both Donjara boxes
     wr(0x7E1295, 1); wr(0x7E13EF, 12)

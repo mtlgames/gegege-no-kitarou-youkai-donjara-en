@@ -2,7 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started. Last build: no English yet, so identical to the original (2026-12-22, `sha1=965b2582b13ee361eca93937b1b093049bc8d958`); the marker build boots and all boxes are measured.
+- **Phase:** 7. Insert, fit, check, not started. Last build: all text and pictures in English (2026-12-22,
+  `sha1=06e935d547b6e74a66533d17f2196c4b93c484dc`, 1 MiB); boot smoke, 24 tests, width gate and box tour pass.
 - **Done:** Phase 0 (repo wired, MesenCE qa-3 + Sufami Turbo BIOS, smoke passes). Phase 1 (research and recon):
   full RE notes in `docs/re/text-engine.md`, `docs/re/compression.md`, and `docs/re/graphics.md`.
   Key findings: no earlier patch; dual-mode 16-bit LE dynamic text engine (`$A0:A354`/`$A0:A3C6`/`$A0:A3F2`) using both
@@ -47,12 +48,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
   screens rebuilt from `script/bg3_layout.tsv`; design, hooks and traps in `docs/re/english-engine.md`. `build.py --marker`
   fills every box to its limit; `tools/boxtour.py` shoots all 15 text groups (cold and played); `tools/fit.py` is the
   width gate (91 strings, 0 problems). 29/29 scenes also boot on the marker build.
-- **Next:** Phase 6. Fill `docs/translator-brief.md` / `glossary.md` if still template, translate `script/*.json` (`en`
-  fields; budgets in `docs/boxes.tsv`, for `ui_bg3` the `cols` x 8 px in `script/bg3_layout.tsv`), redraw the 12
-  tile-drawn elements of `docs/re/graphics.md`, reviewer pass. Hand names share 63 cells of 16 px: 126 px each on average.
-  Digits the game stamps sit at fixed spots inside some BG3 lines: look at the `bg3_*` box shots before wording those.
+  Phase 6 (translate): all 107 entries done (7 of them covered by a neighbour or dead code, `script/keep_jp.txt`); hand names,
+  Pair Match strips and code-stamped digits fitted (`asm/text.asm`). All 12 tile-drawn elements redrawn: `tools/gfx_draw.py`
+  -> `gfx/*.png` -> `tools/gfx.py` (places and traps in `docs/re/graphics.md`), each seen on screen. Reviews by
+  `antigravity:gemini-helium-high`: accuracy, story pass (one chapter, `docs/synopsis.md`) and pictures, no open
+  Critical/Important; Minors in `docs/polish.md`.
+- **Next:** Phase 7. The pictures already go through the build, and `tests/test_english.py` already limits writes to known
+  places: set the phase's one-command check (`batches.py lint`, `fit.py`, tests), run it, look at `romdiff.py` once.
 - **Open bugs:** none.
-- **Not verified:** the portrait square on the tournament-win screen shows noise after a warp, on the original too (the
+- **Not verified:** the Semifinals, C Block and D Block labels in a played Tournament Special (seen as tiles only). The portrait square on the tournament-win screen shows noise after a warp, on the original too (the
   warp sets no winner); see it after a played tournament in phase 8. Keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
 - **Waiting on the user:** nothing.
