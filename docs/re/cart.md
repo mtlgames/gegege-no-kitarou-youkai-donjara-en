@@ -37,7 +37,9 @@ Start code at `$20:8040`: `SEI / CLC / XCE / JML $A08047`.
 - The skill's LoROM formula gives an offset `0x100000` too high for this cart: subtract it, or use the one above.
 - The slot window is 32 banks = 1 MiB and the dump is 512 KiB. **guess**: a patch can grow the ROM to 1 MiB (banks
   `$30-$3F`) with header `$36` = `08`. Boot-test it before anything depends on it.
-- **guess**: the game may call the BIOS or read data from it (font?). Look for reads and calls into banks `$00-$1F`.
+- **verified** (Phase 1): the game uses the Sufami Turbo BIOS extensively — `JSL $80:FF0C` renders the 1bpp 16×16 kanji
+  font from `$04:8000..$07:AFFF`, `$A0:A490`/`$A0:AFB6` read the 2bpp 16×16 outlined font directly from `$07:B000..$07:FFFF`,
+  and `$A0:A3AC` DMAs text-box border tiles from `$81:B480`. See [text-engine.md](text-engine.md).
 
 ## Emulator
 
