@@ -28,8 +28,9 @@ def reroute(cmd):
     """[python, .../scripts/emu.py, ...] -> [python, tools/st.py, emu.py, ...]; other commands unchanged."""
     if isinstance(cmd, (list, tuple)):
         for i, arg in enumerate(cmd):
-            if os.path.basename(str(arg)) == "emu.py" and os.path.samefile(os.path.dirname(arg) or ".", SCRIPTS):
-                return [*cmd[:i], str(Path(__file__).resolve()), "emu.py", *cmd[i + 1:]]
+            script = os.path.basename(str(arg))
+            if script in ("emu.py", "humanqa.py") and os.path.samefile(os.path.dirname(arg) or ".", SCRIPTS):
+                return [*cmd[:i], str(Path(__file__).resolve()), script, *cmd[i + 1:]]
     return cmd
 
 
@@ -54,7 +55,9 @@ def main():
         sys.exit("no Sufami Turbo BIOS: run python -X utf8 tools/st.py fetch_emu.py st-bios")
     subprocess.Popen = Popen
     sys.argv = [script, *sys.argv[2:]]
-    if name in ("emu", "fetch_emu"):
+    if name == "humanqa":  # its Orca tab imports it as a module, so .st must be added there and not in __main__
+        importlib.import_module(name).SYSTEM_OF[".st"] = "snes"
+    if name in ("emu", "fetch_emu", "humanqa"):
         sys.exit(importlib.import_module(name).main())
     runpy.run_path(script, run_name="__main__")
 

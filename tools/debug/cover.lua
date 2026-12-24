@@ -15,6 +15,8 @@ local function hit(addr)
   if not seen[addr] then
     seen[addr] = true
     L.log(string.format("TEXT %06X", addr))
+  elseif L.text then
+    L.text(addr)  -- humanqa: name it on every read, log it once
   end
 end
 

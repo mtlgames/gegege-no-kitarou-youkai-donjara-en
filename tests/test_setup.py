@@ -21,8 +21,10 @@ def test_reroute():
     if r.returncode:
         pytest.skip("skill not installed")
     code = ("import json, sys; sys.path.insert(0, ''); sys.path.insert(0, 'tools'); import st; "
-            "print(json.dumps([st.reroute(['py', st.SCRIPTS + '/emu.py', 'a.st']), st.reroute(['mesen.exe', 'a.st'])]))")
+            "print(json.dumps([st.reroute(['py', st.SCRIPTS + '/emu.py', 'a.st']), st.reroute(['mesen.exe', 'a.st']), "
+            "st.reroute(['py', st.SCRIPTS + '/humanqa.py', 'play'])]))")
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    routed, other = json.loads(out)
+    routed, other, human = json.loads(out)
     assert routed == ["py", str(ROOT / "tools/st.py"), "emu.py", "a.st"]
+    assert human == ["py", str(ROOT / "tools/st.py"), "humanqa.py", "play"]
     assert other == ["mesen.exe", "a.st"]

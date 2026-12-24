@@ -85,8 +85,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (`antigravity:gemini-4-neon-high`): 29/34 sheets passed by the reviewer; 5 flags (`select_text`, `slotb_text`,
   `tri_intro_1..3`) were measured as false alarms and overruled by the author (`work/qa/verdicts/zz_recheck_p9.tsv`).
   Leftover Japanese-looking data that is not text: `docs/jp_kept.txt`.
-- **Next:** the owner tests `build/donjara_en.st` and publishes v1.0 (`gh release create` is theirs to run).
+  Human QA (2026-12-24): the owner played the v1.0 build in the Mesen window by keyboard (menus, character select, into
+  a Donjara match), filed no reports, said all good and had v1.0 published. `tools/st.py humanqa.py` now takes `.st` files.
+- **Next:** nothing planned; fix player reports from GitHub issues.
 - **Open bugs:** none.
-- **Not verified:** Keyboard input in the Mesen window (unattended run; scripted input works). The key map in
-  `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
+- **Not verified:** real hardware; Slot B coin mode past its menus; `humanqa.py repro` on a `.st` report (it never got an
+  emulator slot). Key map in `tools/emu-config/`: arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
 - **Waiting on the user:** nothing.
